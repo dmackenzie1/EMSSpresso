@@ -6,6 +6,9 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 
 ## [Unreleased]
 
+### Added
+- Added a new `Wrappers` route/page that presents EMSS/TalkyBot/CODA/GitLab/Wiki links as “EMSSpresso-mode” cards and loads the selected target in an embedded iframe panel with direct open-in-new-tab fallback actions. Intent: validate a cleaner, funnier in-product wrapper experience for real EMSS destinations without leaving the site shell.
+
 ### Changed
 - Replaced the Home-page “Mini Live Stats” rotator with a high-contrast yellow single-line marquee ticker that continuously scrolls admission text, expanded “Core productivity modules” to 10 angled cards (removing “Catalog-Backed Humor Engine” and adding five humor-aligned modules), and simplified the Live Stats page header to a passive “Live Admission Feed” card while retaining 20-row preload + ongoing stream behavior. Intent: match stakeholder direction for a standout never-ending ticker, denser playful module wall, and cleaner feed-first live-stats presentation.
 - Consolidated the six product feature modules directly into a tighter Home-page grid, removed Features from top-level navigation, and added a rotating “Mini Live Stats” banner on Home that reuses existing live-stat message text while preserving the full Live Stats page. Intent: reduce page-hopping and put key productivity/context signals in the first-view homepage experience.
@@ -34,6 +37,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Normalized live stat timestamps to `YYYY-MM-DDTHH:MM:SS` by trimming milliseconds/timezone output at the API source and formatting table rendering accordingly. Intent: keep telemetry timestamps concise and consistent for scanning.
 
 ### Docs
+- Added branch note `2026-04-04-work-emss-wrapper-links.md` documenting mandatory pre-work review completion, wrapper-hub decisions, environment tooling constraints, and follow-up iframe-policy checks. Intent: preserve rationale/history for this first pass at cross-site wrapper embedding.
 - Added branch note `2026-04-04-work-home-live-banner-marquee.md` documenting mandatory pre-work review completion plus this marquee/module/live-feed iteration decisions. Intent: preserve rationale and implementation history for this follow-up homepage + live-stats pass.
 - Added branch note `2026-04-04-work-home-feature-consolidation-banner.md` documenting required pre-work review, homepage feature consolidation, mini live-stats banner behavior, and screenshot limitation. Intent: preserve rationale and verification notes for this homepage information-architecture update.
 - Added branch note `2026-04-04-work-live-stats-feed-simplify.md` documenting mandatory pre-work review completion and this follow-up live-feed simplification/sentiment pass. Intent: preserve reviewer-driven rationale and implementation context for future live-stats tweaks.
