@@ -112,3 +112,12 @@ The app uses a sophisticated frontend simulator (`apps/client/src/services/simul
 Environment variables are validated at build/startup using Zod in `apps/client/src/env.ts`. This provides crash-early safety mimicking the internal `@emss/make-dotenv` package.
 
 Currently, no mandatory `.env` variables are required to run the frontend SPA locally.
+
+If you want local placeholders for personal tokens, keep them local-only (for example in `.env.local`, which is gitignored):
+
+```bash
+GITLAB_PERSONAL_ACCESS_TOKEN=
+CLAUDE_PERSONAL_ACCESS_TOKEN=
+```
+
+Do **not** commit real personal access tokens to this repository.
