@@ -29,7 +29,12 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main className="w-full md:w-3/4 mx-auto px-4 md:px-8 pt-5 pb-8 space-y-5">{children}</main>
-      <footer className="w-full md:w-3/4 mx-auto px-4 md:px-8 pb-6 text-right text-xs text-cyan-200/80">Welcome to EMSSpresso.</footer>
+      <footer className="w-full md:w-3/4 mx-auto px-4 md:px-8 pb-6 text-right text-xs text-cyan-200/80 space-y-2">
+        <p>Welcome to EMSSpresso.</p>
+        <NavLink to="/add-emsspressobot" className="underline underline-offset-4 hover:text-cyan-100 transition-colors">
+          &apos;add EMSSPressobot&apos; to your own page.
+        </NavLink>
+      </footer>
       <OveractiveCoach />
     </div>
   );

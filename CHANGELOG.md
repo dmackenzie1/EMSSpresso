@@ -7,6 +7,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 ## [Unreleased]
 
 ### Added
+- Added a persistent footer call-to-action on all pages (`'add EMSSPressobot' to your own page.`) that links to a new `/add-emsspressobot` setup page with copy/paste console loader and script-tag embed snippets. Intent: give users an in-product path to quickly install or demo the portable EMSSpressoBot on external pages.
 - Added a new `Wrappers` route/page that presents EMSS/TalkyBot/CODA/GitLab/Wiki links as “EMSSpresso-mode” cards and loads the selected target in an embedded iframe panel with direct open-in-new-tab fallback actions. Intent: validate a cleaner, funnier in-product wrapper experience for real EMSS destinations without leaving the site shell.
 - Added `utils/emsspressobot.js` as a one-line console-paste utility that spawns an animated EMSSpressoBot overlay with built-in SVG art, rotating dialogue, and synthesized sound cues on arbitrary websites. Intent: enable portable “bring your own bot” demos without requiring site integration or external assets.
 
@@ -14,6 +15,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Restored pricing/data page reliability in deployed HTTPS environments by changing the client API fallback from hardcoded `http://localhost:4000/api` to same-origin `/api` (with local Vite dev fallback still on port 4000), and added an explicit Pricing error card so failures no longer appear as a missing page. Intent: ensure `/pricing` is visibly present and functional instead of silently rendering empty when API base URL resolution fails.
 
 ### Docs
+- Added branch note `2026-04-04-work-footer-add-emsspressobot.md` documenting mandatory pre-work review completion, footer CTA + setup-page decisions, and verification notes. Intent: preserve implementation rationale for this EMSSpressoBot onboarding path.
 - Added branch note `2026-04-04-work-pricing-page-restore.md` documenting mandatory pre-work review completion, API fallback decisions, verification commands, and screenshot-tooling limitation. Intent: preserve rationale and maintenance context for this pricing-page recovery fix.
 
 ### Changed
