@@ -195,16 +195,18 @@ function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen text-slate-100 space-bg">
       <header className="sticky top-0 z-40 bg-slate-950/70">
-        <div className="w-full md:w-3/4 mx-auto px-4 py-3 space-y-2">
-          <div className="header-branding">
-            <img src={espressoBot} alt="EMSSpresso Avatar" className="w-16 h-16 md:w-20 md:h-20" />
-            <div>
-              <h1 className="header-title">EMSSpresso Bot</h1>
-              <p className="header-kicker">BOOSTING PRODUCTIVITY ONE SHOT AT A TIME</p>
-              <p className="header-tagline">More Caffeine = More Productivity</p>
+        <div className="w-full md:w-3/4 mx-auto px-4 pt-3 pb-2 space-y-2">
+          <div className="header-top-row">
+            <div className="header-branding">
+              <img src={espressoBot} alt="EMSSpresso Avatar" className="w-20 h-20 md:w-24 md:h-24" />
+              <div>
+                <h1 className="header-title">EMSSpresso Bot</h1>
+                <p className="header-kicker">BOOSTING PRODUCTIVITY ONE SHOT AT A TIME</p>
+              </div>
             </div>
+            <p className="header-tagline">More Caffeine = More Productivity</p>
           </div>
-          <nav className="header-bar pt-0 border-0">
+          <nav className="header-bar">
             {navItems.map((item) => (
               <NavLink key={item} to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`} className="header-link">
                 {item}

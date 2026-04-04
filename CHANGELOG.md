@@ -10,6 +10,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Moved the primary EMSSpresso title/tagline treatment into the top header area so branding and messaging stay visible at the top of the page.
 - Removed header and content frame border lines to keep the page chrome visually clean.
 - Refactored the main client app view to use clearer component formatting and explicit response interfaces for dashboard, pricing, testimonials, and live stats.
+- Reworked header alignment so the avatar and brand lock to the left, the “More Caffeine = More Productivity” line sits on the right, and nav links use flush underline styling without background pills.
 
 ### Fixed
 - Hardened prompt JSONL parsing and async effect cleanup paths to avoid state updates after unmount.
