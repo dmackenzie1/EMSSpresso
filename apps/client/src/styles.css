@@ -207,9 +207,6 @@
   @apply text-cyan-100/95 text-lg tabular-nums;
 }
 
-.transcript-play {
-  @apply text-slate-100/80 text-sm leading-none;
-}
 
 .transcript-message {
   @apply mt-1 mb-0 text-[1.8rem] leading-tight text-slate-100;

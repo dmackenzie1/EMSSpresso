@@ -86,9 +86,6 @@ export function LiveStats() {
               <div className="transcript-meta">
                 <span className="transcript-speaker">{resolveSpeakerLabel(stat.zone)}</span>
                 <span className="transcript-time">{formatStatTimestamp(stat.timestamp).slice(11)}</span>
-                <span className="transcript-play" aria-hidden>
-                  ▶
-                </span>
               </div>
               <p className="transcript-message">{stat.message}</p>
               <p className="transcript-submeta">
