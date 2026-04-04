@@ -10,6 +10,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Added a new `Wrappers` route/page that presents EMSS/TalkyBot/CODA/GitLab/Wiki links as “EMSSpresso-mode” cards and loads the selected target in an embedded iframe panel with direct open-in-new-tab fallback actions. Intent: validate a cleaner, funnier in-product wrapper experience for real EMSS destinations without leaving the site shell.
 
 ### Changed
+- Simplified the `Wrappers` page into a minimal launchpad that removes iframe embedding, descriptive text, and source-link cards, replacing them with direct one-click buttons (e.g., CODA, TalkyBot, EMSS Logs) that open destinations in a new browser window/tab. Intent: match stakeholder preference for a faster, cleaner jump-off experience.
 - Refactored `apps/client/src/App.tsx` from an 800+ line monolith into route-focused page components plus shared layout/coach/card modules, with utilities/constants extracted into dedicated files (`pages/*`, `components/*`, `hooks/useBlip.ts`, `constants/*`, `data/sciencePosts.ts`). Intent: make client code easier to navigate and maintain without changing visible product behavior.
 
 ### Changed
@@ -42,6 +43,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Normalized live stat timestamps to `YYYY-MM-DDTHH:MM:SS` by trimming milliseconds/timezone output at the API source and formatting table rendering accordingly. Intent: keep telemetry timestamps concise and consistent for scanning.
 
 ### Docs
+- Added branch note `2026-04-04-work-wrappers-new-window-buttons.md` documenting mandatory pre-work review completion plus the no-iframe/no-copy launcher simplification decision. Intent: preserve rationale and follow-up context for this wrapper UX trim pass.
 - Added branch note `2026-04-04-work-app-tsx-refactor.md` documenting mandatory pre-work review completion plus App monolith decomposition decisions, build validation, and follow-up guidance. Intent: preserve rationale and maintenance context for the client-side refactor.
 - Added local-only token placeholders (`GITLAB_PERSONAL_ACCESS_TOKEN`, `CLAUDE_PERSONAL_ACCESS_TOKEN`) to `.env.example` and documented using `.env.local` for personal values so contributors can configure integrations without risking secret commits. Intent: make local token setup explicit while reinforcing repo-safe secret hygiene.
 - Added branch note `2026-04-04-work-emss-wrapper-links.md` documenting mandatory pre-work review completion, wrapper-hub decisions, environment tooling constraints, and follow-up iframe-policy checks. Intent: preserve rationale/history for this first pass at cross-site wrapper embedding.
