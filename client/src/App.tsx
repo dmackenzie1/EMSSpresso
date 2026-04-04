@@ -75,7 +75,7 @@ function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen text-slate-100 space-bg">
       <header className="sticky top-0 z-40 border-b border-cyan-200/30 bg-slate-950/70">
-        <div className="w-full md:w-3/4 mx-auto px-4 py-3 space-y-3">
+        <div className="w-full md:w-3/4 mx-auto px-4 py-3 space-y-3 border-x border-cyan-200/30">
           <nav className="header-bar pt-0 border-t-0 border-x-0 border-b-0">
             {navItems.map((item) => (
               <NavLink key={item} to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`} className="header-link">
@@ -85,7 +85,7 @@ function Layout({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
       </header>
-      <main className="w-full md:w-3/4 mx-auto px-4 md:px-8 pb-8 space-y-5">
+      <main className="w-full md:w-3/4 mx-auto px-4 md:px-8 pb-8 space-y-5 border-x border-cyan-200/30">
         {children}
       </main>
       <OveractiveCoach />
