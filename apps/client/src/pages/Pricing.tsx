@@ -5,17 +5,26 @@ import type { PricingTier } from '../types';
 
 export function Pricing() {
   const [tiers, setTiers] = useState<PricingTier[]>([]);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const supportDrinks = ['buy us a latte', 'buy us a cappachino', 'buy us an espresso', 'buy us a mocha'];
   const tierIcons = ['🧰', '🛰️', '📡', '🛡️'];
 
   useEffect(() => {
     let isActive = true;
 
-    api.pricing().then((data) => {
-      if (isActive) {
-        setTiers(data);
-      }
-    });
+    api
+      .pricing()
+      .then((data) => {
+        if (isActive) {
+          setTiers(data);
+          setLoadError(null);
+        }
+      })
+      .catch(() => {
+        if (isActive) {
+          setLoadError('Pricing temporarily unavailable. Please refresh in a moment.');
+        }
+      });
 
     return () => {
       isActive = false;
@@ -24,6 +33,7 @@ export function Pricing() {
 
   return (
     <div className="space-y-4">
+      {loadError ? <Card title="Pricing">{loadError}</Card> : null}
       {tiers.map((tier, index) => (
         <Card key={tier.name} title={tier.name}>
           <p className="text-2xl">{tierIcons[Math.min(index, tierIcons.length - 1)]}</p>

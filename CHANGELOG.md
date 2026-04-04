@@ -10,6 +10,12 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Added a new `Wrappers` route/page that presents EMSS/TalkyBot/CODA/GitLab/Wiki links as “EMSSpresso-mode” cards and loads the selected target in an embedded iframe panel with direct open-in-new-tab fallback actions. Intent: validate a cleaner, funnier in-product wrapper experience for real EMSS destinations without leaving the site shell.
 - Added `utils/emsspressobot.js` as a one-line console-paste utility that spawns an animated EMSSpressoBot overlay with built-in SVG art, rotating dialogue, and synthesized sound cues on arbitrary websites. Intent: enable portable “bring your own bot” demos without requiring site integration or external assets.
 
+### Fixed
+- Restored pricing/data page reliability in deployed HTTPS environments by changing the client API fallback from hardcoded `http://localhost:4000/api` to same-origin `/api` (with local Vite dev fallback still on port 4000), and added an explicit Pricing error card so failures no longer appear as a missing page. Intent: ensure `/pricing` is visibly present and functional instead of silently rendering empty when API base URL resolution fails.
+
+### Docs
+- Added branch note `2026-04-04-work-pricing-page-restore.md` documenting mandatory pre-work review completion, API fallback decisions, verification commands, and screenshot-tooling limitation. Intent: preserve rationale and maintenance context for this pricing-page recovery fix.
+
 ### Changed
 - Improved `utils/emsspressobot.js` follow-up behavior by expanding dialogue variety, removing occasional mirrored/backward rendering, and changing movement to proximity-triggered dodge-and-return motion that better matches the in-app mascot feel. Intent: address user feedback so the portable console bot feels more authentic and visually consistent during demos.
 - Restyled the Live Stats page into a transcript-like stream with dark segmented rows, speaker badges, timestamp/play metadata, and compact secondary context lines while preserving the existing auto-generated feed cadence. Intent: match stakeholder-requested mission loop transcript aesthetics so live updates are easier to scan at a glance.
