@@ -43,6 +43,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 
 ### Docs
 - Added branch note `2026-04-04-work-app-tsx-refactor.md` documenting mandatory pre-work review completion plus App monolith decomposition decisions, build validation, and follow-up guidance. Intent: preserve rationale and maintenance context for the client-side refactor.
+- Added local-only token placeholders (`GITLAB_PERSONAL_ACCESS_TOKEN`, `CLAUDE_PERSONAL_ACCESS_TOKEN`) to `.env.example` and documented using `.env.local` for personal values so contributors can configure integrations without risking secret commits. Intent: make local token setup explicit while reinforcing repo-safe secret hygiene.
 - Added branch note `2026-04-04-work-emss-wrapper-links.md` documenting mandatory pre-work review completion, wrapper-hub decisions, environment tooling constraints, and follow-up iframe-policy checks. Intent: preserve rationale/history for this first pass at cross-site wrapper embedding.
 - Added branch note `2026-04-04-work-nginx-server-client-stack.md` documenting mandatory pre-work review and the proxy+server+client topology decision. Intent: preserve why the deployment model now requires all three services in every environment.
 - Added branch note `2026-04-04-work-home-remove-core-productivity-modules.md` documenting mandatory pre-work review plus the homepage module-wall removal/test outcomes. Intent: preserve rationale and verification context for this stakeholder-directed cleanup pass.
