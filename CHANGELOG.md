@@ -7,6 +7,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 ## [Unreleased]
 
 ### Changed
+- Consolidated the six product feature modules directly into a tighter Home-page grid, removed Features from top-level navigation, and added a rotating “Mini Live Stats” banner on Home that reuses existing live-stat message text while preserving the full Live Stats page. Intent: reduce page-hopping and put key productivity/context signals in the first-view homepage experience.
 - Standardized the repository into an NPM Workspace monorepo (`apps/client`, `apps/server`) and migrated the live stats generator and mock data directly into the React client, making the frontend a true Single Page Application (SPA) that no longer requires an API backend to function. Intent: align with the EMSS Standard Stack structure (like `talky-bot`) while making the project 100% open-source safe by removing proprietary backend dependencies.
 - Updated the Docker topology to strictly use an `nginx:alpine` reverse proxy that serves the production-compiled static React assets over HTTPS. Intent: perfectly simulate the FIT deployment environment without requiring the legacy Node.js Express server in production.
 - Added `scripts/make-dev-ssl-cert.sh` using `mkcert` and `openssl` to generate local trusted certificates, and configured the Vite dev server to use them. Intent: provide an OSS-friendly equivalent to EMSS internal tools for local HTTPS development.
@@ -30,6 +31,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Normalized live stat timestamps to `YYYY-MM-DDTHH:MM:SS` by trimming milliseconds/timezone output at the API source and formatting table rendering accordingly. Intent: keep telemetry timestamps concise and consistent for scanning.
 
 ### Docs
+- Added branch note `2026-04-04-work-home-feature-consolidation-banner.md` documenting required pre-work review, homepage feature consolidation, mini live-stats banner behavior, and screenshot limitation. Intent: preserve rationale and verification notes for this homepage information-architecture update.
 - Added branch note `2026-04-04-work-live-stats-generator-refresh.md` documenting mandatory pre-work review completion, generator redesign decisions, polling cadence changes, and screenshot tooling limitation. Intent: preserve rationale and verification notes for this live-stats overhaul.
 - Strengthened `AGENTS.md` with a mandatory pre-work documentation review policy that explicitly requires reading `reference/`, README, changelog context, and relevant branch-note history before implementation. Intent: enforce consistent historical/reference grounding for every new Codex task.
 - Added `docs/CODEX_PREWORK_CHECKLIST.md` as a repeatable pre-implementation checklist covering required reading, branch-note kickoff, and commit/PR hygiene. Intent: provide an easy, explicit ritual so future branches do not skip repository/reference review.

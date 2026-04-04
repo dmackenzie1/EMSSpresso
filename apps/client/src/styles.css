@@ -54,6 +54,22 @@
   @apply text-sm text-slate-100/95 italic;
 }
 
+.live-banner {
+  @apply rounded-lg border border-cyan-200/40 bg-cyan-500/15 px-4 py-3;
+}
+
+.live-banner-label {
+  @apply text-[11px] uppercase tracking-[0.22em] text-cyan-100/90 font-semibold;
+}
+
+.live-banner-message {
+  @apply mt-1 text-sm md:text-base text-slate-100 font-semibold;
+}
+
+.live-banner-meta {
+  @apply mt-1 text-xs text-cyan-100/80;
+}
+
 .stat-chip-title {
   @apply text-xs uppercase tracking-widest text-cyan-100 font-semibold;
 }
@@ -153,6 +169,22 @@
   @apply mt-4 text-xs text-cyan-100/60 flex flex-wrap items-center gap-x-2 gap-y-1;
 }
 
-.feature-grid .card-glass {
-  @apply p-6;
+.home-feature-grid {
+  @apply grid gap-3 md:grid-cols-2 xl:grid-cols-3;
+}
+
+.home-feature-card {
+  @apply rounded-lg border border-cyan-100/25 bg-sky-900/30 p-3;
+}
+
+.home-feature-title {
+  @apply text-sm font-bold uppercase tracking-wide text-cyan-100;
+}
+
+.home-feature-summary {
+  @apply mt-1 text-sm text-slate-100/95;
+}
+
+.home-feature-objective {
+  @apply mt-2 text-xs text-cyan-100/85;
 }
