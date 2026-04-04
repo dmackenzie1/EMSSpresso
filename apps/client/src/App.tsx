@@ -4,6 +4,7 @@ import { Home } from './pages/Home';
 import { LiveStats } from './pages/LiveStats';
 import { Pricing } from './pages/Pricing';
 import { Science } from './pages/Science';
+import { AddEmsspressobot } from './pages/AddEmsspressobot';
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <Route path="/live-stats" element={<LiveStats />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/science" element={<Science />} />
+        <Route path="/add-emsspressobot" element={<AddEmsspressobot />} />
       </Routes>
     </Layout>
   );
