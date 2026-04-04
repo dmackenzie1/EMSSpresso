@@ -30,61 +30,61 @@ export const charts = {
 };
 
 export const alerts = [
-  { id: 1, severity: 'high', message: 'Alert storm detected in Ticket Constellation Alpha.' },
-  { id: 2, severity: 'medium', message: 'Operator focus drift approaching threshold on Loop 2.' },
-  { id: 3, severity: 'critical', message: 'Espresso queue latency exceeded mission SLA by 42 seconds.' }
+  { id: 1, severity: 'high', message: 'EMSS Logs Grok parser encountered tag [ESPRESSO_OVERFLOW] in synthetic telemetry.' },
+  { id: 2, severity: 'medium', message: 'CODA clocksync confirms timeline drift resolved and coffee break excuses revoked.' },
+  { id: 3, severity: 'critical', message: 'Breakroom coffee pot empty: alerting policy escalated to CRITICAL teapot protocol.' }
 ];
 
 export const dashboardEvents = [
-  { time: '08:10', event: 'Shift sync complete. Beverage readiness layer online.' },
-  { time: '08:23', event: 'Adaptive caffeine scaling increased cap by 12mg.' },
-  { time: '08:44', event: 'Incident-driven roast selection switched to Dark+' },
-  { time: '09:05', event: 'Real-time espresso escalation triggered for Operator Nova.' },
-  { time: '09:14', event: 'Readiness optimization score crossed green zone.' }
+  { time: '08:10', event: 'Talky-Bot processed 10 utterances/sec and still asked for a pour-over.' },
+  { time: '08:23', event: 'AEGIS 500-user load test completed; dashboard observer requested IV cold brew.' },
+  { time: '08:44', event: 'Maestro sync block conflict resolved after hallway coffee diplomacy.' },
+  { time: '09:05', event: 'EMSS Logs suppression window muted post-3PM crash noise successfully.' },
+  { time: '09:14', event: 'CODA timeline alignment synced perfectly with the 10:15 team coffee run.' }
 ];
 
 export const pricing = [
   {
     name: 'Ground Support',
     price: '$49/mo',
-    description: 'Built for small teams that need dependable espresso dispatch basics during everyday ops.',
-    features: ['2 brew lanes', 'Basic focus index', 'Up to 50 monthly dispatches']
+    description: 'For small EMSS crews that want Talky-Bot/CODA flavored prompts and lightweight productivity nudges.',
+    features: ['Talky-Bot + CODA prompt pack', 'Basic focus index', 'Up to 50 monthly dispatches']
   },
   {
     name: 'Flight Ready',
     price: '$149/mo',
-    description: 'For teams managing rotating incident load with predictive brewing and stronger automation.',
-    features: ['Severity-based brew levels', 'Predictive brewing analytics', 'Up to 500 dispatches']
+    description: 'For mixed console teams coordinating Maestro procedures, CODA timelines, and recurring shift handoffs.',
+    features: ['Severity-based brew levels', 'Predictive brewing analytics', 'Up to 500 monthly dispatches']
   },
   {
     name: 'Critical Ops',
     price: '$399/mo',
-    description: 'For high-alert environments that need burst handling and advanced escalation control.',
-    features: ['Alert storm response mode', 'Maximum caffeine expansion program', 'Unlimited dispatches']
+    description: 'For high-tempo mission rooms that need AEGIS/Logs-themed callouts and fast escalation language.',
+    features: ['Alert storm response mode', 'EMSS Logs-inspired noise suppression cues', 'Unlimited dispatches']
   },
   {
     name: 'Deep Space Enterprise',
     price: 'Contact Galactic Sales',
-    description: 'For multi-team command environments requiring custom routing, controls, and support.',
-    features: ['Multi-loop espresso coordination', 'Quantum roast failover', 'Dedicated Caffeine Success Architect']
+    description: 'For enterprise-scale EMSS operations that want custom app-specific humor sets and workflow mapping.',
+    features: ['Multi-loop espresso coordination', 'Custom Talky-Bot/CODA/Maestro/AEGIS packs', 'Dedicated Caffeine Success Architect']
   }
 ];
 
 export const testimonials = [
   {
     name: 'R. Vega',
-    role: 'Mission Support Lead',
-    quote: 'We converted coffee from a break-room liability into a managed infrastructure service.'
+    role: 'EMSS Integration Lead',
+    quote: 'Talky-Bot humor finally made transcript hygiene memorable; people now restate critical calls without being reminded.'
   },
   {
     name: 'A. Chen',
-    role: 'Incident Commander',
-    quote: 'The “I Need Espresso” button reduced escalation panic by a measurable and frankly emotional margin.'
+    role: 'Flight Loop Coordinator',
+    quote: 'The teapot and espresso-overflow alerts are jokes, but they trained us to respect suppression rules and signal quality.'
   },
   {
     name: 'K. Morales',
-    role: 'Operations Analyst',
-    quote: 'Focus index calibration gave us confidence during sustained alert windows and snack shortages.'
+    role: 'EVA Planning Analyst',
+    quote: 'Maestro sync-block and AEGIS route jokes made our planning reviews faster because everyone instantly gets the context.'
   }
 ];
 

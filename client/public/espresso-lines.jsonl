@@ -1,15 +1,80 @@
-{"text":"Hello, welcome to EMSS Espresso."}
-{"text":"Hey, can you work harder?"}
-{"text":"Hey, would you like a cup of coffee?"}
-{"text":"Hey, what's going on?"}
-{"text":"Puff, puff... coffee's almost ready."}
-{"text":"Artemis 2 runs on coffee!"}
-{"text":"Mission support reminder: morale improves 38% with foam art."}
-{"text":"I detected a productivity dip. Deploying cute encouragement."}
-{"text":"Hydrate, caffeinate, then dominate."}
-{"text":"I can hear the espresso response pipeline humming."}
-{"text":"You are doing amazing. Please accept this imaginary biscotti."}
-{"text":"Critical alert: mug level below operational minimum."}
-{"text":"Tiny robot hug delivered. Now back to mission readiness."}
-{"text":"Operator focus index rising. Keep sipping responsibly."}
-{"text":"I brought confidence, comedy, and a double shot."}
+{"text": "Hello, welcome to EMSS Espresso."}
+{"text": "Hey, can you work harder?"}
+{"text": "Hey, would you like a cup of coffee?"}
+{"text": "Hey, what's going on?"}
+{"text": "Puff, puff... coffee's almost ready."}
+{"text": "Artemis 2 runs on coffee!"}
+{"text": "Mission support reminder: morale improves 38% with foam art."}
+{"text": "I detected a productivity dip. Deploying cute encouragement."}
+{"text": "Hydrate, caffeinate, then dominate."}
+{"text": "I can hear the espresso response pipeline humming."}
+{"text": "Hello, welcome to EMSSpresso."}
+{"text": "Talky-Bot says the Space-to-Ground loop is crisp and the coffee loop is louder."}
+{"text": "Talky-Bot transcript confidence just increased after someone said, 'copy and coffee.'"}
+{"text": "CODA timeline sync complete. UTC aligned, pastry offset still unknown."}
+{"text": "CODA replay confirms it: every brilliant call started one sip earlier."}
+{"text": "Maestro procedure check: tether, tools, timeline, tiny morale boost."}
+{"text": "Maestro export engine status: Word doc polished, team less panicked."}
+{"text": "AEGIS map loaded: lunar route is green, snack route requires reroute."}
+{"text": "AEGIS reminder: low gravity helps hops, not deadlines."}
+{"text": "EMSS Logs alerting stack reports one recurring warning: mug near empty."}
+{"text": "Logstash parsed your optimism; OpenSearch indexed your caffeine arc."}
+{"text": "Suppression rule active: mute non-critical drama until after first cup."}
+{"text": "Talky-Bot heard that sigh and labeled it 'pre-espresso telemetry.'"}
+{"text": "CODA clocksync says it is exactly time for hydration."}
+{"text": "Maestro sync block updated: Step 1, breathe. Step 2, brew. Step 3, execute."}
+{"text": "AEGIS EVA plan quality increases 12% when tacos are present."}
+{"text": "Cross-app handshake complete: Talky-Bot listens, CODA aligns, Maestro writes, AEGIS maps, Logs watches."}
+{"text": "Mission support reminder: no one debugs faster while dehydrated."}
+{"text": "Hydrate, caffeinate, then navigate."}
+{"text": "Productivity ping: your focus index just did a small happy orbit."}
+{"text": "I detected a morale dip. Dispatching one supportive espresso meme."}
+{"text": "Console etiquette check: concise callouts, clear ownership, warm coffee."}
+{"text": "Talky-Bot historical playback says this exact issue happened last Tuesday at 14:03 UTC."}
+{"text": "CODA can replay the whole event; we can replay the whole coffee pot."}
+{"text": "Maestro authoring tip: if a step needs three caveats, split it."}
+{"text": "AEGIS terrain layer loaded faster than that meeting started."}
+{"text": "EMSS Logs says error rate is down and snack rate is up."}
+{"text": "Alert: espresso queue latency exceeded mission comfort by 42 seconds."}
+{"text": "The ISS loop is live. Your mug should be too."}
+{"text": "Artemis planning note: lunar dust is forever, so are meeting notes."}
+{"text": "Operator confidence rose after the phrase 'we have a plan' appeared in logs."}
+{"text": "Friendly warning: decaf mode may reduce dramatic hero speeches."}
+{"text": "Maestro procedure timeline looks beautiful and slightly under-caffeinated."}
+{"text": "CODA context panel now includes mood: cautiously optimistic."}
+{"text": "Talky-Bot API says words per minute are up; please slow down on acronyms."}
+{"text": "AEGIS collaboration sync is healthy. Please stop drawing routes to the donut table."}
+{"text": "Logs dashboard green across the board, except for one suspiciously empty thermos."}
+{"text": "Shift handoff score improved after adding a 90-second brew briefing."}
+{"text": "Tiny robot hug delivered. Returning to mission readiness."}
+{"text": "Spacewalk planning is hard. Remember to celebrate small wins and hot drinks."}
+{"text": "CODA timeline marker added: 'collective sigh of relief.'"}
+{"text": "Talky-Bot transcript tag: [laughter], [copy], [where did my mug go?]."}
+{"text": "Maestro draft stable. Reviewer comments mostly about comma placement and coffee placement."}
+{"text": "AEGIS route confidence high. Gravity confidence medium."}
+{"text": "EMSS Logs poller checked rules, suppressions, and your patience."}
+{"text": "Operational fact: shared vocabulary beats loud improvisation."}
+{"text": "Another operational fact: pastries increase cross-team diplomacy."}
+{"text": "If this were a simulation, this would be the heroic montage scene."}
+{"text": "More caffeine equals more productivity* (*terms, limits, and hydration apply)."}
+{"text": "You are doing amazing. Please accept this imaginary biscotti."}
+{"text": "Talky-Bot said 'Houston, we need a pour-over' and honestly morale improved."}
+{"text": "WhisperX is trained on ISS loops and apparently also on barista energy."}
+{"text": "If TRANSCRIBE_COMPUTE_DEVICE=decaf, expect a LethargyError."}
+{"text": "ffprobe check complete: French press still warming up."}
+{"text": "AEGIS DTM loaded, and no, it is not a scan of yesterday's coffee grounds."}
+{"text": "GDAL today means Geospatial Developers Always Latte-ing."}
+{"text": "AEGIS layer update: Permanent Shadow Regions now match pre-coffee mood."}
+{"text": "Please type thisisunsafe only if you've had at least one cup."}
+{"text": "Maestro export succeeded before anyone said 'don't talk to me until coffee.'"}
+{"text": "Sync Block detected: two engineers, one hallway, zero coffees."}
+{"text": "Playwright test passed: step field survived accidental 'covfefe'."}
+{"text": "Maestro history store captured who deleted 'Buy more coffee.'"}
+{"text": "EMSS Logs CRITICAL: breakroom coffee pot empty."}
+{"text": "Grok parser warning: [ESPRESSO_OVERFLOW] is not yet a supported index tag."}
+{"text": "Suppression rule active for the 3 PM post-coffee crash window."}
+{"text": "OpenSearch query returned in milliseconds, human reply pending caffeine."}
+{"text": "CODA clocksync complete; 10:00 AM coffee break excuses disabled."}
+{"text": "Clockcalc says cold brew completes in exactly 7,200 seconds."}
+{"text": "SpaceTrack API is online; coffee-pot API still returns 404."}
+{"text": "CODA also stands for Coffee Overdose Drives Architecture on Fridays."}
