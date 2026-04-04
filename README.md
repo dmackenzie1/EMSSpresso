@@ -75,6 +75,28 @@ Example:
 SCREENSHOT_PATH=/pricing SCREENSHOT_DIR=artifacts/screens npm run screenshot --workspace=apps/client
 ```
 
+## Run EMSSpressoBot on Any Page (Console Loader)
+
+Paste this into a browser DevTools console to load the standalone bot script from this repository:
+
+```js
+(() => {
+  const url = "https://raw.githubusercontent.com/<owner>/<repo>/<branch>/utils/emsspressobot.js";
+  fetch(url)
+    .then((r) => r.text())
+    .then((code) => (0, eval)(code));
+})();
+```
+
+Replace `<owner>`, `<repo>`, and `<branch>` with your GitHub values.
+
+Optional bookmarklet-string helper (run once in console, then paste the copied output as a bookmark URL):
+
+```js
+const u = "https://raw.githubusercontent.com/<owner>/<repo>/<branch>/utils/emsspressobot.js";
+copy(`javascript:(()=>fetch('${u}').then(r=>r.text()).then(code=>(0,eval)(code)))()`);
+```
+
 ## Documentation & Change Management
 
 To help us *learn from our history*, this repository uses a lightweight documentation workflow for every Codex-assisted change:

@@ -8,8 +8,10 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 
 ### Added
 - Added a new `Wrappers` route/page that presents EMSS/TalkyBot/CODA/GitLab/Wiki links as “EMSSpresso-mode” cards and loads the selected target in an embedded iframe panel with direct open-in-new-tab fallback actions. Intent: validate a cleaner, funnier in-product wrapper experience for real EMSS destinations without leaving the site shell.
+- Added `utils/emsspressobot.js` as a one-line console-paste utility that spawns an animated EMSSpressoBot overlay with built-in SVG art, rotating dialogue, and synthesized sound cues on arbitrary websites. Intent: enable portable “bring your own bot” demos without requiring site integration or external assets.
 
 ### Changed
+- Improved `utils/emsspressobot.js` follow-up behavior by expanding dialogue variety, removing occasional mirrored/backward rendering, and changing movement to proximity-triggered dodge-and-return motion that better matches the in-app mascot feel. Intent: address user feedback so the portable console bot feels more authentic and visually consistent during demos.
 - Temporarily removed the `Wrappers` entry from top navigation and disabled the `/wrappers` route so users no longer see or enter the currently non-functional wrapper flow. Intent: prevent broken wrapper UX from appearing in the live product until integrations are reliable.
 - Updated Wrappers launch behavior so each button opens a new EMSSpresso-hosted `/wrappers?site=<slug>` tab that keeps the avatar/shell visible while rendering the destination in a large iframe, with popup-block fallback to inline same-page iframe rendering. Intent: satisfy the new-page wrapper request while preserving a near-full-width embedded view when new tabs are blocked.
 - Simplified the `Wrappers` page into a minimal launchpad that removes iframe embedding, descriptive text, and source-link cards, replacing them with direct one-click buttons (e.g., CODA, TalkyBot, EMSS Logs) that open destinations in a new browser window/tab. Intent: match stakeholder preference for a faster, cleaner jump-off experience.
@@ -47,6 +49,9 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Normalized live stat timestamps to `YYYY-MM-DDTHH:MM:SS` by trimming milliseconds/timezone output at the API source and formatting table rendering accordingly. Intent: keep telemetry timestamps concise and consistent for scanning.
 
 ### Docs
+- Updated `README.md` with a “Run EMSSpressoBot on Any Page” section that includes a raw-GitHub console loader snippet and bookmarklet helper template for portable bot injection by URL. Intent: give users a direct copy/paste path to launch EMSSpressoBot on arbitrary pages from a shared link.
+- Added branch note `2026-04-04-work-emsspressobot-console-followup.md` documenting the sayings/movement/orientation follow-up, mandatory pre-work review completion, and validation checks. Intent: preserve rationale and experiment history for the console bot refinement pass.
+- Added branch note `2026-04-04-work-emsspressobot-console-script.md` documenting mandatory pre-work review completion, implementation details, and verification checks for the console bot utility. Intent: preserve rationale and maintenance history for this portable script addition.
 - Added branch note `2026-04-04-work-live-stats-emsspresso-autofill.md` documenting mandatory pre-work review completion, implementation decisions, and verification notes for the Live EMSSpresso feed auto-population fix. Intent: preserve rationale and maintenance history for this feed reliability update.
 - Added branch note `2026-04-04-work-hide-wrappers-nav.md` documenting mandatory pre-work review completion and temporary wrappers visibility rollback rationale. Intent: preserve why wrapper navigation was hidden while integrations are unavailable.
 - Added branch note `2026-04-04-work-wrappers-iframe-new-page.md` documenting mandatory pre-work review completion, new-tab wrapper strategy, popup fallback behavior, and follow-up iframe-policy handling ideas. Intent: preserve decision history for this wrapper UX iteration.
