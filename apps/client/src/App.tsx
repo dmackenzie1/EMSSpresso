@@ -60,59 +60,6 @@ const wrappedSites: WrappedSite[] = [
   }
 ];
 
-const coreFeatures = [
-  {
-    title: 'Talky-Bot Loop Clarity',
-    summary: 'Real-time transcription that keeps voice loops searchable while still sounding human.',
-    objective: 'Auto-tag handoff phrases and cut missed calls.'
-  },
-  {
-    title: 'CODA Timeline Discipline',
-    summary: 'Synchronized replay language that makes debates evidence-first.',
-    objective: 'Keep every console in the same second before analysis.'
-  },
-  {
-    title: 'Maestro Procedure Confidence',
-    summary: 'Structured authoring copy that reinforces clean execution habits.',
-    objective: 'Turn procedures into clear verb/owner/completion checklists.'
-  },
-  {
-    title: 'AEGIS Route Readiness',
-    summary: 'Lunar terrain callouts tuned for EVA planning and console coordination.',
-    objective: 'Keep route/hazard notes consistent across the team.'
-  },
-  {
-    title: 'EMSS Logs Signal Quality',
-    summary: 'Alert humor that still nudges threshold hygiene and ownership.',
-    objective: 'Separate noisy bursts from true critical signals quickly.'
-  },
-  {
-    title: 'Handoff Roast Radar',
-    summary: 'Catches vague “someone should...” language before it escapes into shift handoffs.',
-    objective: 'Rewrite fuzzy ownership into named actions before logs get dramatic.'
-  },
-  {
-    title: 'Snack Diplomacy Scheduler',
-    summary: 'Pairs long review windows with snack + brew reminders so patience stays online.',
-    objective: 'Lower hallway negotiation latency during multi-console crunch hours.'
-  },
-  {
-    title: 'Teapot 418 Early Warning',
-    summary: 'Flags coffee-machine risk patterns before they become CRITICAL cultural incidents.',
-    objective: 'Escalate from “huh, weird noise” to “backup brew engaged” in one scan.'
-  },
-  {
-    title: 'Checklist Comedy Assist',
-    summary: 'Injects short mission-safe jokes beside dense steps to improve recall under stress.',
-    objective: 'Keep procedure focus high at 02:17 without turning the page into stand-up.'
-  },
-  {
-    title: 'Brew Queue Harmonizer',
-    summary: 'Smooths espresso demand spikes so teams avoid line-based morale collapse.',
-    objective: 'Coordinate order timing with peak alert windows and protect flow state.'
-  }
-];
-
 function parsePromptLine(line: string): string | null {
   try {
     const parsed = JSON.parse(line) as { text?: string };
@@ -448,18 +395,6 @@ function Home() {
               <p className="stat-chip-body">{highlight.body}</p>
             </div>
           ))}
-        </div>
-        <div className="space-y-3">
-          <h3 className="text-2xl font-extrabold text-slate-100">Core productivity modules</h3>
-          <div className="home-feature-grid">
-            {coreFeatures.map((feature, index) => (
-              <article key={feature.title} className={`home-feature-card feature-tilt-${(index % 5) + 1}`}>
-                <p className="home-feature-title">{feature.title}</p>
-                <p className="home-feature-summary">{feature.summary}</p>
-                <p className="home-feature-objective">{feature.objective}</p>
-              </article>
-            ))}
-          </div>
         </div>
       </div>
     </section>
