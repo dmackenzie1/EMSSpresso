@@ -1,5 +1,5 @@
 import { NavLink, Route, Routes } from 'react-router-dom';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { api } from './services/api';
 import type { LiveStat, LiveStatsResponse, PricingTier } from './types';
@@ -28,6 +28,45 @@ function parsePromptLine(line: string): string | null {
   }
 }
 
+
+function formatStatTimestamp(timestamp: string): string {
+  return timestamp.includes('.') ? timestamp.split('.')[0].replace('Z', '') : timestamp.replace('Z', '');
+}
+
+function useBlip() {
+  const audioContextRef = useRef<AudioContext | null>(null);
+
+  return useCallback(() => {
+    const AudioCtx = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) {
+      return;
+    }
+
+    if (!audioContextRef.current) {
+      audioContextRef.current = new AudioCtx();
+    }
+
+    const ctx = audioContextRef.current;
+    if (ctx.state === 'suspended') {
+      void ctx.resume();
+    }
+
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    oscillator.type = 'triangle';
+    oscillator.frequency.value = 932;
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.03, ctx.currentTime + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.08);
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+    oscillator.start();
+    oscillator.stop(ctx.currentTime + 0.09);
+  }, []);
+}
+
 function OveractiveCoach() {
   const viewportPadding = 16;
   const avatarWidth = 176;
@@ -41,6 +80,7 @@ function OveractiveCoach() {
   const [showMessage, setShowMessage] = useState(true);
   const [isSipping, setIsSipping] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
+  const playBlip = useBlip();
   const scurryIntervalRef = useRef<number | null>(null);
   const scurryTimeoutRef = useRef<number | null>(null);
   const hideMessageTimeoutRef = useRef<number | null>(null);
@@ -140,6 +180,7 @@ function OveractiveCoach() {
     const promptId = window.setInterval(() => setIdx((v) => (v + 1) % prompts.length), 12000);
     const announceId = window.setInterval(() => {
       setShowMessage(true);
+      playBlip();
       clearAnnounceTimeouts();
       hideMessageTimeoutRef.current = window.setTimeout(() => {
         setShowMessage(false);
@@ -157,7 +198,7 @@ function OveractiveCoach() {
       window.clearInterval(announceId);
       clearAnnounceTimeouts();
     };
-  }, [prompts.length]);
+  }, [playBlip, prompts.length]);
 
   useEffect(
     () => () => {
@@ -205,8 +246,8 @@ function Layout({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </header>
-      <main className="w-full md:w-3/4 mx-auto px-4 md:px-8 pb-8 space-y-5">{children}</main>
-      <footer className="w-full md:w-3/4 mx-auto px-4 md:px-8 pb-6 text-right text-xs text-cyan-200/80">Welcome to EMS Espresso.</footer>
+      <main className="w-full md:w-3/4 mx-auto px-4 md:px-8 pt-5 pb-8 space-y-5">{children}</main>
+      <footer className="w-full md:w-3/4 mx-auto px-4 md:px-8 pb-6 text-right text-xs text-cyan-200/80">Welcome to EMSSpresso.</footer>
       <OveractiveCoach />
     </div>
   );
@@ -306,6 +347,7 @@ function LiveStats() {
   const [offset, setOffset] = useState(0);
   const offsetRef = useRef(0);
   const loadingRef = useRef(false);
+  const playBlip = useBlip();
 
   const load = async () => {
     if (loadingRef.current) {
@@ -318,6 +360,9 @@ function LiveStats() {
     try {
       const data: LiveStatsResponse = await api.liveStats(nextOffset, 120);
       setStats((prev) => [...prev, ...data.stats]);
+      if (data.count > 0) {
+        playBlip();
+      }
       const updatedOffset = nextOffset + data.count;
       offsetRef.current = updatedOffset;
       setOffset(updatedOffset);
@@ -362,7 +407,7 @@ function LiveStats() {
             {stats.map((stat) => (
               <tr key={stat.id} className="border-t border-white/10">
                 <td>{stat.id}</td>
-                <td>{stat.timestamp}</td>
+                <td>{formatStatTimestamp(stat.timestamp)}</td>
                 <td>{stat.type}</td>
                 <td>{stat.zone}</td>
                 <td>{stat.trend}</td>
@@ -382,6 +427,7 @@ function LiveStats() {
 
 function Pricing() {
   const [tiers, setTiers] = useState<PricingTier[]>([]);
+  const supportDrinks = ['buy us a latte', 'buy us a cappachino', 'buy us an espresso', 'buy us a mocha'];
 
   useEffect(() => {
     let isActive = true;
@@ -399,7 +445,7 @@ function Pricing() {
 
   return (
     <div className="space-y-4">
-      {tiers.map((tier) => (
+      {tiers.map((tier, index) => (
         <Card key={tier.name} title={tier.name}>
           <p className="text-lg font-bold text-cyan-100">{tier.price}</p>
           <p className="mt-2 text-slate-200">{tier.description}</p>
@@ -408,7 +454,7 @@ function Pricing() {
               <li key={feature}>{feature}</li>
             ))}
           </ul>
-          <p className="mt-4 text-amber-100 text-sm">Buy us a beer link coming soon.</p>
+          <p className="mt-4 text-amber-100 text-sm">{supportDrinks[Math.min(index, supportDrinks.length - 1)]}.</p>
         </Card>
       ))}
     </div>

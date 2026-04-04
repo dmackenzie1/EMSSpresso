@@ -48,7 +48,7 @@
 }
 
 .header-top-row {
-  @apply flex flex-col gap-2 md:flex-row md:items-end md:justify-between;
+  @apply flex flex-col gap-2 md:flex-row md:items-start md:justify-between;
 }
 
 .header-title {
@@ -60,7 +60,7 @@
 }
 
 .header-tagline {
-  @apply text-3xl italic font-extrabold leading-none text-amber-100 text-left md:text-right md:self-end;
+  @apply text-3xl italic font-extrabold leading-none text-yellow-300 text-left md:text-right md:self-start md:pt-1;
 }
 
 .coach-bubble {
@@ -87,7 +87,7 @@
   background: transparent;
   border: 0;
   padding: 0;
-  box-shadow: none;
+  box-shadow: 0 -10px 18px rgba(11, 18, 32, 0.28);
   cursor: not-allowed;
 }
 
