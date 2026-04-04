@@ -31,7 +31,7 @@
   <ellipse cx="160" cy="232" rx="118" ry="28" fill="url(#metal)"/>
   <ellipse cx="160" cy="229" rx="86" ry="18" fill="#BDC7D8" opacity="0.8"/>
 
-  <g transform="translate(0 16)">
+  <g transform="translate(12 24)">
   <rect x="52" y="106" width="22" height="52" rx="10" fill="#CBD3E2"/>
   <rect x="246" y="106" width="22" height="52" rx="10" fill="#CBD3E2"/>
 

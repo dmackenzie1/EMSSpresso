@@ -2,50 +2,20 @@ import { NavLink, Route, Routes } from 'react-router-dom';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { api } from './services/api';
-import type { ChartResponse, MetricResponse } from './types';
+import type {
+  AlertItem,
+  ChartResponse,
+  EspressoResponse,
+  LiveStat,
+  LiveStatsResponse,
+  MetricResponse,
+  PanicResponse,
+  PricingTier,
+  Testimonial
+} from './types';
 import espressoBot from './assets/espresso-bot.svg';
 
 const navItems = ['Home', 'Features', 'Dashboard', 'Live Stats', 'Settings', 'Pricing', 'FAQ', 'Science', 'Testimonials'];
-
-interface AlertItem {
-  id: number;
-  severity: string;
-  message: string;
-}
-
-interface PanicResponse {
-  title: string;
-  recommendation: string;
-  status: string;
-  estimatedStabilization: string;
-}
-
-interface EspressoResponse {
-  dispatchId: string;
-  status: string;
-  caffeineIncrease: number;
-  focusIncrease: number;
-  message: string;
-}
-
-interface LiveStat {
-  id: string;
-  type: string;
-  zone: string;
-  trend: string;
-  value: number;
-  message: string;
-}
-
-interface PricingTier {
-  name: string;
-  price: string;
-}
-
-interface Testimonial {
-  name: string;
-  quote: string;
-}
 
 function Mascot({ compact = false }: { compact?: boolean }) {
   return (
@@ -345,9 +315,9 @@ function Dashboard() {
           return;
         }
 
-        setMetrics(m as MetricResponse);
-        setCharts(c as ChartResponse);
-        setAlerts(a as AlertItem[]);
+        setMetrics(m);
+        setCharts(c);
+        setAlerts(a);
       })
       .catch(() => {
         // Keep loading message on failure.
@@ -358,7 +328,7 @@ function Dashboard() {
     };
   }, []);
 
-  const statusCards = useMemo(
+  const statusCards = useMemo<Array<[string, number]>>(
     () => (metrics ? [['Focus Index', metrics.focusIndex], ['Productivity', metrics.productivityScore], ['Readiness', metrics.readinessScore]] : []),
     [metrics]
   );
@@ -379,10 +349,10 @@ function Dashboard() {
 
       <Card title="Mission Action Center">
         <div className="flex gap-3 flex-wrap">
-          <button className="btn-danger" onClick={async () => setPanicData((await api.panic()) as PanicResponse)}>
+          <button className="btn-danger" onClick={async () => setPanicData(await api.panic())}>
             What Is Going On?
           </button>
-          <button className="btn-primary" onClick={async () => setDispatch((await api.espresso()) as EspressoResponse)}>
+          <button className="btn-primary" onClick={async () => setDispatch(await api.espresso())}>
             I Need Espresso
           </button>
         </div>
@@ -426,7 +396,7 @@ function LiveStats() {
     const nextOffset = offsetRef.current;
 
     try {
-      const data = (await api.liveStats(nextOffset, 120)) as { stats: LiveStat[]; count: number };
+      const data: LiveStatsResponse = await api.liveStats(nextOffset, 120);
       setStats((prev) => [...prev, ...data.stats]);
       const updatedOffset = nextOffset + data.count;
       offsetRef.current = updatedOffset;
@@ -502,7 +472,7 @@ function Pricing() {
 
     api.pricing().then((data) => {
       if (isActive) {
-        setTiers(data as PricingTier[]);
+        setTiers(data);
       }
     });
 
@@ -546,7 +516,7 @@ function Testimonials() {
 
     api.testimonials().then((data) => {
       if (isActive) {
-        setItems(data as Testimonial[]);
+        setItems(data);
       }
     });
 

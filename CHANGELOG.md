@@ -7,6 +7,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 ## [Unreleased]
 
 ### Fixed
+- Hardened `/api/live-stats` query handling to clamp invalid or negative `offset`/`limit` values before generating stats. Intent: prevent unstable API behavior from malformed query parameters.
 - Cleared pending assistant message/sip timeouts in `App.tsx` effect cleanups to prevent post-unmount state updates during rapid navigation. Intent: reduce flaky UI behavior from timer leaks.
 - Updated nav route slug generation to replace all whitespace sequences instead of only the first space. Intent: prevent malformed links if labels gain multiple spaces.
 
@@ -15,6 +16,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 
 ### Changed
 - Top-aligned the “More Caffeine = More Productivity” header tagline with the EMSSpresso Bot title block and increased its display size. Intent: keep brand headline elements visually aligned and equally prominent.
+- Consolidated client API/domain interfaces into `client/src/types/index.ts` and converted `api.ts` to strongly typed endpoint helpers consumed directly by `App.tsx`. Intent: reduce duplicated type definitions and eliminate unsafe response casting across views.
 - Moved the primary EMSSpresso title/tagline treatment into the top header area so branding and messaging stay visible at the top of the page.
 - Removed header and content frame border lines to keep the page chrome visually clean.
 - Refactored the main client app view to use clearer component formatting and explicit response interfaces for dashboard, pricing, testimonials, and live stats.
@@ -28,6 +30,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Adjusted the Espresso Bot SVG geometry so the cup now visually rests on the saucer instead of hovering above it.
 - Updated the assistant avatar to dodge around the screen when hovered, creating an evasive interactive mascot behavior.
 - Further aligned the espresso cup artwork so it now sits directly on the plate with no visible floating gap.
+- Repositioned the espresso avatar artwork within the SVG so the cup sits in the center of the saucer instead of on the rear rim. Intent: match the original reference composition and fix visible misalignment in the mascot pose.
 
 ### Docs
 - Backfilled release notes from Git history so prior UI and tooling changes are visible without reading raw commit logs.
