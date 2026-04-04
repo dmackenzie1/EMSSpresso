@@ -5,7 +5,40 @@ import { api } from './services/api';
 import type { LiveStat, LiveStatsResponse, PricingTier } from './types';
 import espressoBot from './assets/espresso-bot.svg';
 
-const navItems = ['Home', 'Features', 'Live Stats', 'Pricing', 'Science'];
+const navItems = ['Home', 'Live Stats', 'Pricing', 'Science'];
+
+const coreFeatures = [
+  {
+    title: 'Talky-Bot Loop Clarity',
+    summary: 'Real-time transcription that keeps voice loops searchable while still sounding human.',
+    objective: 'Auto-tag handoff phrases and cut missed calls.'
+  },
+  {
+    title: 'CODA Timeline Discipline',
+    summary: 'Synchronized replay language that makes debates evidence-first.',
+    objective: 'Keep every console in the same second before analysis.'
+  },
+  {
+    title: 'Maestro Procedure Confidence',
+    summary: 'Structured authoring copy that reinforces clean execution habits.',
+    objective: 'Turn procedures into clear verb/owner/completion checklists.'
+  },
+  {
+    title: 'AEGIS Route Readiness',
+    summary: 'Lunar terrain callouts tuned for EVA planning and console coordination.',
+    objective: 'Keep route/hazard notes consistent across the team.'
+  },
+  {
+    title: 'EMSS Logs Signal Quality',
+    summary: 'Alert humor that still nudges threshold hygiene and ownership.',
+    objective: 'Separate noisy bursts from true critical signals quickly.'
+  },
+  {
+    title: 'Catalog-Backed Humor Engine',
+    summary: 'Content rotation powered by categorized EMSS reference lines.',
+    objective: 'Keep prompts specific, fast to scan, and mission-safe.'
+  }
+];
 
 function parsePromptLine(line: string): string | null {
   try {
@@ -248,6 +281,41 @@ const Card = ({ title, children }: { title: string; children: ReactNode }) => (
 );
 
 function Home() {
+  const [bannerStats, setBannerStats] = useState<LiveStat[]>([]);
+  const [bannerIndex, setBannerIndex] = useState(0);
+
+  useEffect(() => {
+    let isActive = true;
+
+    api
+      .liveStats(0, 2)
+      .then((data) => {
+        if (isActive) {
+          setBannerStats(data.stats);
+        }
+      })
+      .catch(() => {
+        // Keep fallback banner copy if live stats fetch fails.
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (bannerStats.length < 2) {
+      return;
+    }
+
+    const id = window.setInterval(() => {
+      setBannerIndex((prev) => (prev + 1) % bannerStats.length);
+    }, 4200);
+
+    return () => window.clearInterval(id);
+  }, [bannerStats]);
+
+  const activeBannerStat = bannerStats[bannerIndex];
   const ecosystemVariants = [
     'EMSSpresso sits inside your real stack: Talky-Bot, CODA, Maestro, AEGIS, and EMSS Logs—with caffeine as coordination glue.',
     'Think of this as a mission-room mood board: same EMSS tools, faster handoffs, fewer “who owns this?” moments, and better coffee timing.',
@@ -284,6 +352,15 @@ function Home() {
   return (
     <section className="p-7 md:p-10 hero-poster">
       <div className="space-y-7">
+        <div className="live-banner" aria-live="polite">
+          <p className="live-banner-label">Mini Live Stats</p>
+          <p className="live-banner-message">{activeBannerStat ? activeBannerStat.message : 'Syncing live mission caffeine telemetry...'}</p>
+          {activeBannerStat && (
+            <p className="live-banner-meta">
+              {formatStatTimestamp(activeBannerStat.timestamp)} • {activeBannerStat.zone} • {activeBannerStat.type}
+            </p>
+          )}
+        </div>
         <div className="space-y-4">
           <h2 className="text-3xl font-extrabold">Your EMSS break-glass panel for coffee, coordination, and controlled chaos.</h2>
           <p>
@@ -310,58 +387,20 @@ function Home() {
             </div>
           ))}
         </div>
+        <div className="space-y-3">
+          <h3 className="text-2xl font-extrabold text-slate-100">Core productivity modules</h3>
+          <div className="home-feature-grid">
+            {coreFeatures.map((feature) => (
+              <article key={feature.title} className="home-feature-card">
+                <p className="home-feature-title">{feature.title}</p>
+                <p className="home-feature-summary">{feature.summary}</p>
+                <p className="home-feature-objective">{feature.objective}</p>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
-  );
-}
-
-function Features() {
-  const features = [
-    {
-      title: 'Talky-Bot Loop Clarity',
-      summary: 'Real-time transcription that keeps voice loops searchable while still sounding human.',
-      details: ['Auto-tag common handoff phrases for faster rewind.', 'Use short “confirm/repeat/own” prompts to prevent missed calls.', 'Mission-safe humor reminds teams to check channel quality first.']
-    },
-    {
-      title: 'CODA Timeline Discipline',
-      summary: 'Synchronized replay language that makes debates evidence-first.',
-      details: ['Clock-first phrasing keeps everyone in the same second.', 'Built-in “timeline before theories” prompts reduce drift.', 'Coffee cues map to load windows so teams pre-brief before spikes.']
-    },
-    {
-      title: 'Maestro Procedure Confidence',
-      summary: 'Structured authoring copy that reinforces clean execution habits.',
-      details: ['Step-writing guidance favors verbs, owners, and completion states.', 'Sync block messaging explains why sequence matters during busy operations.', 'Export/readback reminders turn procedural polish into muscle memory.']
-    },
-    {
-      title: 'AEGIS Route Readiness',
-      summary: 'Lunar terrain callouts tuned for EVA planning and console coordination.',
-      details: ['Map-layer language stays concrete: slope, route, hazard, backup.', 'Cross-console notes keep the team synced on one terrain picture.', 'Playful copy adds levity without obscuring geospatial decisions.']
-    },
-    {
-      title: 'EMSS Logs Signal Quality',
-      summary: 'Alert humor that still nudges toward threshold hygiene and ownership.',
-      details: ['Differentiate noisy bursts from true critical alerts.', 'Suppression messaging emphasizes accountability, not silence.', 'Fast “who owns this alert?” prompts shorten response loops.']
-    },
-    {
-      title: 'Catalog-Backed Humor Engine',
-      summary: 'Content rotation powered by categorized EMSS reference lines.',
-      details: ['Prompt variants map to app context instead of generic filler.', 'Science/blog snippets now re-use catalog language for continuity.', 'Every line is tuned for scan speed during long-shift operations.']
-    }
-  ];
-
-  return (
-    <div className="space-y-4 feature-grid">
-      {features.map((feature) => (
-        <Card key={feature.title} title={feature.title}>
-          <p className="mt-1 text-cyan-100/95 font-semibold">{feature.summary}</p>
-          <ul className="list-disc ml-5 mt-3 space-y-1">
-            {feature.details.map((detail) => (
-              <li key={detail}>{detail}</li>
-            ))}
-          </ul>
-        </Card>
-      ))}
-    </div>
   );
 }
 
@@ -716,7 +755,7 @@ export default function App() {
     <Layout>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/features" element={<Features />} />
+        <Route path="/features" element={<Home />} />
         <Route path="/live-stats" element={<LiveStats />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/science" element={<Science />} />

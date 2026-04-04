@@ -7,6 +7,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 ## [Unreleased]
 
 ### Changed
+- Consolidated the six product feature modules directly into a tighter Home-page grid, removed Features from top-level navigation, and added a rotating “Mini Live Stats” banner on Home that reuses existing live-stat message text while preserving the full Live Stats page. Intent: reduce page-hopping and put key productivity/context signals in the first-view homepage experience.
 - Simplified the Live Stats page into an "Admission Stats Feed" by removing offset/records-flow helper text and the manual "Load 1 now" control, while keeping the 20-row initial load plus continuous 5–10 second streaming updates and auto-scroll behavior. Intent: present the feed as a cleaner always-live experience without operator-facing debug controls.
 - Tuned live-stat sentiment generation so coffee-positive events (e.g., latte refills) emit positive deltas and coffee-shortage events ("needs coffee", "out of coffee") emit negative deltas. Intent: make feed trends match the message semantics and stakeholder expectations.
 - Standardized the repository into an NPM Workspace monorepo (`apps/client`, `apps/server`) and migrated the live stats generator and mock data directly into the React client, making the frontend a true Single Page Application (SPA) that no longer requires an API backend to function. Intent: align with the EMSS Standard Stack structure (like `talky-bot`) while making the project 100% open-source safe by removing proprietary backend dependencies.
@@ -32,6 +33,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Normalized live stat timestamps to `YYYY-MM-DDTHH:MM:SS` by trimming milliseconds/timezone output at the API source and formatting table rendering accordingly. Intent: keep telemetry timestamps concise and consistent for scanning.
 
 ### Docs
+- Added branch note `2026-04-04-work-home-feature-consolidation-banner.md` documenting required pre-work review, homepage feature consolidation, mini live-stats banner behavior, and screenshot limitation. Intent: preserve rationale and verification notes for this homepage information-architecture update.
 - Added branch note `2026-04-04-work-live-stats-feed-simplify.md` documenting mandatory pre-work review completion and this follow-up live-feed simplification/sentiment pass. Intent: preserve reviewer-driven rationale and implementation context for future live-stats tweaks.
 - Added branch note `2026-04-04-work-live-stats-generator-refresh.md` documenting mandatory pre-work review completion, generator redesign decisions, polling cadence changes, and screenshot tooling limitation. Intent: preserve rationale and verification notes for this live-stats overhaul.
 - Strengthened `AGENTS.md` with a mandatory pre-work documentation review policy that explicitly requires reading `reference/`, README, changelog context, and relevant branch-note history before implementation. Intent: enforce consistent historical/reference grounding for every new Codex task.
