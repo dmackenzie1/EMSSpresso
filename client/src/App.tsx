@@ -10,10 +10,10 @@ const navItems = ['Home', 'Features', 'Live Stats', 'Pricing', 'Science'];
 function Mascot({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`mascot ${compact ? 'mascot-compact' : ''}`}>
-      <img src={espressoBot} alt="Animal Espresso-Bot" className="w-20 h-20" />
+      <img src={espressoBot} alt="EMSSpresso Bot mascot" className="w-20 h-20" />
       <div>
-        <p className="font-bold text-cyan-100">Animal Espresso-Bot</p>
-        <p className="text-sm text-slate-200">EMSS mission beverage companion</p>
+        <p className="font-bold text-cyan-100">Espresso Bot</p>
+        <p className="text-sm text-slate-200">Fueling mission success, one cup at a time</p>
       </div>
     </div>
   );
@@ -268,11 +268,11 @@ function Home() {
           <h2 className="text-3xl font-extrabold">Your calm command center for coffee-powered operations.</h2>
           <p>
             EMSSpresso gives teams a shared mission rhythm when incidents stack up: what to brew, when to escalate, and how to keep
-            humans focused without burning them out.
+            humans focused without burning them out. The mission stays simple: fuel mission success, one cup at a time.
           </p>
           <p>
             This front page is your quick launch brief. Review current readiness, choose your caffeine strategy, and keep one eye on
-            live operational telemetry while the bot handles dispatch chatter.
+            live operational telemetry while Espresso Bot handles dispatch chatter and safety advisories.
           </p>
           <p>
             We designed the experience to feel like a poster wall in a mission room: clear objectives, visible numbers, and enough
@@ -280,25 +280,30 @@ function Home() {
           </p>
         </div>
         <aside className="space-y-3">
+          <p className="text-xs uppercase tracking-[0.24em] text-cyan-200/90">Infographic Highlights</p>
           <div className="stat-chip">
-            <p className="text-xs uppercase tracking-widest text-cyan-100">Key Metrics</p>
-            <p>Focus Index +11 this week across late-night operators.</p>
+            <p className="stat-chip-title">Mission Success</p>
+            <p className="stat-chip-body">Fueling mission success, one cup at a time with visible, role-aware guidance.</p>
           </div>
           <div className="stat-chip">
-            <p className="text-xs uppercase tracking-widest text-cyan-100">Objective</p>
-            <p>Convert alert fatigue into actionable coffee-and-focus playbooks.</p>
+            <p className="stat-chip-title">Productivity Objective</p>
+            <p className="stat-chip-body">Convert alert fatigue into actionable coffee-and-focus playbooks for on-console teams.</p>
           </div>
           <div className="stat-chip">
-            <p className="text-xs uppercase tracking-widest text-cyan-100">Coffee Scaling</p>
-            <p>Severity-based brewing adapts from light roast nudges to triple-shot escalation.</p>
+            <p className="stat-chip-title">Inductive Coffee Scaling</p>
+            <p className="stat-chip-body">Escalates from light roast nudges to triple-shot response as workload trends intensify.</p>
           </div>
           <div className="stat-chip">
-            <p className="text-xs uppercase tracking-widest text-cyan-100">Integration</p>
-            <p>Designed to fit ticket queues, shift handoffs, and operator runbooks.</p>
+            <p className="stat-chip-title">Predictive Brewing</p>
+            <p className="stat-chip-body">Pre-brew recommendations arrive ahead of known high-load windows.</p>
           </div>
           <div className="stat-chip">
-            <p className="text-xs uppercase tracking-widest text-cyan-100">Security Levels</p>
-            <p>Role-aware dispatch controls for Ground, Flight, and Critical Ops teams.</p>
+            <p className="stat-chip-title">Integration + Security</p>
+            <p className="stat-chip-body">Built for runbooks, handoffs, and security-based controls across Ground/Flight/Critical Ops.</p>
+          </div>
+          <div className="stat-chip">
+            <p className="stat-chip-title">Safety Advisories</p>
+            <p className="stat-chip-body">Advisories protect shift health while still letting teams raise max caffeine levels when justified.</p>
           </div>
         </aside>
       </div>
@@ -317,6 +322,10 @@ function Features() {
       description: 'Maps INFO/WARN/ERROR/CRITICAL to pre-agreed drink profiles so escalation decisions are instant and repeatable.'
     },
     {
+      title: 'Inductive Coffee Scaling',
+      description: 'Learns from repeated shift patterns to suggest the next-best caffeine level before teams ask for it.'
+    },
+    {
       title: 'Predictive Brewing',
       description: 'Forecasts demand spikes by reading trend lines before pages arrive, reducing scramble during shift surges.'
     },
@@ -327,6 +336,10 @@ function Features() {
     {
       title: 'Roast Escalation Mapping',
       description: 'Connects response playbooks to roast intensity so teams can communicate status in one shared language.'
+    },
+    {
+      title: 'Safety Advisories',
+      description: 'Publishes guardrails on max caffeine per role and shift so higher throughput never bypasses fatigue safeguards.'
     }
   ];
 

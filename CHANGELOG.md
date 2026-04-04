@@ -7,6 +7,8 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 ## [Unreleased]
 
 ### Changed
+- Restored the original generated assistant prompt set in `client/public/espresso-lines.jsonl` and performed a second-pass homepage infographic text-box refresh (mission success, predictive brewing, integration/security, safety advisories) with stronger visual chip styling. Intent: address reviewer follow-up for generated-line parity while improving flyer-like readability and wording alignment to the reference image direction.
+- Aligned the app’s Espresso Bot avatar and core mission copy to the new `reference/Initial_Image.png` and `reference/Initial_Chat.txt` ground-truth artifacts, including refreshed homepage/features language and assistant prompt lines (predictive brewing, inductive coffee scaling, safety advisories, integration/security framing). Intent: keep the live product visuals and messaging consistent with stakeholder-approved reference materials.
 - Updated app copy/visual polish to reflect EMSS wordplay ("Welcome to EMSSpresso"), added header-to-main spacing, restored the "More Caffeine = More Productivity" line to a yellow top-aligned treatment, and refined pricing CTAs to "buy us a latte/cappachino/espresso/mocha." Intent: align brand language and hierarchy with stakeholder feedback.
 - Added a subtle UI blip sound when assistant/live-stats text appears and deepened the avatar plate/shadow treatment for clearer mascot contrast. Intent: improve perceived responsiveness and visual depth without changing layout structure.
 
@@ -14,6 +16,8 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Normalized live stat timestamps to `YYYY-MM-DDTHH:MM:SS` by trimming milliseconds/timezone output at the API source and formatting table rendering accordingly. Intent: keep telemetry timestamps concise and consistent for scanning.
 
 ### Docs
+- Added branch note `2026-04-04-work-reference-second-pass.md` to capture the generated-line restoration request and follow-up text-box styling decisions. Intent: preserve review-driven rationale for this refinement pass.
+- Added branch note `2026-04-04-work-reference-ground-truth.md` documenting reference-artifact alignment decisions, constraints, and follow-ups. Intent: preserve why and how this copy/art pass was executed.
 - Added branch note `2026-04-04-work-brand-audio-spacing.md` to capture implementation decisions, tests, and follow-ups for this brand/audio/spacing pass. Intent: preserve maintenance context for future UI copy and interaction tweaks.
 
 ### Chore
