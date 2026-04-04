@@ -70,6 +70,18 @@ Example:
 SCREENSHOT_PATH=/pricing SCREENSHOT_DIR=artifacts/screens npm run screenshot
 ```
 
+
+## Documentation & Change Management
+
+To help us *learn from our history*, this repository now uses a lightweight documentation workflow for every Codex-assisted change:
+
+- `AGENTS.md`: repository workflow rules for documenting changes.
+- `CHANGELOG.md`: high-level running log of notable changes.
+- `docs/branch-notes/`: branch-level notes that capture objective, work log, what worked, what did not work, and follow-ups.
+- `docs/BRANCH_NOTE_TEMPLATE.md`: starter template for new branch notes.
+
+When opening a PR, update both the changelog and the relevant branch note so future contributors can understand decisions quickly.
+
 ## Mock API Endpoints
 
 - `GET /api/health`
