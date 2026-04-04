@@ -381,7 +381,7 @@ function LiveStats() {
     const nextOffset = offsetRef.current;
 
     try {
-      const data: LiveStatsResponse = await api.liveStats(nextOffset, 120);
+      const data: LiveStatsResponse = await api.liveStats(nextOffset, 1);
       setStats((prev) => [...prev, ...data.stats]);
       if (data.count > 0) {
         playBlip();
@@ -395,20 +395,64 @@ function LiveStats() {
   };
 
   useEffect(() => {
-    void load();
-    const id = setInterval(() => {
-      void load();
-    }, 1800);
+    let isActive = true;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
 
-    return () => clearInterval(id);
-  }, []);
+    const schedule = () => {
+      const delay = 5000 + Math.floor(Math.random() * 5001);
+      timeoutId = setTimeout(() => {
+        if (!isActive) {
+          return;
+        }
+        void load().finally(() => {
+          if (isActive) {
+            schedule();
+          }
+        });
+      }, delay);
+    };
+
+    const init = async () => {
+      if (loadingRef.current) {
+        return;
+      }
+
+      loadingRef.current = true;
+      try {
+        const initialData: LiveStatsResponse = await api.liveStats(0, 20);
+        if (!isActive) {
+          return;
+        }
+        setStats(initialData.stats);
+        offsetRef.current = initialData.offset + initialData.count;
+        setOffset(offsetRef.current);
+        if (initialData.count > 0) {
+          playBlip();
+        }
+      } finally {
+        loadingRef.current = false;
+      }
+
+      if (isActive) {
+        schedule();
+      }
+    };
+
+    void init();
+
+    return () => {
+      isActive = false;
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
+    };
+  }, [playBlip]);
 
   return (
     <div className="space-y-4">
       <Card title="Never-Ending Mission Stats Feed">
         <p className="mb-2">
-          Hundreds of variable stat lines stream in with timestamped fake game-like telemetry: focus buffs, hydration penalties,
-          espresso crits, and oddball morale swings.
+          Starts with 20 entries, then adds one fresh update every 5–10 seconds using a large fake-name generator and relatable EMSS coffee actions.
         </p>
         <p className="text-cyan-300 text-sm">Records loaded: {stats.length}</p>
         <p className="text-xs text-slate-300">Next offset: {offset}</p>
@@ -442,7 +486,7 @@ function LiveStats() {
         </table>
       </div>
       <button className="btn-secondary" onClick={() => void load()}>
-        Load 120 more stats
+        Load 1 now
       </button>
     </div>
   );

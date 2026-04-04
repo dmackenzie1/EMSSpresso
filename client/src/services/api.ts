@@ -29,7 +29,7 @@ export const api = {
   pricing: (): Promise<PricingTier[]> => json('/pricing'),
   testimonials: (): Promise<Testimonial[]> => json('/testimonials'),
   events: (): Promise<Record<string, unknown>[]> => json('/events'),
-  liveStats: (offset = 0, limit = 120): Promise<LiveStatsResponse> => {
+  liveStats: (offset = 0, limit = 20): Promise<LiveStatsResponse> => {
     const query = new URLSearchParams({ offset: String(offset), limit: String(limit) });
     return json(`/live-stats?${query.toString()}`);
   },
