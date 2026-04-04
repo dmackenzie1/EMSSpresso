@@ -26,6 +26,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Adjusted the Espresso Bot SVG geometry so the cup now visually rests on the saucer instead of hovering above it.
 - Updated the assistant avatar to dodge around the screen when hovered, creating an evasive interactive mascot behavior.
 - Further aligned the espresso cup artwork so it now sits directly on the plate with no visible floating gap.
+- Repositioned the espresso avatar artwork within the SVG so the cup sits in the center of the saucer instead of on the rear rim. Intent: match the original reference composition and fix visible misalignment in the mascot pose.
 
 ### Docs
 - Backfilled release notes from Git history so prior UI and tooling changes are visible without reading raw commit logs.
