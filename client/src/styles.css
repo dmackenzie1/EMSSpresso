@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.btn-primary {@apply px-4 py-2 rounded-xl bg-cyan-400 text-slate-950 font-semibold hover:bg-cyan-300 transition;}
+.btn-secondary {@apply px-4 py-2 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20 transition;}
+.btn-danger {@apply px-4 py-2 rounded-xl bg-rose-500/80 hover:bg-rose-400 font-semibold;}
+
+.mascot {@apply flex items-center gap-3 rounded-2xl border border-cyan-300/30 bg-cyan-300/10 p-3;}
+.mascot-compact {@apply py-2 px-3;}
+
+@keyframes jitters {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-1px, 1px) rotate(-1deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  60% { transform: translate(-1px, 0px) rotate(0deg); }
+  80% { transform: translate(1px, 1px) rotate(1deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes sip {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(-8deg); }
+}
+
+.animate-jitters { animation: jitters 0.16s linear infinite; }
+.animate-sip { animation: sip 0.45s ease-in-out 2; }
