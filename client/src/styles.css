@@ -37,8 +37,23 @@
 }
 
 .coach-bubble {
+  position: relative;
   max-width: 280px;
+  border-radius: 14px;
   @apply bg-cyan-100/95 text-slate-900 p-3 shadow-lg border border-cyan-300;
+}
+
+.coach-bubble::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  bottom: -10px;
+  width: 16px;
+  height: 16px;
+  transform: rotate(45deg);
+  background: rgba(224, 242, 254, 0.95);
+  border-right: 1px solid rgba(103, 232, 249, 0.9);
+  border-bottom: 1px solid rgba(103, 232, 249, 0.9);
 }
 
 .assistant-avatar {

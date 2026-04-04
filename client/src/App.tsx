@@ -70,9 +70,9 @@ function OveractiveCoach() {
   }
 
   return (
-    <div className="fixed z-50 right-3 bottom-2 flex items-end gap-3 pointer-events-none">
+    <div className="fixed z-50 right-3 bottom-2 flex flex-col items-end gap-2 pointer-events-none">
       {showMessage && (
-        <div className="coach-bubble pointer-events-auto">
+        <div className="coach-bubble pointer-events-auto mr-6">
           <p className="text-sm text-slate-900">{prompts[idx]}</p>
         </div>
       )}
