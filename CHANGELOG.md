@@ -15,11 +15,13 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Restored pricing/data page reliability in deployed HTTPS environments by changing the client API fallback from hardcoded `http://localhost:4000/api` to same-origin `/api` (with local Vite dev fallback still on port 4000), and added an explicit Pricing error card so failures no longer appear as a missing page. Intent: ensure `/pricing` is visibly present and functional instead of silently rendering empty when API base URL resolution fails.
 
 ### Docs
+- Added branch note `2026-04-04-work-espresso-bot-more-sayings.md` documenting mandatory pre-work review completion plus the expanded sayings request for both website and embeddable script surfaces. Intent: preserve why this copy-focused bot refresh was made and what areas were intentionally included.
 - Added branch note `2026-04-04-work-footer-hosted-bot-loader.md` documenting mandatory pre-work review, hosted loader decisions, and validation notes for this follow-up request. Intent: preserve why footer/install copy now points at the deployed EMSSpresso domain.
 - Added branch note `2026-04-04-work-footer-add-emsspressobot.md` documenting mandatory pre-work review completion, footer CTA + setup-page decisions, and verification notes. Intent: preserve implementation rationale for this EMSSpressoBot onboarding path.
 - Added branch note `2026-04-04-work-pricing-page-restore.md` documenting mandatory pre-work review completion, API fallback decisions, verification commands, and screenshot-tooling limitation. Intent: preserve rationale and maintenance context for this pricing-page recovery fix.
 
 ### Changed
+- Expanded the EMSSpressoBot dialogue pools by adding ~100 new humorous mission-safe sayings to both the website prompt source (`apps/client/public/espresso-lines.jsonl`) and the embeddable loader script line set (`apps/client/public/emsspressobot.js` + `utils/emsspressobot.js`). Intent: give users much higher phrase variety during both in-app browsing and external page demos.
 - Updated the global footer CTA copy to remove quotes and correct naming (`Add EMSSpresso-Bot to your own page.`), and switched installation snippets to load from `http://emsspresso.emss-mess.org/emsspressobot.js` instead of repository placeholder paths. Intent: make bot installation wording clearer and provide a ready-to-use hosted import URL for external pages.
 - Published the portable loader script to `apps/client/public/emsspressobot.js` so production builds serve it directly from the EMSSpresso site domain. Intent: keep the install flow stable and independent from raw-repo URLs.
 
