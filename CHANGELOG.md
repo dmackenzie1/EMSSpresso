@@ -11,6 +11,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 
 ### Changed
 - Restyled the Live Stats page into a transcript-like stream with dark segmented rows, speaker badges, timestamp/play metadata, and compact secondary context lines while preserving the existing auto-generated feed cadence. Intent: match stakeholder-requested mission loop transcript aesthetics so live updates are easier to scan at a glance.
+- Removed the `▶` play indicator from each Live Stats transcript metadata row while keeping speaker/time and sub-metadata details unchanged. Intent: simplify the live feed row chrome and remove transport-style visual noise.
 - Updated `nginx/proxy.conf` so `http://localhost` (port 80) directly serves the EMSSpresso app/API instead of redirecting to HTTPS, and added a `Permissions-Policy: notifications=()` response header on both HTTP and HTTPS ingress blocks. Intent: satisfy direct port-80 access while preventing browser notification permission prompts.
 - Temporarily removed the `Wrappers` entry from top navigation and disabled the `/wrappers` route so users no longer see or enter the currently non-functional wrapper flow. Intent: prevent broken wrapper UX from appearing in the live product until integrations are reliable.
 - Updated Wrappers launch behavior so each button opens a new EMSSpresso-hosted `/wrappers?site=<slug>` tab that keeps the avatar/shell visible while rendering the destination in a large iframe, with popup-block fallback to inline same-page iframe rendering. Intent: satisfy the new-page wrapper request while preserving a near-full-width embedded view when new tabs are blocked.
@@ -50,6 +51,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 
 ### Docs
 - Added branch note `2026-04-04-work-live-stats-transcript-style.md` documenting mandatory pre-work review completion plus transcript-style live-feed UI decisions, build verification, and screenshot-tooling limitations. Intent: preserve rationale and implementation history for this live-stats styling pass.
+- Added branch note `2026-04-04-work-live-stats-remove-play-button.md` documenting mandatory pre-work review completion plus the transcript metadata glyph-removal rationale. Intent: preserve maintenance context for this focused live-feed cleanup.
 - Added branch note `2026-04-04-work-live-stats-emsspresso-autofill.md` documenting mandatory pre-work review completion, implementation decisions, and verification notes for the Live EMSSpresso feed auto-population fix. Intent: preserve rationale and maintenance history for this feed reliability update.
 - Added branch note `2026-04-04-work-hide-wrappers-nav.md` documenting mandatory pre-work review completion and temporary wrappers visibility rollback rationale. Intent: preserve why wrapper navigation was hidden while integrations are unavailable.
 - Added branch note `2026-04-04-work-wrappers-iframe-new-page.md` documenting mandatory pre-work review completion, new-tab wrapper strategy, popup fallback behavior, and follow-up iframe-policy handling ideas. Intent: preserve decision history for this wrapper UX iteration.
