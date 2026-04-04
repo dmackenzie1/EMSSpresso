@@ -91,11 +91,11 @@ function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen text-slate-100 space-bg">
       <header className="sticky top-0 z-40 border-b border-cyan-200/30 bg-slate-950/70">
-        <nav className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+        <nav className="w-full md:w-3/4 mx-auto px-4 py-3 flex items-center justify-between">
           <div className="font-black text-2xl flex items-center gap-2"><img src={espressoBot} alt="logo" className="w-10 h-10" /> emsspressobot</div>
         </nav>
       </header>
-      <main className="max-w-3xl mx-auto p-4 md:p-8 space-y-5">
+      <main className="w-full md:w-3/4 mx-auto p-4 md:p-8 space-y-5">
         {children}
       </main>
       <OveractiveCoach />
