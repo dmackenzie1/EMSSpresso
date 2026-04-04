@@ -7,11 +7,40 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 ## [Unreleased]
 
 ### Docs
+- Backfilled release notes from Git history so prior UI and tooling changes are visible without reading raw commit logs.
+- Added a branch note documenting assumptions used to reconstruct release boundaries and the reported historical HEAD-loss context.
+
+## [1.2.0] - 2026-04-04
+
+### Changed
+- Refined the app to a centered single-column experience with persistent navigation and wider medium+ breakpoints.
+- Added side borders in the single-column layout to strengthen visual framing.
+- Simplified assistant visuals by removing extra background treatments and streamlining avatar presentation.
+
+### Added
+- Added chat bubble positioning above the avatar for clearer assistant messaging.
+- Added Playwright screenshot tooling support for local development workflows.
+
+### Docs
 - Added repository documentation standards for AGENTS workflow, changelog hygiene, and branch-history notes for Codex-driven changes.
 - Added templates and folders for structured branch-level learning notes.
 - Updated `README.md` with a Documentation & Change Management section.
 
-## [1.0.0] - 2026-04-04
+## [1.1.0] - 2026-04-04
+
+### Changed
+- Redesigned EMSSpresso UI layout and assistant behavior to improve readability and message flow.
+- Updated avatar art direction to a cup-in-space style and aligned the broader experience to a poster-like visual theme.
+
+## [1.0.0] - 2026-04-03
 
 ### Added
-- Initial EMSSpressoBot app structure with React client and Express server.
+- Delivered the first interactive EMSSpresso web app baseline (React client + Express server flow).
+
+### Fixed
+- Corrected JSONL phrase parsing where newline splits could break EspressoBot prompts.
+
+## [0.1.0] - 2026-04-01
+
+### Added
+- Initialized the repository and project scaffold.
