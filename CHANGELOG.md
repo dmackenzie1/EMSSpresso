@@ -8,6 +8,12 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 
 ### Changed
 - Moved the primary EMSSpresso title/tagline treatment into the top header area so branding and messaging stay visible at the top of the page.
+- Refactored the main client app view to use clearer component formatting and explicit response interfaces for dashboard, pricing, testimonials, and live stats.
+
+### Fixed
+- Hardened prompt JSONL parsing and async effect cleanup paths to avoid state updates after unmount.
+- Stabilized live stats pagination by preventing overlapping fetch loops and stale offset drift in interval updates.
+- Added missing Vite ambient type declarations so TypeScript recognizes `import.meta.env` and SVG asset imports during builds.
 
 ### Docs
 - Backfilled release notes from Git history so prior UI and tooling changes are visible without reading raw commit logs.
