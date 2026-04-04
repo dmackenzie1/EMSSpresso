@@ -44,6 +44,32 @@ npm install
 npm run dev
 ```
 
+### Development screenshots
+
+You can capture local UI screenshots with Playwright:
+
+```bash
+cd client
+npm install
+npm run screenshot:install
+npm run screenshot
+```
+
+By default this captures `http://127.0.0.1:5173/` and writes to `client/screenshots/`.
+Useful overrides:
+
+- `SCREENSHOT_URL` (default `http://127.0.0.1:5173`)
+- `SCREENSHOT_PATH` (default `/`)
+- `SCREENSHOT_DIR` (default `screenshots`)
+- `SCREENSHOT_FULL_PAGE` (`true` by default; set to `false` for viewport-only)
+- `SCREENSHOT_DELAY_MS` (default `1000`)
+
+Example:
+
+```bash
+SCREENSHOT_PATH=/pricing SCREENSHOT_DIR=artifacts/screens npm run screenshot
+```
+
 ## Mock API Endpoints
 
 - `GET /api/health`
