@@ -1,21 +1,11 @@
 import { NavLink, Route, Routes } from 'react-router-dom';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { api } from './services/api';
-import type {
-  AlertItem,
-  ChartResponse,
-  EspressoResponse,
-  LiveStat,
-  LiveStatsResponse,
-  MetricResponse,
-  PanicResponse,
-  PricingTier,
-  Testimonial
-} from './types';
+import type { LiveStat, LiveStatsResponse, PricingTier } from './types';
 import espressoBot from './assets/espresso-bot.svg';
 
-const navItems = ['Home', 'Features', 'Dashboard', 'Live Stats', 'Settings', 'Pricing', 'FAQ', 'Science', 'Testimonials'];
+const navItems = ['Home', 'Features', 'Live Stats', 'Pricing', 'Science'];
 
 function Mascot({ compact = false }: { compact?: boolean }) {
   return (
@@ -45,7 +35,7 @@ function OveractiveCoach() {
   const bubbleHeight = 120;
   const [prompts, setPrompts] = useState<string[]>([
     'Need a hand? I can guide your next step.',
-    'Quick reminder: check dashboard alerts before brewing more espresso.'
+    'Quick reminder: check live stats before brewing another shot.'
   ]);
   const [idx, setIdx] = useState(0);
   const [showMessage, setShowMessage] = useState(true);
@@ -57,7 +47,7 @@ function OveractiveCoach() {
   const stopSippingTimeoutRef = useRef<number | null>(null);
 
   const restingPosition = () => ({
-    x: viewportPadding,
+    x: Math.max(viewportPadding, window.innerWidth - avatarWidth - viewportPadding),
     y: Math.max(viewportPadding, window.innerHeight - avatarHeight - bubbleHeight - viewportPadding)
   });
 
@@ -97,11 +87,11 @@ function OveractiveCoach() {
     setPosition(randomPosition());
     scurryIntervalRef.current = window.setInterval(() => {
       setPosition(randomPosition());
-    }, 680);
+    }, 600);
     scurryTimeoutRef.current = window.setTimeout(() => {
       stopScurry();
       setPosition(restingPosition());
-    }, 30000);
+    }, 8000);
   };
 
   useEffect(() => {
@@ -147,20 +137,20 @@ function OveractiveCoach() {
   }, []);
 
   useEffect(() => {
-    const promptId = window.setInterval(() => setIdx((v) => (v + 1) % prompts.length), 20000);
+    const promptId = window.setInterval(() => setIdx((v) => (v + 1) % prompts.length), 12000);
     const announceId = window.setInterval(() => {
       setShowMessage(true);
       clearAnnounceTimeouts();
       hideMessageTimeoutRef.current = window.setTimeout(() => {
         setShowMessage(false);
         hideMessageTimeoutRef.current = null;
-      }, 5200);
+      }, 4200);
       setIsSipping(true);
       stopSippingTimeoutRef.current = window.setTimeout(() => {
         setIsSipping(false);
         stopSippingTimeoutRef.current = null;
       }, 900);
-    }, 20000);
+    }, 12000);
 
     return () => {
       window.clearInterval(promptId);
@@ -169,10 +159,13 @@ function OveractiveCoach() {
     };
   }, [prompts.length]);
 
-  useEffect(() => () => {
-    stopScurry();
-    clearAnnounceTimeouts();
-  }, []);
+  useEffect(
+    () => () => {
+      stopScurry();
+      clearAnnounceTimeouts();
+    },
+    []
+  );
 
   return (
     <div className="overactive-coach fixed z-50 flex flex-col items-end gap-2" style={{ left: `${position.x}px`, top: `${position.y}px` }}>
@@ -212,9 +205,8 @@ function Layout({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </header>
-      <main className="w-full md:w-3/4 mx-auto px-4 md:px-8 pb-8 space-y-5">
-        {children}
-      </main>
+      <main className="w-full md:w-3/4 mx-auto px-4 md:px-8 pb-8 space-y-5">{children}</main>
+      <footer className="w-full md:w-3/4 mx-auto px-4 md:px-8 pb-6 text-right text-xs text-cyan-200/80">Welcome to EMS Espresso.</footer>
       <OveractiveCoach />
     </div>
   );
@@ -229,154 +221,82 @@ const Card = ({ title, children }: { title: string; children: ReactNode }) => (
 
 function Home() {
   return (
-    <section className="p-7 md:p-10 hero-poster space-y-6">
-      <div>
-        <h2 className="text-2xl font-extrabold mb-2">Adaptive Caffeine Scaling</h2>
-        <p>Auto-adjusts caffeine level based on alert load with user-controlled threshold expansion up to EXTREME.</p>
+    <section className="p-7 md:p-10 hero-poster">
+      <div className="grid md:grid-cols-[1.5fr_1fr] gap-6">
+        <div className="space-y-4">
+          <h2 className="text-3xl font-extrabold">Your calm command center for coffee-powered operations.</h2>
+          <p>
+            EMSSpresso gives teams a shared mission rhythm when incidents stack up: what to brew, when to escalate, and how to keep
+            humans focused without burning them out.
+          </p>
+          <p>
+            This front page is your quick launch brief. Review current readiness, choose your caffeine strategy, and keep one eye on
+            live operational telemetry while the bot handles dispatch chatter.
+          </p>
+          <p>
+            We designed the experience to feel like a poster wall in a mission room: clear objectives, visible numbers, and enough
+            levity to keep people energized during long shifts.
+          </p>
+        </div>
+        <aside className="space-y-3">
+          <div className="stat-chip">
+            <p className="text-xs uppercase tracking-widest text-cyan-100">Key Metrics</p>
+            <p>Focus Index +11 this week across late-night operators.</p>
+          </div>
+          <div className="stat-chip">
+            <p className="text-xs uppercase tracking-widest text-cyan-100">Objective</p>
+            <p>Convert alert fatigue into actionable coffee-and-focus playbooks.</p>
+          </div>
+          <div className="stat-chip">
+            <p className="text-xs uppercase tracking-widest text-cyan-100">Coffee Scaling</p>
+            <p>Severity-based brewing adapts from light roast nudges to triple-shot escalation.</p>
+          </div>
+          <div className="stat-chip">
+            <p className="text-xs uppercase tracking-widest text-cyan-100">Integration</p>
+            <p>Designed to fit ticket queues, shift handoffs, and operator runbooks.</p>
+          </div>
+          <div className="stat-chip">
+            <p className="text-xs uppercase tracking-widest text-cyan-100">Security Levels</p>
+            <p>Role-aware dispatch controls for Ground, Flight, and Critical Ops teams.</p>
+          </div>
+        </aside>
       </div>
-
-      <div>
-        <h2 className="text-2xl font-extrabold mb-2">Key Metrics</h2>
-        <ul className="space-y-1">
-          <li>🔻 23% faster incident response</li>
-          <li>🔻 31% MTTA</li>
-          <li>🔺 Alert acknowledgment rate</li>
-          <li>🔺 Operator focus index</li>
-        </ul>
-      </div>
-
-      <div>
-        <h2 className="text-2xl font-extrabold mb-2">Severity-Based Brew Levels</h2>
-        <ul className="list-disc ml-5 space-y-1">
-          <li>INFO → Light Roast</li>
-          <li>WARN → Standard Coffee</li>
-          <li>ERROR → Double Espresso</li>
-          <li>CRITICAL → Triple Shot EMSSpresso</li>
-        </ul>
-      </div>
-
-      <div>
-        <h2 className="text-2xl font-extrabold mb-2">Predictive Brewing</h2>
-        <p>Forecasts caffeine demand before peak load and pre-brews during high-risk windows.</p>
-      </div>
-
-      <p className="text-slate-100">Fueling Mission Success... One Cup at a Time! 🚀 + ☕ + 📋 + ❤️</p>
     </section>
   );
 }
 
 function Features() {
   const features = [
-    'Adaptive Caffeine Scaling',
-    'Severity-Based Brew Levels',
-    'Predictive Brewing',
-    'TalkyBot-style Voice Detection',
-    'Operator Focus Index',
-    'Escalation Roast Mapping'
+    {
+      title: 'Adaptive Caffeine Scaling',
+      description: 'Continuously tunes brew intensity to match incident load, queue pressure, and current operator stamina.'
+    },
+    {
+      title: 'Severity-Based Brew Levels',
+      description: 'Maps INFO/WARN/ERROR/CRITICAL to pre-agreed drink profiles so escalation decisions are instant and repeatable.'
+    },
+    {
+      title: 'Predictive Brewing',
+      description: 'Forecasts demand spikes by reading trend lines before pages arrive, reducing scramble during shift surges.'
+    },
+    {
+      title: 'Operator Focus Index',
+      description: 'Shows where concentration is climbing, dipping, or holding steady across active seats and rotations.'
+    },
+    {
+      title: 'Roast Escalation Mapping',
+      description: 'Connects response playbooks to roast intensity so teams can communicate status in one shared language.'
+    }
   ];
 
   return (
     <div className="space-y-4">
       {features.map((feature) => (
-        <Card key={feature} title={feature}>
+        <Card key={feature.title} title={feature.title}>
           <Mascot compact />
-          <p className="mt-3">Built for cognitive endurance support and mission-critical espresso routing during high-alert operations.</p>
+          <p className="mt-3">{feature.description}</p>
         </Card>
       ))}
-    </div>
-  );
-}
-
-function MiniBars({ values }: { values: number[] }) {
-  return (
-    <div className="space-y-2">
-      {values.map((value, i) => (
-        <div key={i} className="h-3 bg-slate-800">
-          <div className="h-3 bg-cyan-400" style={{ width: `${value * 3}%` }} />
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Dashboard() {
-  const [metrics, setMetrics] = useState<MetricResponse | null>(null);
-  const [charts, setCharts] = useState<ChartResponse | null>(null);
-  const [alerts, setAlerts] = useState<AlertItem[]>([]);
-  const [panicData, setPanicData] = useState<PanicResponse | null>(null);
-  const [dispatch, setDispatch] = useState<EspressoResponse | null>(null);
-
-  useEffect(() => {
-    let isActive = true;
-
-    Promise.all([api.metrics(), api.charts(), api.alerts()])
-      .then(([m, c, a]) => {
-        if (!isActive) {
-          return;
-        }
-
-        setMetrics(m);
-        setCharts(c);
-        setAlerts(a);
-      })
-      .catch(() => {
-        // Keep loading message on failure.
-      });
-
-    return () => {
-      isActive = false;
-    };
-  }, []);
-
-  const statusCards = useMemo<Array<[string, number]>>(
-    () => (metrics ? [['Focus Index', metrics.focusIndex], ['Productivity', metrics.productivityScore], ['Readiness', metrics.readinessScore]] : []),
-    [metrics]
-  );
-
-  if (!metrics || !charts) {
-    return <p>Loading orbital espresso telemetry...</p>;
-  }
-
-  return (
-    <div className="space-y-4">
-      <div className="space-y-4">
-        {statusCards.map(([key, value]) => (
-          <Card key={String(key)} title={String(key)}>
-            <p className="text-3xl font-bold text-cyan-300">{value}</p>
-          </Card>
-        ))}
-      </div>
-
-      <Card title="Mission Action Center">
-        <div className="flex gap-3 flex-wrap">
-          <button className="btn-danger" onClick={async () => setPanicData(await api.panic())}>
-            What Is Going On?
-          </button>
-          <button className="btn-primary" onClick={async () => setDispatch(await api.espresso())}>
-            I Need Espresso
-          </button>
-        </div>
-        {dispatch && <p className="mt-3">{dispatch.message}</p>}
-      </Card>
-
-      <Card title="Alert Load Over Time">
-        <MiniBars values={charts.alertLoad} />
-      </Card>
-
-      <Card title="Active Incidents">
-        {alerts.map((alert) => (
-          <p key={alert.id}>
-            {alert.severity} — {alert.message}
-          </p>
-        ))}
-      </Card>
-
-      {panicData && (
-        <Card title={panicData.title}>
-          <p>{panicData.status}</p>
-          <p className="mt-2">{panicData.recommendation}</p>
-        </Card>
-      )}
     </div>
   );
 }
@@ -418,15 +338,19 @@ function LiveStats() {
   return (
     <div className="space-y-4">
       <Card title="Never-Ending Mission Stats Feed">
-        <p className="mb-2">Hundreds and eventually thousands of live random stats stream below to keep operators highly engaged.</p>
+        <p className="mb-2">
+          Hundreds of variable stat lines stream in with timestamped fake game-like telemetry: focus buffs, hydration penalties,
+          espresso crits, and oddball morale swings.
+        </p>
         <p className="text-cyan-300 text-sm">Records loaded: {stats.length}</p>
         <p className="text-xs text-slate-300">Next offset: {offset}</p>
       </Card>
-      <div className="p-4 max-h-[65vh] overflow-auto">
+      <div className="p-4 max-h-[65vh] overflow-auto card-glass">
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left text-cyan-200">
               <th>ID</th>
+              <th>Time</th>
               <th>Type</th>
               <th>Zone</th>
               <th>Trend</th>
@@ -438,6 +362,7 @@ function LiveStats() {
             {stats.map((stat) => (
               <tr key={stat.id} className="border-t border-white/10">
                 <td>{stat.id}</td>
+                <td>{stat.timestamp}</td>
                 <td>{stat.type}</td>
                 <td>{stat.zone}</td>
                 <td>{stat.trend}</td>
@@ -452,15 +377,6 @@ function LiveStats() {
         Load 120 more stats
       </button>
     </div>
-  );
-}
-
-function Settings() {
-  return (
-    <Card title="Settings">
-      <Mascot compact />
-      <p className="mt-2">Increase Maximum Caffeine Level controls remain available for EMSS operators.</p>
-    </Card>
   );
 }
 
@@ -485,51 +401,77 @@ function Pricing() {
     <div className="space-y-4">
       {tiers.map((tier) => (
         <Card key={tier.name} title={tier.name}>
-          <p>{tier.price}</p>
+          <p className="text-lg font-bold text-cyan-100">{tier.price}</p>
+          <p className="mt-2 text-slate-200">{tier.description}</p>
+          <ul className="list-disc ml-5 mt-3 space-y-1">
+            {tier.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+          <p className="mt-4 text-amber-100 text-sm">Buy us a beer link coming soon.</p>
         </Card>
       ))}
     </div>
   );
 }
 
-function FAQ() {
-  return (
-    <Card title="FAQ">
-      <p>Can EMSSpressoBot increase caffeine capacity? Yes, with confidence and disclaimers.</p>
-    </Card>
-  );
-}
+const sciencePosts = [
+  {
+    title: 'Designing Calm Incident Rituals with Coffee as a Coordination Tool',
+    paragraphs: [
+      'When teams are under pressure, rituals beat improvisation. A simple coffee ritual gives everyone a shared checkpoint before the next decision cycle. The value is not caffeine alone; it is synchronization. People pause, scan the board, and re-enter the flow with common context.',
+      'The first pattern we observed is that brewing decisions can function like status lights. A light roast often means watch mode, a double espresso can imply active mitigation, and a triple shot can represent full escalation. This reduces the burden of translating urgency every few minutes in chat.',
+      'The second pattern is psychological. Operators report higher confidence when tools show explicit readiness language instead of vague positivity. Terms like buffer, drift, stability, and recovery window feel operational, not motivational, and help people choose better next steps.',
+      'A third pattern appears during handoffs. Incoming staff can absorb the shift story faster when they can see both numerical metrics and a short narrative summary. Numbers indicate direction while the summary explains why those numbers changed.',
+      'For EMSSpresso we treat coffee as one of several levers, alongside focus pacing, hydration prompts, and queue visibility. The strongest results come when all levers are visible in one interface and teams rehearse their meaning before real incidents.',
+      'The practical takeaway is small: make rituals explicit, make language shared, and keep feedback loops short. Even playful systems can support serious work if they are designed to reduce ambiguity at the exact moment attention is scarce.'
+    ]
+  },
+  {
+    title: 'Why Fake Game Stats Can Improve Real Operational Communication',
+    paragraphs: [
+      'Classic dashboards often fail because they are technically correct but emotionally flat. During long pages, people stop noticing static numbers. Game-like stats can reintroduce salience when used carefully and labeled clearly as simulation-style indicators.',
+      'A message such as “Dexterity +1 after precision espresso” is playful, but it also reminds the team that precision tasks are starting. Another line like “Hydration debt increased” nudges behavior without sounding punitive. The tone can be light while the intent remains practical.',
+      'Variation is essential. If every line repeats a template, users ignore the panel within minutes. That is why the feed should generate hundreds of combinations across type, trend, zone, and effect. Novelty keeps peripheral awareness alive.',
+      'We also avoid replacing core telemetry with novelty. Real metrics like alert volume, queue depth, and response latency remain primary. Game-flavored lines sit beside those metrics to provide context, mood, and memory anchors for what happened during each interval.',
+      'In post-incident review, teams often remember colorful stat lines better than raw chart points. Those remembered lines can improve recall of timeline events, which leads to stronger retrospective notes and cleaner action items.',
+      'Used responsibly, fictionalized overlays become communication scaffolding. They should never obscure risk, but they can make repetitive high-pressure work easier to parse and discuss in real time.'
+    ]
+  },
+  {
+    title: 'From Espresso Dispatch to Team Throughput: Building a Practical Feedback Loop',
+    paragraphs: [
+      'Throughput improves when interventions are timed, measured, and reviewed. In our model, every espresso dispatch is treated as a small operational experiment: what was the workload, what intervention was chosen, and what changed over the next cycle?',
+      'This approach discourages magical thinking. If dispatches rise but readiness drops, we do not celebrate activity; we examine fit. Maybe the issue was context switching, maybe staffing, maybe unclear ownership. Coffee is one signal, not the solution by itself.',
+      'We pair these checks with focus trend markers. A stable trend after a heavy alert period can be a success even if raw productivity is modest. Sustained steadiness usually predicts better outcomes later in the shift than short bursts followed by fatigue.',
+      'Another important element is narrative capture. A one-line note explaining why a brew decision happened is often enough. Over time these notes create a decision library that new team members can learn from quickly.',
+      'Automation helps, but only if controls are transparent. Teams should always see which rule triggered a recommendation and how to override it. Hidden logic creates distrust, while explicit rules invite healthy refinement.',
+      'The long-term goal is not maximum caffeine; it is reliable recovery under pressure. A good feedback loop makes that goal visible and measurable so teams can improve deliberately instead of reacting randomly.'
+    ]
+  },
+  {
+    title: 'Integration Notes: Making EMSSpresso Play Nicely with Existing Toolchains',
+    paragraphs: [
+      'Integration succeeds when the product respects existing habits. Most teams already have ticket systems, paging flows, and shift checklists. EMSSpresso should complement those systems, not force a migration of core operations.',
+      'A practical integration pattern is to mirror status language. If your incident tool says investigating, mitigating, and monitoring, your coffee workflow can map to those same stages. Shared vocabulary reduces confusion during rapid updates.',
+      'Notification discipline matters too. A coffee assistant that pages too often becomes noise. We recommend routing advisory prompts to passive channels and reserving interruptive alerts for clearly defined thresholds.',
+      'Data ownership should remain clear. Core incident records belong to the incident platform, while EMSSpresso stores lightweight context and recommendation traces. This keeps compliance boundaries simple and avoids duplicated truth sources.',
+      'Teams also benefit from periodic configuration reviews. Shift patterns change, staffing changes, and seasonality changes demand assumptions. Monthly calibration keeps recommendation quality aligned with current reality.',
+      'Finally, treat rollout as an operational change, not a UI launch. Train on meanings, rehearse playbooks, and review outcomes. Integration is complete only when the team can explain both what the system does and why it is trustworthy.'
+    ]
+  }
+];
 
 function Science() {
   return (
-    <Card title="Science">
-      <p>Our caffeine adaptation model correlates espresso timing with operator throughput.</p>
-    </Card>
-  );
-}
-
-function Testimonials() {
-  const [items, setItems] = useState<Testimonial[]>([]);
-
-  useEffect(() => {
-    let isActive = true;
-
-    api.testimonials().then((data) => {
-      if (isActive) {
-        setItems(data);
-      }
-    });
-
-    return () => {
-      isActive = false;
-    };
-  }, []);
-
-  return (
-    <div className="space-y-3">
-      {items.map((item) => (
-        <Card key={item.name} title={item.name}>
-          <p>{item.quote}</p>
+    <div className="space-y-4">
+      {sciencePosts.map((post) => (
+        <Card key={post.title} title={post.title}>
+          <div className="space-y-3 text-slate-100/95">
+            {post.paragraphs.map((paragraph, index) => (
+              <p key={`${post.title}-${index}`}>{paragraph}</p>
+            ))}
+          </div>
         </Card>
       ))}
     </div>
@@ -542,13 +484,9 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/features" element={<Features />} />
-        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/live-stats" element={<LiveStats />} />
-        <Route path="/settings" element={<Settings />} />
         <Route path="/pricing" element={<Pricing />} />
-        <Route path="/faq" element={<FAQ />} />
         <Route path="/science" element={<Science />} />
-        <Route path="/testimonials" element={<Testimonials />} />
       </Routes>
     </Layout>
   );

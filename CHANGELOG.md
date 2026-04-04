@@ -6,6 +6,17 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 
 ## [Unreleased]
 
+### Chore
+- Refreshed client/server dependency ranges and regenerated both `package-lock.json` files (React Router 6.30.3, Vite 6.4.1 toolchain, Express 4.22.1/CORS 2.8.6, and related type/build packages). Intent: keep lockfiles current on supported major versions while reducing drift across local environments.
+
+### Changed
+- Reworked site navigation and content architecture by removing Dashboard/Settings/FAQ/Testimonials routes, adding a long-form Science journal view, and rebuilding Home/Features/Pricing with cleaner card layouts and richer copy. Intent: turn placeholder pages into a coherent product-facing experience.
+- Adjusted header and mascot behavior so the tagline sits lower with the title block, “Welcome to EMS Espresso” appears bottom-right, and the assistant now returns to a resting corner after a short 8-second dodge burst. Intent: improve visual hierarchy while reducing distracting movement.
+- Expanded live stat rendering with timestamps and more variable game-like status messaging inputs from the API. Intent: make the feed feel dynamic over hundreds of entries instead of repetitive.
+
+### Docs
+- Added branch note `2026-04-04-work-cleanup-content-refresh.md` to document objective, decisions, failures, and follow-ups for this cleanup branch. Intent: preserve branch-level rationale and experiment history for maintainers.
+
 ### Fixed
 - Hardened `/api/live-stats` query handling to clamp invalid or negative `offset`/`limit` values before generating stats. Intent: prevent unstable API behavior from malformed query parameters.
 - Cleared pending assistant message/sip timeouts in `App.tsx` effect cleanups to prevent post-unmount state updates during rapid navigation. Intent: reduce flaky UI behavior from timer leaks.

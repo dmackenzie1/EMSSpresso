@@ -8,8 +8,66 @@ const port = process.env.PORT || 4000;
 app.use(cors());
 app.use(express.json());
 
-const statTypes = ['Focus', 'Caffeine', 'Readiness', 'Alert Pressure', 'Queue Health', 'Roast Escalation'];
-const zones = ['Orbital Desk', 'Ticket Bay', 'Ops North', 'Mission Loop 7', 'Night Watch', 'Hydration Deck'];
+const statTypes = [
+  'Focus',
+  'Caffeine',
+  'Readiness',
+  'Alert Pressure',
+  'Queue Health',
+  'Roast Escalation',
+  'Hydration Debt',
+  'Morale',
+  'Dexterity',
+  'Latency Shield'
+];
+
+const zones = [
+  'Orbital Desk',
+  'Ticket Bay',
+  'Ops North',
+  'Mission Loop 7',
+  'Night Watch',
+  'Hydration Deck',
+  'Ground Relay',
+  'Pager Balcony'
+];
+
+const statEffects = [
+  'Happiness value up +2',
+  'Productivity +0.2',
+  'Dexterity +1',
+  'Dexterity -1',
+  'Focus shield refreshed',
+  'Jitter risk +3',
+  'Hydration debt reduced',
+  'Morale criticality lowered',
+  'Queue pressure softened',
+  'Escalation cooldown shortened',
+  'Composure meter stabilized',
+  'Badge reaction time improved'
+];
+
+const statOpeners = [
+  'Mission relay confirms',
+  'Telemetry pulse reports',
+  'Auto-roaster predicts',
+  'Shift tracker marks',
+  'Caffeine arbiter observes',
+  'Bot chatter indicates',
+  'Control room log notes',
+  'Operator HUD flags'
+];
+
+const statClosers = [
+  'Recommend one measured sip.',
+  'Maintain current brew plan.',
+  'Prepare contingency beans.',
+  'Escalate only if trend persists.',
+  'Hydration check advised.',
+  'Team composure remains acceptable.',
+  'Queue still within playful limits.',
+  'No heroic over-caffeination required.'
+];
 
 function parseIntegerQuery(value, fallback) {
   const parsed = Number.parseInt(String(value ?? ''), 10);
@@ -20,18 +78,28 @@ function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
 }
 
+function pick(list, seed) {
+  return list[seed % list.length];
+}
+
 function buildRandomStat(index) {
-  const type = statTypes[index % statTypes.length];
-  const zone = zones[index % zones.length];
+  const type = pick(statTypes, index);
+  const zone = pick(zones, index * 3 + 1);
   const value = Math.floor(Math.random() * 900) + 100;
   const trend = ['up', 'down', 'stable'][Math.floor(Math.random() * 3)];
+  const effect = pick(statEffects, index * 5 + 2);
+  const opener = pick(statOpeners, index * 7 + 3);
+  const closer = pick(statClosers, index * 11 + 4);
+  const timestamp = new Date().toISOString();
+
   return {
     id: `STAT-${Date.now()}-${index}`,
+    timestamp,
     type,
     zone,
     trend,
     value,
-    message: `${type} in ${zone} currently at ${value}. Brew response ${trend}.`
+    message: `${opener} ${type} in ${zone}: ${value} (${trend}). ${effect}. ${closer}`
   };
 }
 
