@@ -69,6 +69,10 @@ function parsePromptLine(line: string): string | null {
 }
 
 function OveractiveCoach() {
+  const viewportPadding = 16;
+  const avatarWidth = 176;
+  const avatarHeight = 176;
+  const bubbleHeight = 120;
   const [prompts, setPrompts] = useState<string[]>([
     'Need a hand? I can guide your next step.',
     'Quick reminder: check dashboard alerts before brewing more espresso.'
@@ -80,16 +84,17 @@ function OveractiveCoach() {
   const scurryIntervalRef = useRef<number | null>(null);
   const scurryTimeoutRef = useRef<number | null>(null);
 
+  const restingPosition = () => ({
+    x: viewportPadding,
+    y: Math.max(viewportPadding, window.innerHeight - avatarHeight - bubbleHeight - viewportPadding)
+  });
+
   const randomPosition = () => {
-    const padding = 16;
-    const avatarWidth = 176;
-    const avatarHeight = 176;
-    const bubbleHeight = 120;
-    const maxX = Math.max(padding, window.innerWidth - avatarWidth - padding);
-    const maxY = Math.max(padding, window.innerHeight - avatarHeight - bubbleHeight - padding);
+    const maxX = Math.max(viewportPadding, window.innerWidth - avatarWidth - viewportPadding);
+    const maxY = Math.max(viewportPadding, window.innerHeight - avatarHeight - bubbleHeight - viewportPadding);
     return {
-      x: Math.floor(Math.random() * (maxX - padding + 1)) + padding,
-      y: Math.floor(Math.random() * (maxY - padding + 1)) + padding
+      x: Math.floor(Math.random() * (maxX - viewportPadding + 1)) + viewportPadding,
+      y: Math.floor(Math.random() * (maxY - viewportPadding + 1)) + viewportPadding
     };
   };
 
@@ -109,10 +114,11 @@ function OveractiveCoach() {
     setPosition(randomPosition());
     scurryIntervalRef.current = window.setInterval(() => {
       setPosition(randomPosition());
-    }, 320);
+    }, 680);
     scurryTimeoutRef.current = window.setTimeout(() => {
       stopScurry();
-    }, 2800);
+      setPosition(restingPosition());
+    }, 30000);
   };
 
   useEffect(() => {
@@ -146,14 +152,11 @@ function OveractiveCoach() {
   }, []);
 
   useEffect(() => {
-    setPosition({
-      x: Math.max(16, window.innerWidth - 220),
-      y: Math.max(16, window.innerHeight - 260)
-    });
+    setPosition(restingPosition());
     const onResize = () => {
       setPosition((prev) => ({
-        x: Math.min(prev.x, Math.max(16, window.innerWidth - 220)),
-        y: Math.min(prev.y, Math.max(16, window.innerHeight - 260))
+        x: Math.min(Math.max(prev.x, viewportPadding), Math.max(viewportPadding, window.innerWidth - avatarWidth - viewportPadding)),
+        y: Math.min(Math.max(prev.y, viewportPadding), Math.max(viewportPadding, window.innerHeight - avatarHeight - bubbleHeight - viewportPadding))
       }));
     };
     window.addEventListener('resize', onResize);

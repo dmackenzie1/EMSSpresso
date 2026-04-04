@@ -75,7 +75,7 @@
 }
 
 .overactive-coach {
-  transition: left 0.22s ease, top 0.22s ease;
+  transition: left 0.62s ease, top 0.62s ease;
 }
 
 @keyframes sip {
