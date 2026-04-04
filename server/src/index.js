@@ -9,65 +9,57 @@ app.use(cors());
 app.use(express.json());
 
 const statTypes = [
+  'Productivity',
+  'Espresso Shot',
+  'Code Throughput',
+  'Hydration',
   'Focus',
-  'Caffeine',
-  'Readiness',
-  'Alert Pressure',
-  'Queue Health',
-  'Roast Escalation',
-  'Hydration Debt',
   'Morale',
-  'Dexterity',
-  'Latency Shield'
+  'Alert Triage',
+  'Procedure Readiness',
+  'Timeline Sync',
+  'Coffee Reserves'
 ];
 
 const zones = [
-  'Orbital Desk',
-  'Ticket Bay',
-  'Ops North',
-  'Mission Loop 7',
-  'Night Watch',
-  'Hydration Deck',
-  'Ground Relay',
-  'Pager Balcony'
+  'JSC XI Program',
+  'JSC XA Office',
+  'EMSS Engineering Directorate',
+  'Flight Operations Directorate',
+  'Mission Control Center',
+  'EVA Integration Team',
+  'Artemis Simulation Loop',
+  'Talky-Bot Console',
+  'CODA Timeline Cell',
+  'Maestro Procedure Cell',
+  'AEGIS Planning Cell',
+  'EMSS Logs Console'
 ];
 
-const statEffects = [
-  'Happiness value up +2',
-  'Productivity +0.2',
-  'Dexterity +1',
-  'Dexterity -1',
-  'Focus shield refreshed',
-  'Jitter risk +3',
-  'Hydration debt reduced',
-  'Morale criticality lowered',
-  'Queue pressure softened',
-  'Escalation cooldown shortened',
-  'Composure meter stabilized',
-  'Badge reaction time improved'
+const firstNames = [
+  'David', 'James', 'Jackie', 'Avery', 'Jordan', 'Taylor', 'Morgan', 'Riley', 'Cameron', 'Skyler', 'Alex', 'Reese', 'Parker', 'Casey',
+  'Harper', 'Dakota', 'Quinn', 'Emerson', 'Hayden', 'Sawyer', 'Rowan', 'Logan', 'Sydney', 'Peyton', 'Bailey', 'Charlie', 'Finley', 'Ellis',
+  'Remy', 'Toby', 'Nico', 'Sasha', 'Ari', 'Milo', 'Keira', 'Rafael', 'Priya', 'Noah', 'Liam', 'Olivia', 'Sophia', 'Mason', 'Lucas',
+  'Amelia', 'Mia', 'Ethan', 'Emma', 'Aiden', 'Isabella', 'Elijah', 'Layla', 'Daniel', 'Zoe', 'Henry', 'Leah', 'Julian', 'Nora', 'Leo',
+  'Ivy', 'Mateo', 'Nova', 'Asher', 'Willow', 'Ezra', 'Ruby', 'Aria', 'Theodore', 'Hazel', 'Hudson', 'Aurora', 'Grayson', 'Sienna',
+  'Adrian', 'Penelope', 'Wyatt', 'Stella', 'Luca', 'Madison', 'Roman', 'Violet', 'Nathan', 'Scarlett'
 ];
 
-const statOpeners = [
-  'Mission relay confirms',
-  'Telemetry pulse reports',
-  'Auto-roaster predicts',
-  'Shift tracker marks',
-  'Caffeine arbiter observes',
-  'Bot chatter indicates',
-  'Control room log notes',
-  'Operator HUD flags'
+const lastNames = [
+  'McKenzie', 'Montalvo', 'Charney', 'Holloway', 'Vega', 'Chen', 'Morales', 'Patterson', 'Nguyen', 'Garcia', 'Lopez', 'Anderson', 'Taylor',
+  'Hernandez', 'Martinez', 'Robinson', 'Clark', 'Lewis', 'Walker', 'Hall', 'Allen', 'Wright', 'King', 'Scott', 'Green', 'Baker', 'Adams',
+  'Nelson', 'Carter', 'Mitchell', 'Perez', 'Roberts', 'Turner', 'Phillips', 'Campbell', 'Parker', 'Evans', 'Edwards', 'Collins', 'Stewart',
+  'Sanchez', 'Morris', 'Rogers', 'Reed', 'Cook', 'Morgan', 'Bell', 'Murphy', 'Bailey', 'Rivera', 'Cooper', 'Richardson', 'Cox', 'Howard',
+  'Ward', 'Torres', 'Peterson', 'Gray', 'Ramirez', 'James', 'Watson', 'Brooks', 'Kelly', 'Sanders', 'Price', 'Bennett', 'Wood', 'Barnes',
+  'Ross', 'Henderson', 'Coleman', 'Jenkins', 'Perry', 'Powell', 'Long', 'Patterson', 'Hughes', 'Flores', 'Washington', 'Butler', 'Simmons'
 ];
 
-const statClosers = [
-  'Recommend one measured sip.',
-  'Maintain current brew plan.',
-  'Prepare contingency beans.',
-  'Escalate only if trend persists.',
-  'Hydration check advised.',
-  'Team composure remains acceptable.',
-  'Queue still within playful limits.',
-  'No heroic over-caffeination required.'
-];
+const donationTargets = ['espresso bot upkeep', 'night-shift bean reserve', 'mission mug replacement pool', 'coffee pod emergency cache'];
+const caffeineItems = ['cup of coffee', 'espresso shot', 'cold brew', 'double macchiato', 'latte refill', 'cappuccino'];
+const blockers = ['decaf incident', 'empty carafe', 'long standup', 'queue spike', 'unplanned handoff', 'cold coffee'];
+const helpingSystems = ['espresso bot', 'Talky-Bot', 'CODA replay', 'Maestro checklist', 'AEGIS route board', 'EMSS Logs alerts'];
+
+const trendVerbs = ['up', 'down', 'stable'];
 
 function parseIntegerQuery(value, fallback) {
   const parsed = Number.parseInt(String(value ?? ''), 10);
@@ -79,17 +71,57 @@ function clamp(value, min, max) {
 }
 
 function pick(list, seed) {
-  return list[seed % list.length];
+  return list[Math.abs(seed) % list.length];
+}
+
+function buildFakeName(index) {
+  const first = pick(firstNames, index * 17 + 3);
+  const last = pick(lastNames, index * 31 + 11);
+  return `${first} ${last}`;
+}
+
+function buildMessage(name, index, type, zone, delta) {
+  const pattern = index % 8;
+  const deltaText = `${delta > 0 ? '+' : ''}${delta}%`;
+
+  if (pattern === 0) {
+    return `${name} just had a ${pick(caffeineItems, index + 2)}, boosted ${type.toLowerCase()} ${deltaText} in ${zone}.`;
+  }
+  if (pattern === 1) {
+    return `${name} is ${deltaText} in ${type.toLowerCase()} after a ${pick(blockers, index + 5)}; ${pick(helpingSystems, index + 9)} is monitoring.`;
+  }
+  if (pattern === 2) {
+    const lines = Math.abs((index * 7) % 40) + 5;
+    return `${name} checked in ${lines} lines of code, aided by ${pick(helpingSystems, index + 13)}. ${type} moved ${deltaText}.`;
+  }
+  if (pattern === 3) {
+    const amount = (Math.abs((index * 3) % 12) + 3) * 5;
+    return `${name} donated $${amount} to ${pick(donationTargets, index + 7)}; ${type} sentiment now ${deltaText} across ${zone}.`;
+  }
+  if (pattern === 4) {
+    const followers = 200 + ((index * 19) % 1400);
+    return `${followers} Espresso Bot followers now deployed throughout ${zone}. ${name} reports ${type.toLowerCase()} ${deltaText}.`;
+  }
+  if (pattern === 5) {
+    return `${name} requested more coffee for ${zone}; ${pick(helpingSystems, index + 4)} predicts ${type.toLowerCase()} ${deltaText} by next handoff.`;
+  }
+  if (pattern === 6) {
+    const tickets = Math.abs((index * 11) % 18) + 1;
+    return `${name} closed ${tickets} queue tickets during ${pick(caffeineItems, index + 6)} cycle. ${type} trend: ${deltaText}.`;
+  }
+
+  return `${name} logged a ${pick(caffeineItems, index + 8)} break and flagged ${pick(blockers, index + 3)} risk in ${zone}; ${type} ${deltaText}.`;
 }
 
 function buildRandomStat(index) {
-  const type = pick(statTypes, index);
-  const zone = pick(zones, index * 3 + 1);
-  const value = Math.floor(Math.random() * 900) + 100;
-  const trend = ['up', 'down', 'stable'][Math.floor(Math.random() * 3)];
-  const effect = pick(statEffects, index * 5 + 2);
-  const opener = pick(statOpeners, index * 7 + 3);
-  const closer = pick(statClosers, index * 11 + 4);
+  const type = pick(statTypes, index * 5 + 1);
+  const zone = pick(zones, index * 7 + 2);
+  const rawDelta = ((index * 13) % 17) - 8;
+  const delta = rawDelta === 0 ? 2 : rawDelta;
+  const trend = delta > 0 ? trendVerbs[0] : delta < 0 ? trendVerbs[1] : trendVerbs[2];
+  const valueBase = 70 + ((index * 9) % 140);
+  const value = Math.max(5, valueBase + delta);
+  const name = buildFakeName(index);
   const timestamp = new Date().toISOString().slice(0, 19);
 
   return {
@@ -99,7 +131,7 @@ function buildRandomStat(index) {
     zone,
     trend,
     value,
-    message: `${opener} ${type} in ${zone}: ${value} (${trend}). ${effect}. ${closer}`
+    message: buildMessage(name, index, type, zone, delta)
   };
 }
 
@@ -113,7 +145,7 @@ app.get('/api/testimonials', (_, res) => res.json(testimonials));
 app.get('/api/events', (_, res) => res.json(dashboardEvents));
 
 app.get('/api/live-stats', (req, res) => {
-  const limit = clamp(parseIntegerQuery(req.query.limit, 120), 1, 500);
+  const limit = clamp(parseIntegerQuery(req.query.limit, 20), 1, 500);
   const offset = Math.max(0, parseIntegerQuery(req.query.offset, 0));
   const stats = Array.from({ length: limit }, (_, i) => buildRandomStat(offset + i));
 
