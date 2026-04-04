@@ -69,8 +69,8 @@ function useBlip() {
 
 function OveractiveCoach() {
   const viewportPadding = 16;
-  const avatarWidth = 112;
-  const avatarHeight = 112;
+  const avatarWidth = 224;
+  const avatarHeight = 224;
   const bubbleHeight = 120;
   const [prompts, setPrompts] = useState<string[]>([
     'Need a hand? I can guide your next step.',
@@ -216,7 +216,7 @@ function OveractiveCoach() {
         </div>
       )}
       <div className="assistant-avatar" aria-hidden="true" onMouseEnter={scurryAway}>
-        <img src={espressoBot} alt="EspressoBot assistant" className={`w-20 h-20 md:w-24 md:h-24 ${isSipping ? 'animate-sip' : ''}`} />
+        <img src={espressoBot} alt="EspressoBot assistant" className={`w-40 h-40 md:w-48 md:h-48 ${isSipping ? 'animate-sip' : ''}`} />
       </div>
     </div>
   );

@@ -7,6 +7,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 ## [Unreleased]
 
 ### Changed
+- Doubled the moving assistant avatar size and expanded its viewport bounds calculations to match the larger footprint. Intent: make the evasive mascot visibly more prominent without clipping off-screen.
 - Refined the overactive coach presentation by making the moving avatar transparent and size-identical to the header mascot, slowing dodge movement cadence/transition speed, and giving speech bubbles a rounder cartoony style with darker text. Intent: remove motion artifacts and improve readability while preserving playful assistant behavior.
 - Restored the original generated assistant prompt set in `client/public/espresso-lines.jsonl` and performed a second-pass homepage infographic text-box refresh (mission success, predictive brewing, integration/security, safety advisories) with stronger visual chip styling. Intent: address reviewer follow-up for generated-line parity while improving flyer-like readability and wording alignment to the reference image direction.
 - Aligned the app’s Espresso Bot avatar and core mission copy to the new `reference/Initial_Image.png` and `reference/Initial_Chat.txt` ground-truth artifacts, including refreshed homepage/features language and assistant prompt lines (predictive brewing, inductive coffee scaling, safety advisories, integration/security framing). Intent: keep the live product visuals and messaging consistent with stakeholder-approved reference materials.
