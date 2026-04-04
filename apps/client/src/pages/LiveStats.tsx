@@ -1,40 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 import { Card } from '../components/Card';
 import { useBlip } from '../hooks/useBlip';
-import { api } from '../services/api';
-import type { LiveStat, LiveStatsResponse } from '../types';
+import { buildRandomStat } from '../services/simulator';
+import type { LiveStat } from '../types';
 import { formatStatTimestamp } from '../utils';
+
+const INITIAL_STAT_COUNT = 20;
 
 export function LiveStats() {
   const [stats, setStats] = useState<LiveStat[]>([]);
-  const offsetRef = useRef(0);
-  const loadingRef = useRef(false);
+  const nextIndexRef = useRef(0);
   const feedRef = useRef<HTMLDivElement | null>(null);
   const playBlip = useBlip();
-
-  const load = async () => {
-    if (loadingRef.current) {
-      return;
-    }
-
-    loadingRef.current = true;
-    const nextOffset = offsetRef.current;
-
-    try {
-      const data: LiveStatsResponse = await api.liveStats(nextOffset, 1);
-      setStats((prev) => [...prev, ...data.stats]);
-      if (data.count > 0) {
-        playBlip();
-      }
-      offsetRef.current = nextOffset + data.count;
-    } finally {
-      loadingRef.current = false;
-    }
-  };
 
   useEffect(() => {
     let isActive = true;
     let timeoutId: ReturnType<typeof setTimeout> | null = null;
+
+    const appendGeneratedStat = () => {
+      const nextStat = buildRandomStat(nextIndexRef.current);
+      nextIndexRef.current += 1;
+      setStats((prev) => [...prev, nextStat]);
+      playBlip();
+    };
 
     const schedule = () => {
       const delay = 5000 + Math.floor(Math.random() * 5001);
@@ -42,40 +30,26 @@ export function LiveStats() {
         if (!isActive) {
           return;
         }
-        void load().finally(() => {
-          if (isActive) {
-            schedule();
-          }
-        });
+        appendGeneratedStat();
+        if (isActive) {
+          schedule();
+        }
       }, delay);
     };
 
-    const init = async () => {
-      if (loadingRef.current) {
-        return;
-      }
+    const initialStats = Array.from({ length: INITIAL_STAT_COUNT }, () => {
+      const stat = buildRandomStat(nextIndexRef.current);
+      nextIndexRef.current += 1;
+      return stat;
+    });
 
-      loadingRef.current = true;
-      try {
-        const initialData: LiveStatsResponse = await api.liveStats(0, 20);
-        if (!isActive) {
-          return;
-        }
-        setStats(initialData.stats);
-        offsetRef.current = initialData.offset + initialData.count;
-        if (initialData.count > 0) {
-          playBlip();
-        }
-      } finally {
-        loadingRef.current = false;
+    if (isActive) {
+      setStats(initialStats);
+      if (initialStats.length > 0) {
+        playBlip();
       }
-
-      if (isActive) {
-        schedule();
-      }
-    };
-
-    void init();
+      schedule();
+    }
 
     return () => {
       isActive = false;
@@ -94,7 +68,7 @@ export function LiveStats() {
 
   return (
     <div className="space-y-4">
-      <Card title="Live Admission Feed" />
+      <Card title="Live EMSSpresso Feed" />
       <div ref={feedRef} className="p-4 max-h-[65vh] overflow-auto card-glass">
         <table className="w-full text-sm">
           <thead>
