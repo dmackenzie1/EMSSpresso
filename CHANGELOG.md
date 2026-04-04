@@ -14,10 +14,13 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Hardened prompt JSONL parsing and async effect cleanup paths to avoid state updates after unmount.
 - Stabilized live stats pagination by preventing overlapping fetch loops and stale offset drift in interval updates.
 - Added missing Vite ambient type declarations so TypeScript recognizes `import.meta.env` and SVG asset imports during builds.
+- Adjusted the Espresso Bot SVG geometry so the cup now visually rests on the saucer instead of hovering above it.
+- Updated the assistant avatar to dodge around the screen when hovered, creating an evasive interactive mascot behavior.
 
 ### Docs
 - Backfilled release notes from Git history so prior UI and tooling changes are visible without reading raw commit logs.
 - Added a branch note documenting assumptions used to reconstruct release boundaries and the reported historical HEAD-loss context.
+- Added `reference/espresso-bot-template.svg` as a reusable mascot template reference for future artwork alignment.
 
 ## [1.2.0] - 2026-04-04
 
