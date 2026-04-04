@@ -1,5 +1,5 @@
 import { NavLink, Route, Routes } from 'react-router-dom';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from './services/api';
 import type { ChartResponse, MetricResponse } from './types';
 import espressoBot from './assets/espresso-bot.svg';
@@ -26,6 +26,44 @@ function OveractiveCoach() {
   const [idx, setIdx] = useState(0);
   const [showMessage, setShowMessage] = useState(true);
   const [isSipping, setIsSipping] = useState(false);
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const scurryIntervalRef = useRef<number | null>(null);
+  const scurryTimeoutRef = useRef<number | null>(null);
+
+  const randomPosition = () => {
+    const padding = 16;
+    const avatarWidth = 176;
+    const avatarHeight = 176;
+    const bubbleHeight = 120;
+    const maxX = Math.max(padding, window.innerWidth - avatarWidth - padding);
+    const maxY = Math.max(padding, window.innerHeight - avatarHeight - bubbleHeight - padding);
+    return {
+      x: Math.floor(Math.random() * (maxX - padding + 1)) + padding,
+      y: Math.floor(Math.random() * (maxY - padding + 1)) + padding
+    };
+  };
+
+  const stopScurry = () => {
+    if (scurryIntervalRef.current !== null) {
+      window.clearInterval(scurryIntervalRef.current);
+      scurryIntervalRef.current = null;
+    }
+    if (scurryTimeoutRef.current !== null) {
+      window.clearTimeout(scurryTimeoutRef.current);
+      scurryTimeoutRef.current = null;
+    }
+  };
+
+  const scurryAway = () => {
+    stopScurry();
+    setPosition(randomPosition());
+    scurryIntervalRef.current = window.setInterval(() => {
+      setPosition(randomPosition());
+    }, 320);
+    scurryTimeoutRef.current = window.setTimeout(() => {
+      stopScurry();
+    }, 2800);
+  };
 
   useEffect(() => {
     fetch('/espresso-lines.jsonl')
@@ -43,6 +81,21 @@ function OveractiveCoach() {
   }, []);
 
   useEffect(() => {
+    setPosition({
+      x: Math.max(16, window.innerWidth - 220),
+      y: Math.max(16, window.innerHeight - 260)
+    });
+    const onResize = () => {
+      setPosition((prev) => ({
+        x: Math.min(prev.x, Math.max(16, window.innerWidth - 220)),
+        y: Math.min(prev.y, Math.max(16, window.innerHeight - 260))
+      }));
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  useEffect(() => {
     const promptId = setInterval(() => setIdx((v) => (v + 1) % prompts.length), 20000);
     const announceId = setInterval(() => {
       setShowMessage(true);
@@ -57,14 +110,16 @@ function OveractiveCoach() {
     };
   }, [prompts.length]);
 
+  useEffect(() => () => stopScurry(), []);
+
   return (
-    <div className="fixed z-50 right-3 bottom-2 flex flex-col items-end gap-2 pointer-events-none">
+    <div className="overactive-coach fixed z-50 flex flex-col items-end gap-2" style={{ left: `${position.x}px`, top: `${position.y}px` }}>
       {showMessage && (
-        <div className="coach-bubble pointer-events-auto mr-6">
+        <div className="coach-bubble mr-6">
           <p className="text-sm text-slate-900">{prompts[idx]}</p>
         </div>
       )}
-      <div className="pointer-events-none assistant-avatar" aria-hidden="true">
+      <div className="assistant-avatar" aria-hidden="true" onMouseEnter={scurryAway}>
         <img src={espressoBot} alt="EspressoBot assistant" className={`w-44 h-44 ${isSipping ? 'animate-sip' : ''}`} />
       </div>
     </div>
