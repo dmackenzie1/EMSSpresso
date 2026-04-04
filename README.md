@@ -2,7 +2,7 @@
 
 EMSSpressoBot is a playful, polished fake SaaS platform for **mission-critical caffeine optimization**. It is designed as an April Fools-style internal demo with real product-site quality.
 
-As of April 2026, EMSSpresso has been standardized to the **EMSS Standard Stack** (NPM Workspaces, Vite, Nginx) while remaining 100% safe for Open Source (no proprietary EMSS internal packages or API keys). The frontend operates as a pure Single Page Application (SPA) with no active backend required.
+As of April 2026, EMSSpresso uses an OSS-safe three-container deployment stack: **Nginx reverse proxy + client + server**. This keeps a programmatically managed server-side component available for key-backed workflows (for example, future LLM/blog automation) while preserving open-source safety (no proprietary EMSS internal packages or API keys).
 
 ## Stack
 
@@ -13,7 +13,7 @@ As of April 2026, EMSSpresso has been standardized to the **EMSS Standard Stack*
 ## Project Structure (NPM Workspaces)
 
 - `apps/client/`: The React frontend application (SPA).
-- `apps/server/`: The legacy Express API (retained solely for historical reference; not active in production).
+- `apps/server/`: Express API service used in Docker deployment for server-side integrations/workflows.
 - `scripts/`: Development scripts (e.g., local SSL cert generation).
 - `nginx/`: Nginx reverse-proxy configuration for Docker.
 - `docker-compose.yml`: Full stack orchestrator simulating the FIT environment.
@@ -21,7 +21,7 @@ As of April 2026, EMSSpresso has been standardized to the **EMSS Standard Stack*
 
 ## Run with Docker (Production Simulation)
 
-Docker is used to compile the static React assets and serve them via Nginx, perfectly simulating the FIT deployment environment.
+Docker runs a three-service stack where Nginx proxies requests to both the client and server containers, simulating FIT-style reverse proxy deployment while keeping server-side extensibility.
 
 ```bash
 ./appcompose dev build
@@ -30,6 +30,8 @@ Docker is used to compile the static React assets and serve them via Nginx, perf
 
 Services:
 - Nginx Reverse Proxy: `https://localhost` (Port 443) and `http://localhost` (Port 80)
+- Client App: internal container behind Nginx
+- Server API: internal container behind Nginx (`/api/*`)
 
 ## Local Dev (without Docker)
 
