@@ -24,10 +24,9 @@ FROM nginx:alpine
 COPY --from=builder /app/apps/client/dist /usr/share/nginx/html
 
 # Replace default Nginx configuration
-COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+COPY nginx/client.conf /etc/nginx/conf.d/default.conf
 
-# Expose ports for HTTP and HTTPS
+# Expose HTTP only; TLS terminates at the external proxy service
 EXPOSE 80
-EXPOSE 443
 
 CMD ["nginx", "-g", "daemon off;"]
