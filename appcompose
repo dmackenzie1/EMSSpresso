@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+# EMSS-style appcompose wrapper
+# Maps local developer commands to docker compose commands
+
+if [ "$1" == "dev" ]; then
+  shift
+  docker compose -f docker-compose.yml "$@"
+elif [ "$1" == "prod" ]; then
+  shift
+  docker compose -f docker-compose.yml "$@"
+else
+  docker compose "$@"
+fi
