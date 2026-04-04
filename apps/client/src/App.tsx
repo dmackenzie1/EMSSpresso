@@ -5,7 +5,60 @@ import { api } from './services/api';
 import type { LiveStat, LiveStatsResponse, PricingTier } from './types';
 import espressoBot from './assets/espresso-bot.svg';
 
-const navItems = ['Home', 'Live Stats', 'Pricing', 'Science'];
+const navItems = ['Home', 'Live Stats', 'Pricing', 'Science', 'Wrappers'];
+
+type WrappedSite = {
+  slug: string;
+  name: string;
+  url: string;
+  mission: string;
+  espressoMode: string;
+};
+
+const wrappedSites: WrappedSite[] = [
+  {
+    slug: 'logs-opensearch',
+    name: 'EMSS Logging / OpenSearch Utils',
+    url: 'https://emss-logging.fit.nasa.gov/opensearch-utils/',
+    mission: 'Search logs faster and keep signal above console-noise.',
+    espressoMode: 'CRITICAL Roast Indexing'
+  },
+  {
+    slug: 'talkybot-artemis',
+    name: 'TalkyBot • Artemis Mission',
+    url: 'https://talkybot.fit.nasa.gov/mission/artemis',
+    mission: 'Track Artemis loop clarity while coffee remains mission-safe.',
+    espressoMode: 'Lunar Latte Relay'
+  },
+  {
+    slug: 'talkybot-iss',
+    name: 'TalkyBot • ISS Mission',
+    url: 'https://talkybot.fit.nasa.gov/mission/iss',
+    mission: 'Keep ISS transcripts readable during high-chatter windows.',
+    espressoMode: 'Orbiting Espresso Loop'
+  },
+  {
+    slug: 'coda',
+    name: 'CODA Timeline View',
+    url: 'https://coda.fit.nasa.gov/view/?s=3',
+    mission: 'Replay timeline context before debates become mythology.',
+    espressoMode: 'ClockSync Cappuccino'
+  },
+  {
+    slug: 'eegitlab-emss',
+    name: 'EEGitLab EMSS Group',
+    url: 'https://eegitlab.fit.nasa.gov/emss/',
+    mission: 'Ship cleaner merge requests with fewer 2 a.m. surprises.',
+    espressoMode: 'Merge-Request Macchiato'
+  },
+  {
+    slug: 'emss-wiki',
+    name: 'EMSS Wiki (JSC)',
+    url: 'https://wiki.jsc.nasa.gov/fod/index.php/EMSS',
+    mission: 'Give on-console context a single, searchable source.',
+    espressoMode: 'Documentation Dark Roast'
+  }
+];
 
 function parsePromptLine(line: string): string | null {
   try {
@@ -689,6 +742,59 @@ function Science() {
   );
 }
 
+function Wrappers() {
+  const [selectedSlug, setSelectedSlug] = useState(wrappedSites[0]?.slug ?? '');
+  const selectedSite = wrappedSites.find((site) => site.slug === selectedSlug) ?? wrappedSites[0];
+
+  return (
+    <div className="space-y-4">
+      <Card title="EMSSpresso Wrapper Bay">
+        <p className="text-slate-100/95">
+          Pick a mission tool and load the <span className="font-bold text-amber-200">EMSSpresso-mode wrapper</span>: cleaner chrome, friendly
+          callouts, and a caffeinated mascot supervising your tabs like a tiny flight director.
+        </p>
+        <p className="mt-2 text-xs text-cyan-100/85">
+          Note: if a site blocks iframes with security headers, open it in a new tab and we can host a first-party wrapper instead.
+        </p>
+      </Card>
+
+      <div className="grid gap-3 md:grid-cols-2">
+        {wrappedSites.map((site) => (
+          <article key={site.slug} className="home-feature-card">
+            <p className="home-feature-title">{site.name}</p>
+            <p className="home-feature-summary">{site.mission}</p>
+            <p className="home-feature-objective">Espresso Mode: {site.espressoMode}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button type="button" className="btn-primary" onClick={() => setSelectedSlug(site.slug)}>
+                Load in wrapper
+              </button>
+              <a href={site.url} target="_blank" rel="noreferrer" className="btn-secondary">
+                Open source link
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {selectedSite && (
+        <Card title={`Live Wrapper: ${selectedSite.name}`}>
+          <p className="text-sm text-cyan-100/90">
+            Espresso Mode active: <span className="font-bold text-amber-200">{selectedSite.espressoMode}</span>
+          </p>
+          <div className="mt-3 overflow-hidden rounded-md border border-cyan-100/35 bg-slate-950/70">
+            <iframe
+              key={selectedSite.slug}
+              src={selectedSite.url}
+              title={`${selectedSite.name} wrapped by EMSSpresso`}
+              className="h-[72vh] w-full bg-white"
+            />
+          </div>
+        </Card>
+      )}
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <Layout>
@@ -698,6 +804,7 @@ export default function App() {
         <Route path="/live-stats" element={<LiveStats />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/science" element={<Science />} />
+        <Route path="/wrappers" element={<Wrappers />} />
       </Routes>
     </Layout>
   );

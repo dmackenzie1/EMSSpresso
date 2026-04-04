@@ -6,6 +6,9 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 
 ## [Unreleased]
 
+### Added
+- Added a new `Wrappers` route/page that presents EMSS/TalkyBot/CODA/GitLab/Wiki links as “EMSSpresso-mode” cards and loads the selected target in an embedded iframe panel with direct open-in-new-tab fallback actions. Intent: validate a cleaner, funnier in-product wrapper experience for real EMSS destinations without leaving the site shell.
+
 ### Changed
 - Reworked deployment topology to a mandatory three-container stack (`proxy`, `client`, `server`) where Nginx terminates TLS and reverse-proxies `/api/*` to the server container and all other routes to the client container. Intent: guarantee a persistent server-side execution surface for key-backed automations (e.g., LLM/blog workflows) while keeping client and server behind a single ingress.
 - Removed the Home-page “Core productivity modules” section (including all ten module cards) to keep the landing experience focused on marquee telemetry + primary overview content without secondary module clutter. Intent: apply stakeholder direction to fully retire the module wall and reduce homepage visual noise.
@@ -36,6 +39,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Normalized live stat timestamps to `YYYY-MM-DDTHH:MM:SS` by trimming milliseconds/timezone output at the API source and formatting table rendering accordingly. Intent: keep telemetry timestamps concise and consistent for scanning.
 
 ### Docs
+- Added branch note `2026-04-04-work-emss-wrapper-links.md` documenting mandatory pre-work review completion, wrapper-hub decisions, environment tooling constraints, and follow-up iframe-policy checks. Intent: preserve rationale/history for this first pass at cross-site wrapper embedding.
 - Added branch note `2026-04-04-work-nginx-server-client-stack.md` documenting mandatory pre-work review and the proxy+server+client topology decision. Intent: preserve why the deployment model now requires all three services in every environment.
 - Added branch note `2026-04-04-work-home-remove-core-productivity-modules.md` documenting mandatory pre-work review plus the homepage module-wall removal/test outcomes. Intent: preserve rationale and verification context for this stakeholder-directed cleanup pass.
 - Added branch note `2026-04-04-work-home-live-banner-marquee.md` documenting mandatory pre-work review completion plus this marquee/module/live-feed iteration decisions. Intent: preserve rationale and implementation history for this follow-up homepage + live-stats pass.
