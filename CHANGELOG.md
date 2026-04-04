@@ -7,6 +7,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 ## [Unreleased]
 
 ### Changed
+- Reworked the Home, Features, Pricing, Science, and assistant speech layout: homepage highlights now use a staggered left/center/right “poster wall” flow, features were rewritten with non-repetitive detailed module copy, pricing cards gained lightweight icon accents, science gained six additional EMSS-themed posts, and coach speech now floats above the avatar without shifting mascot position. Intent: make the experience less dry/rigid while preserving scanability and the mission-safe humor tone requested by stakeholders.
 - Restored and pinned the 10 explicitly requested legacy assistant lines (including the original “Hello, welcome to EMSS Espresso.” variant) at the top of `client/public/espresso-lines.jsonl` while retaining newer catalog-driven lines below. Intent: satisfy strict stakeholder wording retention without rolling back expanded EMSS prompt coverage.
 - Parsed and integrated a new 100-line EMSS humor dataset into live surfaces (assistant prompts, feature cards, fake alerts/events, and testimonials) with explicit project-based categorization. Intent: turn stakeholder-provided joke/fact inventory into reusable in-product content instead of one-off copy.
 - Overhauled app copy across assistant prompts, homepage highlights, feature cards, science/blog posts, and API-fed dashboard/pricing/testimonial text to be heavily EMSS-specific (Talky-Bot, CODA, Maestro, AEGIS, EMSS Logs) with mission-safe coffee/productivity humor. Intent: align tone with stakeholder direction for ~75% EMSS-referential content and improve domain authenticity across the full experience.
@@ -25,6 +26,9 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Normalized live stat timestamps to `YYYY-MM-DDTHH:MM:SS` by trimming milliseconds/timezone output at the API source and formatting table rendering accordingly. Intent: keep telemetry timestamps concise and consistent for scanning.
 
 ### Docs
+- Strengthened `AGENTS.md` with a mandatory pre-work documentation review policy that explicitly requires reading `reference/`, README, changelog context, and relevant branch-note history before implementation. Intent: enforce consistent historical/reference grounding for every new Codex task.
+- Added `docs/CODEX_PREWORK_CHECKLIST.md` as a repeatable pre-implementation checklist covering required reading, branch-note kickoff, and commit/PR hygiene. Intent: provide an easy, explicit ritual so future branches do not skip repository/reference review.
+- Added branch note `2026-04-04-work-homepage-features-science-refresh.md` documenting reference scan coverage, layout/content redesign decisions, build/screenshot checks, and follow-up options. Intent: preserve rationale for this broad UX/content iteration.
 - Added branch note `2026-04-04-work-legacy-prompt-preservation.md` documenting the exact-line restoration request and compatibility rationale. Intent: preserve why legacy wording is intentionally retained alongside newer copy.
 - Added `reference/EMSS_Jokes_Catalog_2026-04-04.md` with per-project categorized lines (Talky-Bot, AEGIS, Maestro, EMSS Logs, CODA) and suggested reuse mappings. Intent: preserve a structured humor/fact backlog for future feature, copy, and bug-context updates.
 - Added `reference/EMSS_Application_Descriptions.md` as a preserved source-of-truth style content reference for future EMSSpresso features, copy tuning, and bug-context work. Intent: keep future changes anchored to real EMSS application behaviors and naming.
@@ -34,6 +38,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Added branch note `2026-04-04-work-brand-audio-spacing.md` to capture implementation decisions, tests, and follow-ups for this brand/audio/spacing pass. Intent: preserve maintenance context for future UI copy and interaction tweaks.
 
 ### Chore
+- Added branch note `2026-04-04-work-doc-review-enforcement.md` to capture process-hardening rationale, implementation steps, and follow-up CI enforcement ideas. Intent: preserve why this governance update was introduced after review feedback.
 - Upgraded core client/runtime dependencies to current major releases (React 19.2.4, React Router 7.14.0, Vite 8.0.3, TypeScript 6.0.2, Express 5.2.1) and regenerated client/server `package-lock.json` files; Tailwind was intentionally held at 3.4.19 after a failed v4 compatibility build. Intent: keep the app on broadly adopted current versions while preserving stable CSS build behavior.
 - Refreshed client/server dependency ranges and regenerated both `package-lock.json` files (React Router 6.30.3, Vite 6.4.1 toolchain, Express 4.22.1/CORS 2.8.6, and related type/build packages). Intent: keep lockfiles current on supported major versions while reducing drift across local environments.
 

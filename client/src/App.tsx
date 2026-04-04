@@ -7,18 +7,6 @@ import espressoBot from './assets/espresso-bot.svg';
 
 const navItems = ['Home', 'Features', 'Live Stats', 'Pricing', 'Science'];
 
-function Mascot({ compact = false }: { compact?: boolean }) {
-  return (
-    <div className={`mascot ${compact ? 'mascot-compact' : ''}`}>
-      <img src={espressoBot} alt="EMSSpresso Bot mascot" className="w-20 h-20" />
-      <div>
-        <p className="font-bold text-cyan-100">Espresso Bot</p>
-        <p className="text-sm text-slate-200">Fueling mission success, one cup at a time</p>
-      </div>
-    </div>
-  );
-}
-
 function parsePromptLine(line: string): string | null {
   try {
     const parsed = JSON.parse(line) as { text?: string };
@@ -71,7 +59,6 @@ function OveractiveCoach() {
   const viewportPadding = 16;
   const avatarWidth = 224;
   const avatarHeight = 224;
-  const bubbleHeight = 120;
   const [prompts, setPrompts] = useState<string[]>([
     'Need a hand? I can guide your next step.',
     'Quick reminder: check live stats before brewing another shot.'
@@ -88,12 +75,12 @@ function OveractiveCoach() {
 
   const restingPosition = () => ({
     x: Math.max(viewportPadding, window.innerWidth - avatarWidth - viewportPadding),
-    y: Math.max(viewportPadding, window.innerHeight - avatarHeight - bubbleHeight - viewportPadding)
+    y: Math.max(viewportPadding, window.innerHeight - avatarHeight - viewportPadding)
   });
 
   const randomPosition = () => {
     const maxX = Math.max(viewportPadding, window.innerWidth - avatarWidth - viewportPadding);
-    const maxY = Math.max(viewportPadding, window.innerHeight - avatarHeight - bubbleHeight - viewportPadding);
+    const maxY = Math.max(viewportPadding, window.innerHeight - avatarHeight - viewportPadding);
     return {
       x: Math.floor(Math.random() * (maxX - viewportPadding + 1)) + viewportPadding,
       y: Math.floor(Math.random() * (maxY - viewportPadding + 1)) + viewportPadding
@@ -169,7 +156,7 @@ function OveractiveCoach() {
     const onResize = () => {
       setPosition((prev) => ({
         x: Math.min(Math.max(prev.x, viewportPadding), Math.max(viewportPadding, window.innerWidth - avatarWidth - viewportPadding)),
-        y: Math.min(Math.max(prev.y, viewportPadding), Math.max(viewportPadding, window.innerHeight - avatarHeight - bubbleHeight - viewportPadding))
+        y: Math.min(Math.max(prev.y, viewportPadding), Math.max(viewportPadding, window.innerHeight - avatarHeight - viewportPadding))
       }));
     };
     window.addEventListener('resize', onResize);
@@ -209,9 +196,9 @@ function OveractiveCoach() {
   );
 
   return (
-    <div className="overactive-coach fixed z-50 flex flex-col items-end gap-2" style={{ left: `${position.x}px`, top: `${position.y}px` }}>
+    <div className="overactive-coach fixed z-50" style={{ left: `${position.x}px`, top: `${position.y}px` }}>
       {showMessage && (
-        <div className="coach-bubble mr-6">
+        <div className="coach-bubble coach-bubble-floating">
           <p className="coach-bubble-text">{prompts[idx]}</p>
         </div>
       )}
@@ -261,52 +248,68 @@ const Card = ({ title, children }: { title: string; children: ReactNode }) => (
 );
 
 function Home() {
+  const ecosystemVariants = [
+    'EMSSpresso sits inside your real stack: Talky-Bot, CODA, Maestro, AEGIS, and EMSS Logs—with caffeine as coordination glue.',
+    'Think of this as a mission-room mood board: same EMSS tools, faster handoffs, fewer “who owns this?” moments, and better coffee timing.',
+    'We are not replacing ops discipline; we are making it more readable. Humor rides shotgun while procedures still drive.'
+  ];
+
+  const highlights = [
+    {
+      title: 'Mission Success',
+      body: 'Talky-Bot + CODA + Maestro + AEGIS + Logs translated into one coffee-friendly operating tempo.'
+    },
+    {
+      title: 'Productivity Objective',
+      body: 'Convert “everyone is busy” into clear role calls, short checklists, and fewer 2 a.m. mystery pings.'
+    },
+    {
+      title: 'Inductive Coffee Scaling',
+      body: 'When Logs spike and CODA replay gets crowded, brew guidance escalates from polite nudge to espresso DEFCON.'
+    },
+    {
+      title: 'Predictive Brewing',
+      body: 'Reads upcoming workload patterns like “ISS loop heating in 5” and suggests pre-brief + pre-brew combos.'
+    },
+    {
+      title: 'Integration + Security',
+      body: 'Slots into existing EMSS workflows without pretending caffeine is a compliance framework.'
+    },
+    {
+      title: 'Safety Advisories',
+      body: 'Hydration reminders, caffeine guardrails, and occasional “sleep is still a feature” reality checks.'
+    }
+  ];
+
   return (
     <section className="p-7 md:p-10 hero-poster">
-      <div className="grid md:grid-cols-[1.5fr_1fr] gap-6">
+      <div className="space-y-7">
         <div className="space-y-4">
           <h2 className="text-3xl font-extrabold">Your EMSS break-glass panel for coffee, coordination, and controlled chaos.</h2>
           <p>
-            EMSSpresso is built around your real ecosystem: Talky-Bot for live loop transcription, CODA for synchronized mission replay,
-            Maestro for procedure authoring, AEGIS for lunar EVA map planning, and EMSS Logs for alert sanity. We just add coffee and jokes
-            so handoffs hurt less.
+            EMSSpresso turns operational friction into something teams can scan in one pass: timing cues, ownership clarity, and a little
+            caffeine-powered comic relief when shifts get weird.
           </p>
           <p>
-            Use this page like a quick ops brief: scan readiness, glance live telemetry, and grab playful prompts that still sound like the
-            systems you actually use every day. If it feels like a mission room poster wall with better caffeine, we did our job.
-          </p>
-          <p>
-            Core rule: humor should improve communication, not replace it. Every joke should still point toward clearer ownership, better
-            timing, and fewer \"wait, who has this?\" moments.
+            The goal is simple: keep mission language serious, keep humans engaged, and make every joke reinforce action instead of noise.
           </p>
         </div>
-        <aside className="space-y-3">
-          <p className="text-xs uppercase tracking-[0.24em] text-cyan-200/90">Infographic Highlights</p>
-          <div className="stat-chip">
-            <p className="stat-chip-title">Mission Success</p>
-            <p className="stat-chip-body">Talky-Bot + CODA + Maestro + AEGIS + Logs, all translated into one coffee-friendly mission rhythm.</p>
-          </div>
-          <div className="stat-chip">
-            <p className="stat-chip-title">Productivity Objective</p>
-            <p className="stat-chip-body">Turn “everyone is busy” into clear role callouts, short checklists, and fewer 2 a.m. mystery pings.</p>
-          </div>
-          <div className="stat-chip">
-            <p className="stat-chip-title">Inductive Coffee Scaling</p>
-            <p className="stat-chip-body">If Logs spikes and CODA replay gets crowded, brew guidance escalates from polite nudge to espresso DEFCON.</p>
-          </div>
-          <div className="stat-chip">
-            <p className="stat-chip-title">Predictive Brewing</p>
-            <p className="stat-chip-body">Reads workload patterns like “ISS loop heating up in 5” and suggests a pre-brief + pre-brew combo.</p>
-          </div>
-          <div className="stat-chip">
-            <p className="stat-chip-title">Integration + Security</p>
-            <p className="stat-chip-body">Maps to existing EMSS workflows without pretending coffee is a compliance framework.</p>
-          </div>
-          <div className="stat-chip">
-            <p className="stat-chip-title">Safety Advisories</p>
-            <p className="stat-chip-body">Hydration reminders, caffeine guardrails, and gentle reminders that sleep is still a feature, not a bug.</p>
-          </div>
-        </aside>
+        <div className="space-y-2">
+          <p className="text-xs uppercase tracking-[0.24em] text-cyan-200/90">Ecosystem copy variants</p>
+          {ecosystemVariants.map((variant) => (
+            <p key={variant} className="variant-line">
+              {variant}
+            </p>
+          ))}
+        </div>
+        <div className="highlight-mosaic">
+          {highlights.map((highlight, index) => (
+            <div key={highlight.title} className={`stat-chip stat-chip-mosaic chip-lane-${index % 3}`}>
+              <p className="stat-chip-title">{highlight.title}</p>
+              <p className="stat-chip-body">{highlight.body}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -315,41 +318,47 @@ function Home() {
 function Features() {
   const features = [
     {
-      title: 'Talky-Bot WhisperX Wit',
-      description: 'Real-time loop coaching now borrows from transcript humor: from “pour-over problems” to micrometeoroid espresso tamp false positives.'
+      title: 'Talky-Bot Loop Clarity',
+      summary: 'Real-time transcription that keeps voice loops searchable while still sounding human.',
+      details: ['Auto-tag common handoff phrases for faster rewind.', 'Use short “confirm/repeat/own” prompts to prevent missed calls.', 'Mission-safe humor reminds teams to check channel quality first.']
     },
     {
-      title: 'CODA Time Discipline + Coffee Math',
-      description: 'UTC/seconds-first messaging now includes clockcalc jokes, synchronized coffee-run callouts, and timeline-first language.'
+      title: 'CODA Timeline Discipline',
+      summary: 'Synchronized replay language that makes debates evidence-first.',
+      details: ['Clock-first phrasing keeps everyone in the same second.', 'Built-in “timeline before theories” prompts reduce drift.', 'Coffee cues map to load windows so teams pre-brief before spikes.']
     },
     {
-      title: 'Maestro Sync Block Comedy',
-      description: 'Procedure-writing copy riffs on sync blocks, exports, and review discipline so checklist rigor stays memorable.'
+      title: 'Maestro Procedure Confidence',
+      summary: 'Structured authoring copy that reinforces clean execution habits.',
+      details: ['Step-writing guidance favors verbs, owners, and completion states.', 'Sync block messaging explains why sequence matters during busy operations.', 'Export/readback reminders turn procedural polish into muscle memory.']
     },
     {
-      title: 'AEGIS Geospatial Roast Mode',
-      description: 'Lunar map references include GDAL, DTMs, terrain layers, and playful “Sea of Tranquility Starbucks” level banter.'
+      title: 'AEGIS Route Readiness',
+      summary: 'Lunar terrain callouts tuned for EVA planning and console coordination.',
+      details: ['Map-layer language stays concrete: slope, route, hazard, backup.', 'Cross-console notes keep the team synced on one terrain picture.', 'Playful copy adds levity without obscuring geospatial decisions.']
     },
     {
-      title: 'EMSS Logs Teapot Alerts',
-      description: 'Logstash/OpenSearch jokes now feed alert-style copy: espresso overflow tags, suppression windows, and 418 teapot incidents.'
+      title: 'EMSS Logs Signal Quality',
+      summary: 'Alert humor that still nudges toward threshold hygiene and ownership.',
+      details: ['Differentiate noisy bursts from true critical alerts.', 'Suppression messaging emphasizes accountability, not silence.', 'Fast “who owns this alert?” prompts shorten response loops.']
     },
     {
-      title: 'Catalog-Backed Prompt Rotation',
-      description: 'Prompt pool now pulls from a parsed 100-line categorized source set so freshness and app specificity stay high.'
-    },
-    {
-      title: 'Mission-Safe Humor Guardrails',
-      description: 'Even the wild jokes are constrained to operational nouns (loops, timelines, routes, alerts, handoffs) for readability under pressure.'
+      title: 'Catalog-Backed Humor Engine',
+      summary: 'Content rotation powered by categorized EMSS reference lines.',
+      details: ['Prompt variants map to app context instead of generic filler.', 'Science/blog snippets now re-use catalog language for continuity.', 'Every line is tuned for scan speed during long-shift operations.']
     }
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 feature-grid">
       {features.map((feature) => (
         <Card key={feature.title} title={feature.title}>
-          <Mascot compact />
-          <p className="mt-3">{feature.description}</p>
+          <p className="mt-1 text-cyan-100/95 font-semibold">{feature.summary}</p>
+          <ul className="list-disc ml-5 mt-3 space-y-1">
+            {feature.details.map((detail) => (
+              <li key={detail}>{detail}</li>
+            ))}
+          </ul>
         </Card>
       ))}
     </div>
@@ -442,6 +451,7 @@ function LiveStats() {
 function Pricing() {
   const [tiers, setTiers] = useState<PricingTier[]>([]);
   const supportDrinks = ['buy us a latte', 'buy us a cappachino', 'buy us an espresso', 'buy us a mocha'];
+  const tierIcons = ['🧰', '🛰️', '📡', '🛡️'];
 
   useEffect(() => {
     let isActive = true;
@@ -461,6 +471,7 @@ function Pricing() {
     <div className="space-y-4">
       {tiers.map((tier, index) => (
         <Card key={tier.name} title={tier.name}>
+          <p className="text-2xl">{tierIcons[Math.min(index, tierIcons.length - 1)]}</p>
           <p className="text-lg font-bold text-cyan-100">{tier.price}</p>
           <p className="mt-2 text-slate-200">{tier.description}</p>
           <ul className="list-disc ml-5 mt-3 space-y-1">
@@ -555,6 +566,78 @@ const sciencePosts: SciencePost[] = [
       'Our writing rule is simple: at least three out of four lines should sound like real EMSS operations with a coffee wink, not random internet jokes.',
       'That means app-specific references, short sentence structure, and humor that supports scanning speed during long shifts. If a joke slows comprehension, it is not mission-ready.',
       'The best-performing lines combine operational nouns (loop, timeline, route, alert, handoff) with one playful hook (latte, mug, biscotti, tacos). Accuracy earns trust; humor keeps attention. We now maintain a categorized 100-line EMSS joke catalog for reuse across prompts, stats, and testimonials so content updates stay consistent.'
+    ]
+  },
+  {
+    title: 'Artemis II Prep Mode: Coffee for Long-Horizon Focus',
+    icon: '🚀',
+    author: 'Mission Planner R. Vector',
+    publishedAt: '2026-04-04 16:05 UTC',
+    category: 'Artemis',
+    paragraphs: [
+      'As Artemis II planning threads converge, the recurring challenge is not inspiration—it is sustained attention across long, detail-heavy review cycles.',
+      'Our running line is “pace your caffeine like you pace your timeline.” It works because teams remember rhythm better than lectures.',
+      'For EMSSpresso, Artemis-themed copy means reinforcing steady prep habits: explicit owners, realistic turnaround estimates, and clear off-ramps when load gets too high.'
+    ]
+  },
+  {
+    title: 'Johnson Space Center Handoff Etiquette, Now with Better Mugs',
+    icon: '🏢',
+    author: 'Shift Lead J. Relay',
+    publishedAt: '2026-04-04 16:22 UTC',
+    category: 'JSC Ops',
+    paragraphs: [
+      'High-performing handoffs are boring in the best way: predictable format, clear constraints, and no mystery nouns left unresolved.',
+      'Humor helps by making checklist language memorable—especially lines that pair operational verbs with tiny coffee metaphors.',
+      'When a handoff reads cleanly, the next team inherits momentum instead of archaeology.'
+    ]
+  },
+  {
+    title: 'Mission Control Night Shift: Designing for 02:17 Brains',
+    icon: '🌙',
+    author: 'Ops Systems L. Nightingale',
+    publishedAt: '2026-04-04 16:40 UTC',
+    category: 'Shift Ops',
+    paragraphs: [
+      'Night shifts are where cluttered wording becomes expensive. The UI has to be direct, low-friction, and hard to misread.',
+      'We treat humor as a pacing tool: short, friendly lines between dense information blocks so eyes do not glaze over.',
+      'If someone can scan a card in five seconds and know their next action, that card is mission-ready.'
+    ]
+  },
+  {
+    title: 'The Unofficial EMSS Brew Taxonomy',
+    icon: '🧪',
+    author: 'Content Ops B. Roast',
+    publishedAt: '2026-04-04 16:58 UTC',
+    category: 'Culture',
+    paragraphs: [
+      'Every team eventually invents a coffee vocabulary. Ours maps loosely to workload: light roast for monitoring, double shot for anomaly review, tactical cold brew for multi-console coordination.',
+      'The joke sticks because it mirrors lived behavior while avoiding fake precision.',
+      'We keep taxonomy copy intentionally lightweight so it adds color without masquerading as policy.'
+    ]
+  },
+  {
+    title: 'Checklist Comedy: Why Tiny Laughs Improve Recall',
+    icon: '🧠',
+    author: 'Procedure Analyst M. Recall',
+    publishedAt: '2026-04-04 17:14 UTC',
+    category: 'Human Factors',
+    paragraphs: [
+      'People remember unusual phrasing. A subtle joke attached to a critical sequence often improves recall when stress is high.',
+      'The constraint: never joke about consequences. Joke about process friction, never about safety outcomes.',
+      'That boundary keeps writing useful for both training and live mission support contexts.'
+    ]
+  },
+  {
+    title: 'From Reference Wall to Product Copy: How We Keep It Grounded',
+    icon: '📌',
+    author: 'EMSSpresso Bot',
+    publishedAt: '2026-04-04 17:33 UTC',
+    category: 'Content Ops',
+    paragraphs: [
+      'Each refresh starts with reference material: app descriptions, stakeholder chats, and prior branch notes describing what worked.',
+      'We then tune wording for scanability, preserving real nouns and realistic workflows before adding a coffee punchline.',
+      'That pipeline keeps the product playful without drifting into generic satire.'
     ]
   }
 ];
