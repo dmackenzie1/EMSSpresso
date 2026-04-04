@@ -79,6 +79,8 @@ function OveractiveCoach() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const scurryIntervalRef = useRef<number | null>(null);
   const scurryTimeoutRef = useRef<number | null>(null);
+  const hideMessageTimeoutRef = useRef<number | null>(null);
+  const stopSippingTimeoutRef = useRef<number | null>(null);
 
   const randomPosition = () => {
     const padding = 16;
@@ -101,6 +103,17 @@ function OveractiveCoach() {
     if (scurryTimeoutRef.current !== null) {
       window.clearTimeout(scurryTimeoutRef.current);
       scurryTimeoutRef.current = null;
+    }
+  };
+
+  const clearAnnounceTimeouts = () => {
+    if (hideMessageTimeoutRef.current !== null) {
+      window.clearTimeout(hideMessageTimeoutRef.current);
+      hideMessageTimeoutRef.current = null;
+    }
+    if (stopSippingTimeoutRef.current !== null) {
+      window.clearTimeout(stopSippingTimeoutRef.current);
+      stopSippingTimeoutRef.current = null;
     }
   };
 
@@ -161,21 +174,32 @@ function OveractiveCoach() {
   }, []);
 
   useEffect(() => {
-    const promptId = setInterval(() => setIdx((v) => (v + 1) % prompts.length), 20000);
-    const announceId = setInterval(() => {
+    const promptId = window.setInterval(() => setIdx((v) => (v + 1) % prompts.length), 20000);
+    const announceId = window.setInterval(() => {
       setShowMessage(true);
-      setTimeout(() => setShowMessage(false), 5200);
+      clearAnnounceTimeouts();
+      hideMessageTimeoutRef.current = window.setTimeout(() => {
+        setShowMessage(false);
+        hideMessageTimeoutRef.current = null;
+      }, 5200);
       setIsSipping(true);
-      setTimeout(() => setIsSipping(false), 900);
+      stopSippingTimeoutRef.current = window.setTimeout(() => {
+        setIsSipping(false);
+        stopSippingTimeoutRef.current = null;
+      }, 900);
     }, 20000);
 
     return () => {
-      clearInterval(promptId);
-      clearInterval(announceId);
+      window.clearInterval(promptId);
+      window.clearInterval(announceId);
+      clearAnnounceTimeouts();
     };
   }, [prompts.length]);
 
-  useEffect(() => () => stopScurry(), []);
+  useEffect(() => () => {
+    stopScurry();
+    clearAnnounceTimeouts();
+  }, []);
 
   return (
     <div className="overactive-coach fixed z-50 flex flex-col items-end gap-2" style={{ left: `${position.x}px`, top: `${position.y}px` }}>
@@ -206,7 +230,7 @@ function Layout({ children }: { children: ReactNode }) {
           </div>
           <nav className="header-bar pt-0 border-0">
             {navItems.map((item) => (
-              <NavLink key={item} to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`} className="header-link">
+              <NavLink key={item} to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(/\s+/g, '-')}`} className="header-link">
                 {item}
               </NavLink>
             ))}

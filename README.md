@@ -82,6 +82,8 @@ To help us *learn from our history*, this repository now uses a lightweight docu
 
 When opening a PR, update both the changelog and the relevant branch note so future contributors can understand decisions quickly.
 
+Codex MRs are expected to add an `## [Unreleased]` changelog bullet that includes both the implementation summary and an explicit `Intent:` clause. A CI workflow (`.github/workflows/changelog-enforcement.yml`) checks this expectation automatically.
+
 ## Mock API Endpoints
 
 - `GET /api/health`
