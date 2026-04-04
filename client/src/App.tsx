@@ -26,7 +26,6 @@ function OveractiveCoach() {
   const [idx, setIdx] = useState(0);
   const [showMessage, setShowMessage] = useState(true);
   const [isSipping, setIsSipping] = useState(false);
-  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     fetch('/espresso-lines.jsonl')
@@ -58,17 +57,6 @@ function OveractiveCoach() {
     };
   }, [prompts.length]);
 
-  if (hidden) {
-    return (
-      <button
-        className="fixed right-4 bottom-4 z-50 btn-secondary"
-        onClick={() => setHidden(false)}
-      >
-        Show Assistant
-      </button>
-    );
-  }
-
   return (
     <div className="fixed z-50 right-3 bottom-2 flex flex-col items-end gap-2 pointer-events-none">
       {showMessage && (
@@ -76,13 +64,9 @@ function OveractiveCoach() {
           <p className="text-sm text-slate-900">{prompts[idx]}</p>
         </div>
       )}
-      <button
-        className="pointer-events-auto assistant-avatar"
-        onClick={() => setHidden(true)}
-        title="Hide assistant"
-      >
+      <div className="pointer-events-none assistant-avatar" aria-hidden="true">
         <img src={espressoBot} alt="EspressoBot assistant" className={`w-44 h-44 ${isSipping ? 'animate-sip' : ''}`} />
-      </button>
+      </div>
     </div>
   );
 }
@@ -92,13 +76,6 @@ function Layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen text-slate-100 space-bg">
       <header className="sticky top-0 z-40 border-b border-cyan-200/30 bg-slate-950/70">
         <div className="w-full md:w-3/4 mx-auto px-4 py-3 space-y-3">
-          <div className="flex items-center gap-3">
-            <img src={espressoBot} alt="EMSSpressBot logo" className="w-12 h-12" />
-            <div>
-              <h1 className="text-2xl md:text-3xl font-black leading-tight">EMSSpressBot</h1>
-              <p className="uppercase tracking-widest text-cyan-100 text-xs mt-1">Boosting productivity one shot at a time</p>
-            </div>
-          </div>
           <nav className="header-bar pt-0 border-t-0 border-x-0 border-b-0">
             {navItems.map((item) => (
               <NavLink key={item} to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`} className="header-link">
@@ -108,7 +85,7 @@ function Layout({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
       </header>
-      <main className="w-full md:w-3/4 mx-auto p-4 md:p-8 space-y-5">
+      <main className="w-full md:w-3/4 mx-auto px-4 md:px-8 pb-8 space-y-5">
         {children}
       </main>
       <OveractiveCoach />
@@ -116,11 +93,11 @@ function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
-const Card = ({ title, children }: { title: string; children: React.ReactNode }) => <section className="border border-indigo-100/30 bg-slate-900/55 p-5 card-glass"><h3 className="text-xl font-extrabold mb-3 text-slate-100">{title}</h3>{children}</section>;
+const Card = ({ title, children }: { title: string; children: React.ReactNode }) => <section className="p-5 card-glass"><h3 className="text-xl font-extrabold mb-3 text-slate-100">{title}</h3>{children}</section>;
 
 function Home() {
   return (
-    <section className="p-7 md:p-10 border border-indigo-100/30 hero-poster space-y-6">
+    <section className="p-7 md:p-10 hero-poster space-y-6">
       <div className="flex items-center gap-4">
         <img src={espressoBot} alt="EMSSpresso Avatar" className="w-24 h-24" />
         <p className="text-2xl italic font-semibold text-amber-100">More Caffeine = More Productivity</p>
@@ -200,7 +177,7 @@ function LiveStats() {
   return (
     <div className="space-y-4">
       <Card title="Never-Ending Mission Stats Feed"><p className="mb-2">Hundreds and eventually thousands of live random stats stream below to keep operators highly engaged.</p><p className="text-cyan-300 text-sm">Records loaded: {stats.length}</p></Card>
-      <div className="border border-cyan-400/30 bg-slate-900/60 p-4 max-h-[65vh] overflow-auto">
+      <div className="p-4 max-h-[65vh] overflow-auto">
         <table className="w-full text-sm"><thead><tr className="text-left text-cyan-200"><th>ID</th><th>Type</th><th>Zone</th><th>Trend</th><th>Value</th><th>Message</th></tr></thead><tbody>{stats.map((s) => <tr key={s.id} className="border-t border-white/10"><td>{s.id}</td><td>{s.type}</td><td>{s.zone}</td><td>{s.trend}</td><td>{s.value}</td><td>{s.message}</td></tr>)}</tbody></table>
       </div>
       <button className="btn-secondary" onClick={load}>Load 120 more stats</button>
