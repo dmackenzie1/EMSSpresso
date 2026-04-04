@@ -2,78 +2,80 @@
 
 EMSSpressoBot is a playful, polished fake SaaS platform for **mission-critical caffeine optimization**. It is designed as an April Fools-style internal demo with real product-site quality.
 
+As of April 2026, EMSSpresso has been standardized to the **EMSS Standard Stack** (NPM Workspaces, Vite, Nginx) while remaining 100% safe for Open Source (no proprietary EMSS internal packages or API keys). The frontend operates as a pure Single Page Application (SPA) with no active backend required.
+
 ## Stack
 
-- **Frontend:** React + TypeScript + Vite + Tailwind
-- **Backend:** Node + Express mock API
-- **Infrastructure:** Docker + docker-compose
+- **Frontend:** React 19 + TypeScript + Vite 8 + Tailwind CSS
+- **Data:** Embedded Mock Simulator (Client-side logic)
+- **Infrastructure:** Docker + Nginx (Production Simulation) + `appcompose`
 
-## Project Structure
+## Project Structure (NPM Workspaces)
 
-- `client/` React frontend
-- `server/` Express API backend
-- `docker-compose.yml` full stack orchestrator
-- `.env.example` sample env vars
+- `apps/client/`: The React frontend application (SPA).
+- `apps/server/`: The legacy Express API (retained solely for historical reference; not active in production).
+- `scripts/`: Development scripts (e.g., local SSL cert generation).
+- `nginx/`: Nginx reverse-proxy configuration for Docker.
+- `docker-compose.yml`: Full stack orchestrator simulating the FIT environment.
+- `appcompose`: EMSS-style shortcut wrapper for `docker compose`.
 
-## Run with Docker
+## Run with Docker (Production Simulation)
+
+Docker is used to compile the static React assets and serve them via Nginx, perfectly simulating the FIT deployment environment.
 
 ```bash
-docker-compose up --build
+./appcompose dev build
+./appcompose dev up -d
 ```
 
 Services:
-
-- Frontend: http://localhost:5173
-- Backend API: http://localhost:4000/api
+- Nginx Reverse Proxy: `https://localhost` (Port 443) and `http://localhost` (Port 80)
 
 ## Local Dev (without Docker)
 
-### Backend
+For day-to-day development, use the Vite dev server with Hot Module Reloading (HMR).
+
+### 1. Setup Local HTTPS Certificates
+EMSS applications run over HTTPS locally. Run the included script to generate trusted local certificates using `mkcert` (or an `openssl` fallback):
 
 ```bash
-cd server
+./scripts/make-dev-ssl-cert.sh
+```
+
+### 2. Start the Frontend
+
+```bash
 npm install
 npm run dev
 ```
-
-### Frontend
-
-```bash
-cd client
-npm install
-npm run dev
-```
+The Vite dev server will start at `https://localhost:5173`.
 
 ### Development screenshots
 
 You can capture local UI screenshots with Playwright:
 
 ```bash
-cd client
-npm install
+cd apps/client
 npm run screenshot:install
 npm run screenshot
 ```
 
-By default this captures `http://127.0.0.1:5173/` and writes to `client/screenshots/`.
+By default this captures `https://127.0.0.1:5173/` and writes to `apps/client/screenshots/`.
 Useful overrides:
-
-- `SCREENSHOT_URL` (default `http://127.0.0.1:5173`)
+- `SCREENSHOT_URL` (default `https://127.0.0.1:5173`)
 - `SCREENSHOT_PATH` (default `/`)
 - `SCREENSHOT_DIR` (default `screenshots`)
 - `SCREENSHOT_FULL_PAGE` (`true` by default; set to `false` for viewport-only)
 - `SCREENSHOT_DELAY_MS` (default `1000`)
 
 Example:
-
 ```bash
-SCREENSHOT_PATH=/pricing SCREENSHOT_DIR=artifacts/screens npm run screenshot
+SCREENSHOT_PATH=/pricing SCREENSHOT_DIR=artifacts/screens npm run screenshot --workspace=apps/client
 ```
-
 
 ## Documentation & Change Management
 
-To help us *learn from our history*, this repository now uses a lightweight documentation workflow for every Codex-assisted change:
+To help us *learn from our history*, this repository uses a lightweight documentation workflow for every Codex-assisted change:
 
 - `AGENTS.md`: repository workflow rules for documenting changes.
 - `CHANGELOG.md`: high-level running log of notable changes.
@@ -84,36 +86,27 @@ When opening a PR, update both the changelog and the relevant branch note so fut
 
 Codex MRs are expected to add an `## [Unreleased]` changelog bullet that includes both the implementation summary and an explicit `Intent:` clause. A CI workflow (`.github/workflows/changelog-enforcement.yml`) checks this expectation automatically.
 
-## Mock API Endpoints
+## Mock Data & Simulator
 
-- `GET /api/health`
-- `GET /api/metrics`
-- `GET /api/charts`
-- `GET /api/alerts`
-- `GET /api/settings`
-- `GET /api/pricing`
-- `GET /api/testimonials`
-- `GET /api/events`
-- `GET /api/live-stats?offset=0&limit=120` (high-volume random stat feed)
-- `POST /api/action/panic` (What Is Going On?)
-- `POST /api/action/espresso` (I Need Espresso)
+The app uses a sophisticated frontend simulator (`apps/client/src/services/simulator.ts`) instead of a backend API. It powers:
+- The never-ending Live Stats feed (generates thousands of combinatorial fake EMSS names and zones).
+- Dashboard metrics and charts.
+- The "Panic" and "Espresso" dispatch modals.
 
 ## Feature Highlights
 
-- Multi-page product experience with routing
-- Space-poster visual theme inspired by mission dashboard artwork
-- Rich dashboard with operational cards and charts
-- Big action buttons: **What Is Going On?** and **I Need Espresso**
-- Panic modal and espresso dispatch animation
-- Recurring Animal Espresso-Bot avatar on every page + overactive bouncing encouragement coach asking for more coffee
-- Settings controls and max caffeine signature slider
-- Pricing tiers, FAQ, science cards, testimonial stories
-- Dedicated Live Stats page with never-ending random mission telemetry
-- EspressoBot phrase pack loaded from `client/public/espresso-lines.jsonl` with random cute coach chatter and long-session jitter mode
+- Multi-page product experience with routing.
+- Space-poster visual theme inspired by mission dashboard artwork.
+- Rich dashboard with operational cards and charts.
+- Big action buttons: **What Is Going On?** and **I Need Espresso**.
+- Panic modal and espresso dispatch animation.
+- Recurring Animal Espresso-Bot avatar on every page + overactive bouncing encouragement coach asking for more coffee.
+- Pricing tiers, Science journal cards, and testimonial stories.
+- Dedicated Live Stats page with never-ending random mission telemetry.
+- EspressoBot phrase pack loaded from `apps/client/public/espresso-lines.jsonl` with random cute coach chatter and EMSS application puns (Maestro, CODA, AEGIS, Logs, Talky-Bot).
 
 ## Environment Variables
 
-Use `.env.example` as reference:
+Environment variables are validated at build/startup using Zod in `apps/client/src/env.ts`. This provides crash-early safety mimicking the internal `@emss/make-dotenv` package.
 
-- `VITE_API_BASE_URL`
-- `PORT`
+Currently, no mandatory `.env` variables are required to run the frontend SPA locally.
