@@ -42,9 +42,11 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Refined the espresso mascot SVG by moving the cup lower/right into the saucer center, rounding the cup rim/coffee opening and handle contours, enlarging blush circles, and increasing plate contrast layering. Intent: better match the approved reference pose so the cup reads as seated in the plate instead of perched on its back edge.
 
 ### Fixed
+- Switched the Live Stats page to client-side EMSSpresso stat generation so it immediately auto-fills 20 rows on page load and keeps appending one new row every randomized 5–10 seconds without requiring external feed/API availability. Intent: guarantee the live feed always behaves as an EMSSpresso-generated stream rather than an admissions-backed dependency.
 - Normalized live stat timestamps to `YYYY-MM-DDTHH:MM:SS` by trimming milliseconds/timezone output at the API source and formatting table rendering accordingly. Intent: keep telemetry timestamps concise and consistent for scanning.
 
 ### Docs
+- Added branch note `2026-04-04-work-live-stats-emsspresso-autofill.md` documenting mandatory pre-work review completion, implementation decisions, and verification notes for the Live EMSSpresso feed auto-population fix. Intent: preserve rationale and maintenance history for this feed reliability update.
 - Added branch note `2026-04-04-work-hide-wrappers-nav.md` documenting mandatory pre-work review completion and temporary wrappers visibility rollback rationale. Intent: preserve why wrapper navigation was hidden while integrations are unavailable.
 - Added branch note `2026-04-04-work-wrappers-iframe-new-page.md` documenting mandatory pre-work review completion, new-tab wrapper strategy, popup fallback behavior, and follow-up iframe-policy handling ideas. Intent: preserve decision history for this wrapper UX iteration.
 - Added branch note `2026-04-04-work-wrappers-new-window-buttons.md` documenting mandatory pre-work review completion plus the no-iframe/no-copy launcher simplification decision. Intent: preserve rationale and follow-up context for this wrapper UX trim pass.
