@@ -47,21 +47,25 @@ export const pricing = [
   {
     name: 'Ground Support',
     price: '$49/mo',
+    description: 'Built for small teams that need dependable espresso dispatch basics during everyday ops.',
     features: ['2 brew lanes', 'Basic focus index', 'Up to 50 monthly dispatches']
   },
   {
     name: 'Flight Ready',
     price: '$149/mo',
+    description: 'For teams managing rotating incident load with predictive brewing and stronger automation.',
     features: ['Severity-based brew levels', 'Predictive brewing analytics', 'Up to 500 dispatches']
   },
   {
     name: 'Critical Ops',
     price: '$399/mo',
+    description: 'For high-alert environments that need burst handling and advanced escalation control.',
     features: ['Alert storm response mode', 'Maximum caffeine expansion program', 'Unlimited dispatches']
   },
   {
     name: 'Deep Space Enterprise',
     price: 'Contact Galactic Sales',
+    description: 'For multi-team command environments requiring custom routing, controls, and support.',
     features: ['Multi-loop espresso coordination', 'Quantum roast failover', 'Dedicated Caffeine Success Architect']
   }
 ];

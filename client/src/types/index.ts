@@ -40,6 +40,7 @@ export interface EspressoResponse {
 
 export interface LiveStat {
   id: string;
+  timestamp: string;
   type: string;
   zone: string;
   trend: string;
@@ -56,6 +57,8 @@ export interface LiveStatsResponse {
 export interface PricingTier {
   name: string;
   price: string;
+  description: string;
+  features: string[];
 }
 
 export interface Testimonial {
