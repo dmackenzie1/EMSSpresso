@@ -7,6 +7,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 ## [Unreleased]
 
 ### Chore
+- Upgraded core client/runtime dependencies to current major releases (React 19.2.4, React Router 7.14.0, Vite 8.0.3, TypeScript 6.0.2, Express 5.2.1) and regenerated client/server `package-lock.json` files; Tailwind was intentionally held at 3.4.19 after a failed v4 compatibility build. Intent: keep the app on broadly adopted current versions while preserving stable CSS build behavior.
 - Refreshed client/server dependency ranges and regenerated both `package-lock.json` files (React Router 6.30.3, Vite 6.4.1 toolchain, Express 4.22.1/CORS 2.8.6, and related type/build packages). Intent: keep lockfiles current on supported major versions while reducing drift across local environments.
 
 ### Changed
