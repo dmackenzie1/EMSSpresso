@@ -1,0 +1,16 @@
+name: Changelog Enforcement
+
+on:
+  pull_request:
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify changelog entry includes intent
+        run: scripts/verify-changelog-entry.sh "${{ github.base_ref }}"

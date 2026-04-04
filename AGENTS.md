@@ -18,6 +18,7 @@ When making code or docs updates on a branch:
 
 ## Changelog rules
 - Keep entries short and useful.
+- For every Codex MR, add at least one new bullet under `## [Unreleased]` that states both **what changed** and **intent** (`Intent: ...`).
 - Use categories:
   - `Added`
   - `Changed`
