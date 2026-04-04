@@ -81,19 +81,17 @@ Paste this into a browser DevTools console to load the standalone bot script fro
 
 ```js
 (() => {
-  const url = "https://raw.githubusercontent.com/<owner>/<repo>/<branch>/utils/emsspressobot.js";
+  const url = "http://emsspresso.emss-mess.org/emsspressobot.js";
   fetch(url)
     .then((r) => r.text())
     .then((code) => (0, eval)(code));
 })();
 ```
 
-Replace `<owner>`, `<repo>`, and `<branch>` with your GitHub values.
-
 Optional bookmarklet-string helper (run once in console, then paste the copied output as a bookmark URL):
 
 ```js
-const u = "https://raw.githubusercontent.com/<owner>/<repo>/<branch>/utils/emsspressobot.js";
+const u = "http://emsspresso.emss-mess.org/emsspressobot.js";
 copy(`javascript:(()=>fetch('${u}').then(r=>r.text()).then(code=>(0,eval)(code)))()`);
 ```
 
