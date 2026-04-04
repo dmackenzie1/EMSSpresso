@@ -8,6 +8,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 
 ### Changed
 - Moved the primary EMSSpresso title/tagline treatment into the top header area so branding and messaging stay visible at the top of the page.
+- Removed header and content frame border lines to keep the page chrome visually clean.
 - Refactored the main client app view to use clearer component formatting and explicit response interfaces for dashboard, pricing, testimonials, and live stats.
 
 ### Fixed
