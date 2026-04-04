@@ -74,8 +74,8 @@ function OveractiveCoach() {
 function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen text-slate-100 space-bg">
-      <header className="sticky top-0 z-40 border-b border-cyan-200/30 bg-slate-950/70">
-        <div className="w-full md:w-3/4 mx-auto px-4 py-3 space-y-2 border-x border-cyan-200/30">
+      <header className="sticky top-0 z-40 bg-slate-950/70">
+        <div className="w-full md:w-3/4 mx-auto px-4 py-3 space-y-2">
           <div className="header-branding">
             <img src={espressoBot} alt="EMSSpresso Avatar" className="w-16 h-16 md:w-20 md:h-20" />
             <div>
@@ -84,7 +84,7 @@ function Layout({ children }: { children: React.ReactNode }) {
               <p className="header-tagline">More Caffeine = More Productivity</p>
             </div>
           </div>
-          <nav className="header-bar pt-0 border-t-0 border-x-0 border-b-0">
+          <nav className="header-bar pt-0 border-0">
             {navItems.map((item) => (
               <NavLink key={item} to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`} className="header-link">
                 {item}
@@ -93,7 +93,7 @@ function Layout({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
       </header>
-      <main className="w-full md:w-3/4 mx-auto px-4 md:px-8 pb-8 space-y-5 border-x border-cyan-200/30">
+      <main className="w-full md:w-3/4 mx-auto px-4 md:px-8 pb-8 space-y-5">
         {children}
       </main>
       <OveractiveCoach />

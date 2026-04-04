@@ -23,7 +23,7 @@
 .mascot-compact {@apply py-2 px-3;}
 
 .header-bar {
-  @apply flex flex-wrap gap-2 border-y border-white/20 py-2;
+  @apply flex flex-wrap gap-2 py-2;
 }
 
 .header-link {

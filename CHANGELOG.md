@@ -8,6 +8,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 
 ### Changed
 - Moved the primary EMSSpresso title/tagline treatment into the top header area so branding and messaging stay visible at the top of the page.
+- Removed header and content frame border lines to keep the page chrome visually clean.
 
 ### Docs
 - Backfilled release notes from Git history so prior UI and tooling changes are visible without reading raw commit logs.
