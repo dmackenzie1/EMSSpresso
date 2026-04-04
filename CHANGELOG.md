@@ -8,10 +8,12 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 
 ### Changed
 - Moved the primary EMSSpresso title/tagline treatment into the top header area so branding and messaging stay visible at the top of the page.
+- Adjusted the Espresso Bot SVG geometry so the cup now visually rests on the saucer instead of hovering above it.
 
 ### Docs
 - Backfilled release notes from Git history so prior UI and tooling changes are visible without reading raw commit logs.
 - Added a branch note documenting assumptions used to reconstruct release boundaries and the reported historical HEAD-loss context.
+- Added `reference/espresso-bot-template.svg` as a reusable mascot template reference for future artwork alignment.
 
 ## [1.2.0] - 2026-04-04
 
