@@ -7,6 +7,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 ## [Unreleased]
 
 ### Fixed
+- Hardened `/api/live-stats` query handling to clamp invalid or negative `offset`/`limit` values before generating stats. Intent: prevent unstable API behavior from malformed query parameters.
 - Cleared pending assistant message/sip timeouts in `App.tsx` effect cleanups to prevent post-unmount state updates during rapid navigation. Intent: reduce flaky UI behavior from timer leaks.
 - Updated nav route slug generation to replace all whitespace sequences instead of only the first space. Intent: prevent malformed links if labels gain multiple spaces.
 
@@ -14,6 +15,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Added CI enforcement for pull requests via `.github/workflows/changelog-enforcement.yml` + `scripts/verify-changelog-entry.sh` to require changelog updates containing `Intent:`. Intent: guarantee every Codex MR records both what changed and why.
 
 ### Changed
+- Consolidated client API/domain interfaces into `client/src/types/index.ts` and converted `api.ts` to strongly typed endpoint helpers consumed directly by `App.tsx`. Intent: reduce duplicated type definitions and eliminate unsafe response casting across views.
 - Moved the primary EMSSpresso title/tagline treatment into the top header area so branding and messaging stay visible at the top of the page.
 - Removed header and content frame border lines to keep the page chrome visually clean.
 - Refactored the main client app view to use clearer component formatting and explicit response interfaces for dashboard, pricing, testimonials, and live stats.

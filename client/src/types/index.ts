@@ -16,3 +16,49 @@ export interface ChartResponse {
   throughput: number[];
   readinessTimeline: number[];
 }
+
+export interface AlertItem {
+  id: number;
+  severity: string;
+  message: string;
+}
+
+export interface PanicResponse {
+  title: string;
+  recommendation: string;
+  status: string;
+  estimatedStabilization: string;
+}
+
+export interface EspressoResponse {
+  dispatchId: string;
+  status: string;
+  caffeineIncrease: number;
+  focusIncrease: number;
+  message: string;
+}
+
+export interface LiveStat {
+  id: string;
+  type: string;
+  zone: string;
+  trend: string;
+  value: number;
+  message: string;
+}
+
+export interface LiveStatsResponse {
+  offset: number;
+  count: number;
+  stats: LiveStat[];
+}
+
+export interface PricingTier {
+  name: string;
+  price: string;
+}
+
+export interface Testimonial {
+  name: string;
+  quote: string;
+}

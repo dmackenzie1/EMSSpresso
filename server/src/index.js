@@ -11,6 +11,15 @@ app.use(express.json());
 const statTypes = ['Focus', 'Caffeine', 'Readiness', 'Alert Pressure', 'Queue Health', 'Roast Escalation'];
 const zones = ['Orbital Desk', 'Ticket Bay', 'Ops North', 'Mission Loop 7', 'Night Watch', 'Hydration Deck'];
 
+function parseIntegerQuery(value, fallback) {
+  const parsed = Number.parseInt(String(value ?? ''), 10);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function clamp(value, min, max) {
+  return Math.min(Math.max(value, min), max);
+}
+
 function buildRandomStat(index) {
   const type = statTypes[index % statTypes.length];
   const zone = zones[index % zones.length];
@@ -36,9 +45,10 @@ app.get('/api/testimonials', (_, res) => res.json(testimonials));
 app.get('/api/events', (_, res) => res.json(dashboardEvents));
 
 app.get('/api/live-stats', (req, res) => {
-  const limit = Math.min(Number(req.query.limit || 120), 500);
-  const offset = Number(req.query.offset || 0);
+  const limit = clamp(parseIntegerQuery(req.query.limit, 120), 1, 500);
+  const offset = Math.max(0, parseIntegerQuery(req.query.offset, 0));
   const stats = Array.from({ length: limit }, (_, i) => buildRandomStat(offset + i));
+
   res.json({ offset, count: stats.length, stats });
 });
 
