@@ -474,42 +474,70 @@ function Pricing() {
   );
 }
 
-const sciencePosts = [
+type SciencePost = {
+  title: string;
+  icon: string;
+  author: string;
+  publishedAt: string;
+  category: string;
+  paragraphs: string[];
+};
+
+const sciencePosts: SciencePost[] = [
   {
     title: 'Designing Calm Incident Rituals with Coffee as a Coordination Tool',
+    icon: '🛰️',
+    author: 'Cmdr. Nova Kettler',
+    publishedAt: '2026-03-28 07:45 UTC',
+    category: 'Crew Operations',
     paragraphs: [
       'When teams are under pressure, rituals beat improvisation. A simple coffee ritual gives everyone a shared checkpoint before the next decision cycle. The value is not caffeine alone; it is synchronization. People pause, scan the board, and re-enter the flow with common context.',
       'The first pattern we observed is that brewing decisions can function like status lights. A light roast often means watch mode, a double espresso can imply active mitigation, and a triple shot can represent full escalation. This reduces the burden of translating urgency every few minutes in chat.',
       'The second pattern is psychological. Operators report higher confidence when tools show explicit readiness language instead of vague positivity. Terms like buffer, drift, stability, and recovery window feel operational, not motivational, and help people choose better next steps.',
       'A third pattern appears during handoffs. Incoming staff can absorb the shift story faster when they can see both numerical metrics and a short narrative summary. Numbers indicate direction while the summary explains why those numbers changed.',
       'For EMSSpresso we treat coffee as one of several levers, alongside focus pacing, hydration prompts, and queue visibility. The strongest results come when all levers are visible in one interface and teams rehearse their meaning before real incidents.',
-      'The practical takeaway is small: make rituals explicit, make language shared, and keep feedback loops short. Even playful systems can support serious work if they are designed to reduce ambiguity at the exact moment attention is scarce.'
+      'The practical takeaway is small: make rituals explicit, make language shared, and keep feedback loops short. Even playful systems can support serious work if they are designed to reduce ambiguity at the exact moment attention is scarce.',
+      'We now recommend beginning each shift with a ninety-second “brew briefing” where responders call out one likely risk and one fallback. That tiny habit consistently improved handoff quality in our internal drills.'
     ]
   },
   {
     title: 'Why Fake Game Stats Can Improve Real Operational Communication',
+    icon: '📡',
+    author: 'Lt. Mira Foamwell',
+    publishedAt: '2026-03-30 21:10 UTC',
+    category: 'Signal Design',
     paragraphs: [
       'Classic dashboards often fail because they are technically correct but emotionally flat. During long pages, people stop noticing static numbers. Game-like stats can reintroduce salience when used carefully and labeled clearly as simulation-style indicators.',
       'A message such as “Dexterity +1 after precision espresso” is playful, but it also reminds the team that precision tasks are starting. Another line like “Hydration debt increased” nudges behavior without sounding punitive. The tone can be light while the intent remains practical.',
       'Variation is essential. If every line repeats a template, users ignore the panel within minutes. That is why the feed should generate hundreds of combinations across type, trend, zone, and effect. Novelty keeps peripheral awareness alive.',
       'We also avoid replacing core telemetry with novelty. Real metrics like alert volume, queue depth, and response latency remain primary. Game-flavored lines sit beside those metrics to provide context, mood, and memory anchors for what happened during each interval.',
       'In post-incident review, teams often remember colorful stat lines better than raw chart points. Those remembered lines can improve recall of timeline events, which leads to stronger retrospective notes and cleaner action items.',
-      'Used responsibly, fictionalized overlays become communication scaffolding. They should never obscure risk, but they can make repetitive high-pressure work easier to parse and discuss in real time.'
+      'Used responsibly, fictionalized overlays become communication scaffolding. They should never obscure risk, but they can make repetitive high-pressure work easier to parse and discuss in real time.',
+      'One caution is novelty inflation: if every line escalates tone, teams become desensitized. We counter this by mixing calm baseline messages with occasional high-energy callouts tied to objective conditions.'
     ]
   },
   {
     title: 'From Espresso Dispatch to Team Throughput: Building a Practical Feedback Loop',
+    icon: '☄️',
+    author: 'Eng. Orion Pressley',
+    publishedAt: '2026-03-31 13:05 UTC',
+    category: 'Performance Systems',
     paragraphs: [
       'Throughput improves when interventions are timed, measured, and reviewed. In our model, every espresso dispatch is treated as a small operational experiment: what was the workload, what intervention was chosen, and what changed over the next cycle?',
       'This approach discourages magical thinking. If dispatches rise but readiness drops, we do not celebrate activity; we examine fit. Maybe the issue was context switching, maybe staffing, maybe unclear ownership. Coffee is one signal, not the solution by itself.',
       'We pair these checks with focus trend markers. A stable trend after a heavy alert period can be a success even if raw productivity is modest. Sustained steadiness usually predicts better outcomes later in the shift than short bursts followed by fatigue.',
       'Another important element is narrative capture. A one-line note explaining why a brew decision happened is often enough. Over time these notes create a decision library that new team members can learn from quickly.',
       'Automation helps, but only if controls are transparent. Teams should always see which rule triggered a recommendation and how to override it. Hidden logic creates distrust, while explicit rules invite healthy refinement.',
-      'The long-term goal is not maximum caffeine; it is reliable recovery under pressure. A good feedback loop makes that goal visible and measurable so teams can improve deliberately instead of reacting randomly.'
+      'The long-term goal is not maximum caffeine; it is reliable recovery under pressure. A good feedback loop makes that goal visible and measurable so teams can improve deliberately instead of reacting randomly.',
+      'We also found value in a weekly “false positive roast review,” where teams inspect recommendations that looked plausible but were ultimately unnecessary. Those reviews sharpen threshold tuning quickly.'
     ]
   },
   {
     title: 'Integration Notes: Making EMSSpresso Play Nicely with Existing Toolchains',
+    icon: '🧭',
+    author: 'Spec. Lyra Beanford',
+    publishedAt: '2026-04-01 18:22 UTC',
+    category: 'Integrations',
     paragraphs: [
       'Integration succeeds when the product respects existing habits. Most teams already have ticket systems, paging flows, and shift checklists. EMSSpresso should complement those systems, not force a migration of core operations.',
       'A practical integration pattern is to mirror status language. If your incident tool says investigating, mitigating, and monitoring, your coffee workflow can map to those same stages. Shared vocabulary reduces confusion during rapid updates.',
@@ -517,6 +545,34 @@ const sciencePosts = [
       'Data ownership should remain clear. Core incident records belong to the incident platform, while EMSSpresso stores lightweight context and recommendation traces. This keeps compliance boundaries simple and avoids duplicated truth sources.',
       'Teams also benefit from periodic configuration reviews. Shift patterns change, staffing changes, and seasonality changes demand assumptions. Monthly calibration keeps recommendation quality aligned with current reality.',
       'Finally, treat rollout as an operational change, not a UI launch. Train on meanings, rehearse playbooks, and review outcomes. Integration is complete only when the team can explain both what the system does and why it is trustworthy.'
+    ]
+  },
+  {
+    title: 'Brew Queue Telemetry: A Small Signal That Prevents Big Delays',
+    icon: '🛸',
+    author: 'Dr. Pax Grindwell',
+    publishedAt: '2026-04-02 09:12 UTC',
+    category: 'Telemetry',
+    paragraphs: [
+      'Most teams track high-level throughput but overlook queue age distribution. A queue can look healthy overall while one segment quietly stalls. We use brew queue telemetry to make those stalled segments obvious before they become incidents.',
+      'The method is intentionally simple: display oldest-item age, median age, and a short text interpretation. Team leads can then decide whether to rebalance ownership or defer low-priority tasks.',
+      'We pair the numbers with small contextual hints such as “watching,” “heating,” and “overflow risk.” Those words are easier to scan than long labels and reduce hesitation during triage.',
+      'As with every metric, false certainty is a risk. Queue telemetry does not explain root cause by itself, but it highlights where to inspect first. That makes investigations faster and less argumentative.',
+      'After introducing this panel, crews reported fewer surprise pileups near shift end. The gain came less from automation and more from shared visibility into queue drift while there was still time to act.'
+    ]
+  },
+  {
+    title: 'Category Playbooks: Why Naming Your Brew Modes Improves Team Memory',
+    icon: '🌙',
+    author: 'Capt. Juno Velasca',
+    publishedAt: '2026-04-03 15:48 UTC',
+    category: 'Training',
+    paragraphs: [
+      'Playbooks are remembered when they are concrete. Instead of abstract severity labels, we tested named brew modes tied to expected behavior, communication rhythm, and escalation timing.',
+      'For example, “Night Orbit” mode means lower message frequency, strict handoff notes, and proactive hydration prompts. “Solar Flare” mode means tighter checkpoints and shorter response loops.',
+      'The categories sound playful, but the definitions are precise and rehearsed. That combination helps teams remember what to do without searching long documents mid-incident.',
+      'Over several retrospectives, named categories increased consistency across new and veteran operators. People referenced the same terms and corrected drift earlier.',
+      'If you adopt this approach, document each mode in one screen with clear entry and exit criteria. Clear thresholds keep category systems practical rather than theatrical.'
     ]
   }
 ];
@@ -530,6 +586,14 @@ function Science() {
             {post.paragraphs.map((paragraph, index) => (
               <p key={`${post.title}-${index}`}>{paragraph}</p>
             ))}
+          </div>
+          <div className="science-meta" aria-label={`Post metadata for ${post.title}`}>
+            <span>{post.icon}</span>
+            <span>{post.category}</span>
+            <span>•</span>
+            <span>{post.author}</span>
+            <span>•</span>
+            <span>{post.publishedAt}</span>
           </div>
         </Card>
       ))}

@@ -117,3 +117,7 @@
 }
 
 .animate-sip { animation: sip 0.45s ease-in-out 2; }
+
+.science-meta {
+  @apply mt-4 text-xs text-cyan-100/60 flex flex-wrap items-center gap-x-2 gap-y-1;
+}
