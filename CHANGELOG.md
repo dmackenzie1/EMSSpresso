@@ -42,6 +42,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Refined the espresso mascot SVG by moving the cup lower/right into the saucer center, rounding the cup rim/coffee opening and handle contours, enlarging blush circles, and increasing plate contrast layering. Intent: better match the approved reference pose so the cup reads as seated in the plate instead of perched on its back edge.
 
 ### Fixed
+- Split client-container Nginx runtime config to HTTP-only (`nginx/client.conf`) and updated the client Docker image to use it instead of the TLS cert-dependent config, preventing `docker compose up` startup failures from missing `/etc/nginx/ssl/localhost.pem` in the client service. Intent: keep TLS termination at the proxy while allowing the internal client upstream to boot reliably.
 - Switched the Live Stats page to client-side EMSSpresso stat generation so it immediately auto-fills 20 rows on page load and keeps appending one new row every randomized 5–10 seconds without requiring external feed/API availability. Intent: guarantee the live feed always behaves as an EMSSpresso-generated stream rather than an admissions-backed dependency.
 - Normalized live stat timestamps to `YYYY-MM-DDTHH:MM:SS` by trimming milliseconds/timezone output at the API source and formatting table rendering accordingly. Intent: keep telemetry timestamps concise and consistent for scanning.
 
