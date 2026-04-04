@@ -69,8 +69,8 @@ function useBlip() {
 
 function OveractiveCoach() {
   const viewportPadding = 16;
-  const avatarWidth = 176;
-  const avatarHeight = 176;
+  const avatarWidth = 112;
+  const avatarHeight = 112;
   const bubbleHeight = 120;
   const [prompts, setPrompts] = useState<string[]>([
     'Need a hand? I can guide your next step.',
@@ -127,11 +127,11 @@ function OveractiveCoach() {
     setPosition(randomPosition());
     scurryIntervalRef.current = window.setInterval(() => {
       setPosition(randomPosition());
-    }, 600);
+    }, 1500);
     scurryTimeoutRef.current = window.setTimeout(() => {
       stopScurry();
       setPosition(restingPosition());
-    }, 8000);
+    }, 5000);
   };
 
   useEffect(() => {
@@ -212,11 +212,11 @@ function OveractiveCoach() {
     <div className="overactive-coach fixed z-50 flex flex-col items-end gap-2" style={{ left: `${position.x}px`, top: `${position.y}px` }}>
       {showMessage && (
         <div className="coach-bubble mr-6">
-          <p className="text-sm text-slate-900">{prompts[idx]}</p>
+          <p className="coach-bubble-text">{prompts[idx]}</p>
         </div>
       )}
       <div className="assistant-avatar" aria-hidden="true" onMouseEnter={scurryAway}>
-        <img src={espressoBot} alt="EspressoBot assistant" className={`w-44 h-44 ${isSipping ? 'animate-sip' : ''}`} />
+        <img src={espressoBot} alt="EspressoBot assistant" className={`w-20 h-20 md:w-24 md:h-24 ${isSipping ? 'animate-sip' : ''}`} />
       </div>
     </div>
   );
