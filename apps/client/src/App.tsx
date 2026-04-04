@@ -34,9 +34,29 @@ const coreFeatures = [
     objective: 'Separate noisy bursts from true critical signals quickly.'
   },
   {
-    title: 'Catalog-Backed Humor Engine',
-    summary: 'Content rotation powered by categorized EMSS reference lines.',
-    objective: 'Keep prompts specific, fast to scan, and mission-safe.'
+    title: 'Handoff Roast Radar',
+    summary: 'Catches vague “someone should...” language before it escapes into shift handoffs.',
+    objective: 'Rewrite fuzzy ownership into named actions before logs get dramatic.'
+  },
+  {
+    title: 'Snack Diplomacy Scheduler',
+    summary: 'Pairs long review windows with snack + brew reminders so patience stays online.',
+    objective: 'Lower hallway negotiation latency during multi-console crunch hours.'
+  },
+  {
+    title: 'Teapot 418 Early Warning',
+    summary: 'Flags coffee-machine risk patterns before they become CRITICAL cultural incidents.',
+    objective: 'Escalate from “huh, weird noise” to “backup brew engaged” in one scan.'
+  },
+  {
+    title: 'Checklist Comedy Assist',
+    summary: 'Injects short mission-safe jokes beside dense steps to improve recall under stress.',
+    objective: 'Keep procedure focus high at 02:17 without turning the page into stand-up.'
+  },
+  {
+    title: 'Brew Queue Harmonizer',
+    summary: 'Smooths espresso demand spikes so teams avoid line-based morale collapse.',
+    objective: 'Coordinate order timing with peak alert windows and protect flow state.'
   }
 ];
 
@@ -273,7 +293,7 @@ function Layout({ children }: { children: ReactNode }) {
   );
 }
 
-const Card = ({ title, children }: { title: string; children: ReactNode }) => (
+const Card = ({ title, children }: { title: string; children?: ReactNode }) => (
   <section className="p-5 card-glass">
     <h3 className="text-xl font-extrabold mb-3 text-slate-100">{title}</h3>
     {children}
@@ -282,7 +302,6 @@ const Card = ({ title, children }: { title: string; children: ReactNode }) => (
 
 function Home() {
   const [bannerStats, setBannerStats] = useState<LiveStat[]>([]);
-  const [bannerIndex, setBannerIndex] = useState(0);
 
   useEffect(() => {
     let isActive = true;
@@ -303,19 +322,12 @@ function Home() {
     };
   }, []);
 
-  useEffect(() => {
-    if (bannerStats.length < 2) {
-      return;
-    }
-
-    const id = window.setInterval(() => {
-      setBannerIndex((prev) => (prev + 1) % bannerStats.length);
-    }, 4200);
-
-    return () => window.clearInterval(id);
-  }, [bannerStats]);
-
-  const activeBannerStat = bannerStats[bannerIndex];
+  const marqueeText =
+    bannerStats.length > 0
+      ? bannerStats
+          .map((stat) => `${formatStatTimestamp(stat.timestamp)} • ${stat.message}`)
+          .join('   ✦   ')
+      : 'LIVE ADMISSION FEED • Syncing mission caffeine telemetry • Stand by for fresh console updates';
   const ecosystemVariants = [
     'EMSSpresso sits inside your real stack: Talky-Bot, CODA, Maestro, AEGIS, and EMSS Logs—with caffeine as coordination glue.',
     'Think of this as a mission-room mood board: same EMSS tools, faster handoffs, fewer “who owns this?” moments, and better coffee timing.',
@@ -352,14 +364,11 @@ function Home() {
   return (
     <section className="p-7 md:p-10 hero-poster">
       <div className="space-y-7">
-        <div className="live-banner" aria-live="polite">
-          <p className="live-banner-label">Mini Live Stats</p>
-          <p className="live-banner-message">{activeBannerStat ? activeBannerStat.message : 'Syncing live mission caffeine telemetry...'}</p>
-          {activeBannerStat && (
-            <p className="live-banner-meta">
-              {formatStatTimestamp(activeBannerStat.timestamp)} • {activeBannerStat.zone} • {activeBannerStat.type}
-            </p>
-          )}
+        <div className="live-banner-marquee" aria-live="polite" role="status">
+          <p className="live-banner-marquee-track" aria-label="Live stats ticker">
+            <span>{marqueeText}</span>
+            <span aria-hidden="true">{marqueeText}</span>
+          </p>
         </div>
         <div className="space-y-4">
           <h2 className="text-3xl font-extrabold">Your EMSS break-glass panel for coffee, coordination, and controlled chaos.</h2>
@@ -390,8 +399,8 @@ function Home() {
         <div className="space-y-3">
           <h3 className="text-2xl font-extrabold text-slate-100">Core productivity modules</h3>
           <div className="home-feature-grid">
-            {coreFeatures.map((feature) => (
-              <article key={feature.title} className="home-feature-card">
+            {coreFeatures.map((feature, index) => (
+              <article key={feature.title} className={`home-feature-card feature-tilt-${(index % 5) + 1}`}>
                 <p className="home-feature-title">{feature.title}</p>
                 <p className="home-feature-summary">{feature.summary}</p>
                 <p className="home-feature-objective">{feature.objective}</p>
@@ -494,12 +503,7 @@ function LiveStats() {
 
   return (
     <div className="space-y-4">
-      <Card title="Admission Stats Feed">
-        <p className="mb-2">
-          Loads with 20 entries and then streams one new admission update every 5–10 seconds.
-        </p>
-        <p className="text-cyan-300 text-sm">Records loaded: {stats.length}</p>
-      </Card>
+      <Card title="Live Admission Feed" />
       <div ref={feedRef} className="p-4 max-h-[65vh] overflow-auto card-glass">
         <table className="w-full text-sm">
           <thead>
