@@ -75,7 +75,15 @@ function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen text-slate-100 space-bg">
       <header className="sticky top-0 z-40 border-b border-cyan-200/30 bg-slate-950/70">
-        <div className="w-full md:w-3/4 mx-auto px-4 py-3 space-y-3 border-x border-cyan-200/30">
+        <div className="w-full md:w-3/4 mx-auto px-4 py-3 space-y-2 border-x border-cyan-200/30">
+          <div className="header-branding">
+            <img src={espressoBot} alt="EMSSpresso Avatar" className="w-16 h-16 md:w-20 md:h-20" />
+            <div>
+              <h1 className="header-title">EMSSpresso Bot</h1>
+              <p className="header-kicker">BOOSTING PRODUCTIVITY ONE SHOT AT A TIME</p>
+              <p className="header-tagline">More Caffeine = More Productivity</p>
+            </div>
+          </div>
           <nav className="header-bar pt-0 border-t-0 border-x-0 border-b-0">
             {navItems.map((item) => (
               <NavLink key={item} to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`} className="header-link">
@@ -98,11 +106,6 @@ const Card = ({ title, children }: { title: string; children: React.ReactNode })
 function Home() {
   return (
     <section className="p-7 md:p-10 hero-poster space-y-6">
-      <div className="flex items-center gap-4">
-        <img src={espressoBot} alt="EMSSpresso Avatar" className="w-24 h-24" />
-        <p className="text-2xl italic font-semibold text-amber-100">More Caffeine = More Productivity</p>
-      </div>
-
       <div>
         <h2 className="text-2xl font-extrabold mb-2">Adaptive Caffeine Scaling</h2>
         <p>Auto-adjusts caffeine level based on alert load with user-controlled threshold expansion up to EXTREME.</p>
