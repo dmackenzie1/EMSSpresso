@@ -53,7 +53,7 @@ const helpingSystems = ['espresso bot', 'Talky-Bot', 'CODA replay', 'Maestro che
 
 const trendVerbs = ['up', 'down', 'stable'];
 
-function pick(list: string[], seed: number) {
+function pick<T>(list: T[], seed: number): T {
   return list[Math.abs(seed) % list.length];
 }
 
@@ -63,15 +63,25 @@ function buildFakeName(index: number) {
   return `${first} ${last}`;
 }
 
-function buildMessage(name: string, index: number, type: string, zone: string, delta: number) {
-  const pattern = index % 8;
+function getDeltaForPattern(index: number, pattern: number) {
+  const positive = [4, 5, 6, 7, 8, 9];
+  const negative = [-9, -8, -7, -6, -5, -4];
+
+  if (pattern === 1 || pattern === 5 || pattern === 7) {
+    return pick(negative, index + 17);
+  }
+
+  return pick(positive, index + 9);
+}
+
+function buildMessage(name: string, index: number, type: string, zone: string, delta: number, pattern: number) {
   const deltaText = `${delta > 0 ? '+' : ''}${delta}%`;
 
   if (pattern === 0) {
     return `${name} just had a ${pick(caffeineItems, index + 2)}, boosted ${type.toLowerCase()} ${deltaText} in ${zone}.`;
   }
   if (pattern === 1) {
-    return `${name} is ${deltaText} in ${type.toLowerCase()} after a ${pick(blockers, index + 5)}; ${pick(helpingSystems, index + 9)} is monitoring.`;
+    return `${name} just finished a ${pick(caffeineItems, index + 5)} and now needs coffee; ${type.toLowerCase()} is ${deltaText} while ${pick(helpingSystems, index + 9)} monitors ${zone}.`;
   }
   if (pattern === 2) {
     const lines = Math.abs((index * 7) % 40) + 5;
@@ -86,7 +96,7 @@ function buildMessage(name: string, index: number, type: string, zone: string, d
     return `${followers} Espresso Bot followers now deployed throughout ${zone}. ${name} reports ${type.toLowerCase()} ${deltaText}.`;
   }
   if (pattern === 5) {
-    return `${name} requested more coffee for ${zone}; ${pick(helpingSystems, index + 4)} predicts ${type.toLowerCase()} ${deltaText} by next handoff.`;
+    return `${name} reported being out of coffee in ${zone}; ${pick(helpingSystems, index + 4)} now tracks ${type.toLowerCase()} at ${deltaText}.`;
   }
   if (pattern === 6) {
     const tickets = Math.abs((index * 11) % 18) + 1;
@@ -97,10 +107,10 @@ function buildMessage(name: string, index: number, type: string, zone: string, d
 }
 
 export function buildRandomStat(index: number) {
+  const pattern = index % 8;
   const type = pick(statTypes, index * 5 + 1);
   const zone = pick(zones, index * 7 + 2);
-  const rawDelta = ((index * 13) % 17) - 8;
-  const delta = rawDelta === 0 ? 2 : rawDelta;
+  const delta = getDeltaForPattern(index, pattern);
   const trend = delta > 0 ? trendVerbs[0] : delta < 0 ? trendVerbs[1] : trendVerbs[2];
   const valueBase = 70 + ((index * 9) % 140);
   const value = Math.max(5, valueBase + delta);
@@ -114,7 +124,7 @@ export function buildRandomStat(index: number) {
     zone,
     trend,
     value,
-    message: buildMessage(name, index, type, zone, delta)
+    message: buildMessage(name, index, type, zone, delta, pattern)
   };
 }
 
