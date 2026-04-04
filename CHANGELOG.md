@@ -6,11 +6,19 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 
 ## [Unreleased]
 
+### Fixed
+- Cleared pending assistant message/sip timeouts in `App.tsx` effect cleanups to prevent post-unmount state updates during rapid navigation. Intent: reduce flaky UI behavior from timer leaks.
+- Updated nav route slug generation to replace all whitespace sequences instead of only the first space. Intent: prevent malformed links if labels gain multiple spaces.
+
+### Chore
+- Added CI enforcement for pull requests via `.github/workflows/changelog-enforcement.yml` + `scripts/verify-changelog-entry.sh` to require changelog updates containing `Intent:`. Intent: guarantee every Codex MR records both what changed and why.
+
 ### Changed
 - Moved the primary EMSSpresso title/tagline treatment into the top header area so branding and messaging stay visible at the top of the page.
 - Removed header and content frame border lines to keep the page chrome visually clean.
 - Refactored the main client app view to use clearer component formatting and explicit response interfaces for dashboard, pricing, testimonials, and live stats.
 - Reworked header alignment so the avatar and brand lock to the left, the “More Caffeine = More Productivity” line sits on the right, and nav links use flush underline styling without background pills.
+- Tuned the assistant mascot behavior to move more slowly, rest at the bottom-left, and automatically return to that home position after 30 seconds of dodge movement.
 
 ### Fixed
 - Hardened prompt JSONL parsing and async effect cleanup paths to avoid state updates after unmount.
@@ -18,6 +26,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Added missing Vite ambient type declarations so TypeScript recognizes `import.meta.env` and SVG asset imports during builds.
 - Adjusted the Espresso Bot SVG geometry so the cup now visually rests on the saucer instead of hovering above it.
 - Updated the assistant avatar to dodge around the screen when hovered, creating an evasive interactive mascot behavior.
+- Further aligned the espresso cup artwork so it now sits directly on the plate with no visible floating gap.
 
 ### Docs
 - Backfilled release notes from Git history so prior UI and tooling changes are visible without reading raw commit logs.

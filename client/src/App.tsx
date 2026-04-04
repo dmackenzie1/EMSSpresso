@@ -69,6 +69,10 @@ function parsePromptLine(line: string): string | null {
 }
 
 function OveractiveCoach() {
+  const viewportPadding = 16;
+  const avatarWidth = 176;
+  const avatarHeight = 176;
+  const bubbleHeight = 120;
   const [prompts, setPrompts] = useState<string[]>([
     'Need a hand? I can guide your next step.',
     'Quick reminder: check dashboard alerts before brewing more espresso.'
@@ -79,17 +83,20 @@ function OveractiveCoach() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const scurryIntervalRef = useRef<number | null>(null);
   const scurryTimeoutRef = useRef<number | null>(null);
+  const hideMessageTimeoutRef = useRef<number | null>(null);
+  const stopSippingTimeoutRef = useRef<number | null>(null);
+
+  const restingPosition = () => ({
+    x: viewportPadding,
+    y: Math.max(viewportPadding, window.innerHeight - avatarHeight - bubbleHeight - viewportPadding)
+  });
 
   const randomPosition = () => {
-    const padding = 16;
-    const avatarWidth = 176;
-    const avatarHeight = 176;
-    const bubbleHeight = 120;
-    const maxX = Math.max(padding, window.innerWidth - avatarWidth - padding);
-    const maxY = Math.max(padding, window.innerHeight - avatarHeight - bubbleHeight - padding);
+    const maxX = Math.max(viewportPadding, window.innerWidth - avatarWidth - viewportPadding);
+    const maxY = Math.max(viewportPadding, window.innerHeight - avatarHeight - bubbleHeight - viewportPadding);
     return {
-      x: Math.floor(Math.random() * (maxX - padding + 1)) + padding,
-      y: Math.floor(Math.random() * (maxY - padding + 1)) + padding
+      x: Math.floor(Math.random() * (maxX - viewportPadding + 1)) + viewportPadding,
+      y: Math.floor(Math.random() * (maxY - viewportPadding + 1)) + viewportPadding
     };
   };
 
@@ -104,15 +111,27 @@ function OveractiveCoach() {
     }
   };
 
+  const clearAnnounceTimeouts = () => {
+    if (hideMessageTimeoutRef.current !== null) {
+      window.clearTimeout(hideMessageTimeoutRef.current);
+      hideMessageTimeoutRef.current = null;
+    }
+    if (stopSippingTimeoutRef.current !== null) {
+      window.clearTimeout(stopSippingTimeoutRef.current);
+      stopSippingTimeoutRef.current = null;
+    }
+  };
+
   const scurryAway = () => {
     stopScurry();
     setPosition(randomPosition());
     scurryIntervalRef.current = window.setInterval(() => {
       setPosition(randomPosition());
-    }, 320);
+    }, 680);
     scurryTimeoutRef.current = window.setTimeout(() => {
       stopScurry();
-    }, 2800);
+      setPosition(restingPosition());
+    }, 30000);
   };
 
   useEffect(() => {
@@ -146,14 +165,11 @@ function OveractiveCoach() {
   }, []);
 
   useEffect(() => {
-    setPosition({
-      x: Math.max(16, window.innerWidth - 220),
-      y: Math.max(16, window.innerHeight - 260)
-    });
+    setPosition(restingPosition());
     const onResize = () => {
       setPosition((prev) => ({
-        x: Math.min(prev.x, Math.max(16, window.innerWidth - 220)),
-        y: Math.min(prev.y, Math.max(16, window.innerHeight - 260))
+        x: Math.min(Math.max(prev.x, viewportPadding), Math.max(viewportPadding, window.innerWidth - avatarWidth - viewportPadding)),
+        y: Math.min(Math.max(prev.y, viewportPadding), Math.max(viewportPadding, window.innerHeight - avatarHeight - bubbleHeight - viewportPadding))
       }));
     };
     window.addEventListener('resize', onResize);
@@ -161,21 +177,32 @@ function OveractiveCoach() {
   }, []);
 
   useEffect(() => {
-    const promptId = setInterval(() => setIdx((v) => (v + 1) % prompts.length), 20000);
-    const announceId = setInterval(() => {
+    const promptId = window.setInterval(() => setIdx((v) => (v + 1) % prompts.length), 20000);
+    const announceId = window.setInterval(() => {
       setShowMessage(true);
-      setTimeout(() => setShowMessage(false), 5200);
+      clearAnnounceTimeouts();
+      hideMessageTimeoutRef.current = window.setTimeout(() => {
+        setShowMessage(false);
+        hideMessageTimeoutRef.current = null;
+      }, 5200);
       setIsSipping(true);
-      setTimeout(() => setIsSipping(false), 900);
+      stopSippingTimeoutRef.current = window.setTimeout(() => {
+        setIsSipping(false);
+        stopSippingTimeoutRef.current = null;
+      }, 900);
     }, 20000);
 
     return () => {
-      clearInterval(promptId);
-      clearInterval(announceId);
+      window.clearInterval(promptId);
+      window.clearInterval(announceId);
+      clearAnnounceTimeouts();
     };
   }, [prompts.length]);
 
-  useEffect(() => () => stopScurry(), []);
+  useEffect(() => () => {
+    stopScurry();
+    clearAnnounceTimeouts();
+  }, []);
 
   return (
     <div className="overactive-coach fixed z-50 flex flex-col items-end gap-2" style={{ left: `${position.x}px`, top: `${position.y}px` }}>
@@ -208,7 +235,7 @@ function Layout({ children }: { children: ReactNode }) {
           </div>
           <nav className="header-bar">
             {navItems.map((item) => (
-              <NavLink key={item} to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`} className="header-link">
+              <NavLink key={item} to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(/\s+/g, '-')}`} className="header-link">
                 {item}
               </NavLink>
             ))}
