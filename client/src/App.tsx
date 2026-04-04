@@ -91,9 +91,22 @@ function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen text-slate-100 space-bg">
       <header className="sticky top-0 z-40 border-b border-cyan-200/30 bg-slate-950/70">
-        <nav className="w-full md:w-3/4 mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="font-black text-2xl flex items-center gap-2"><img src={espressoBot} alt="logo" className="w-10 h-10" /> emsspressobot</div>
-        </nav>
+        <div className="w-full md:w-3/4 mx-auto px-4 py-3 space-y-3">
+          <div className="flex items-center gap-3">
+            <img src={espressoBot} alt="EMSSpressBot logo" className="w-12 h-12" />
+            <div>
+              <h1 className="text-2xl md:text-3xl font-black leading-tight">EMSSpressBot</h1>
+              <p className="uppercase tracking-widest text-cyan-100 text-xs mt-1">Boosting productivity one shot at a time</p>
+            </div>
+          </div>
+          <nav className="header-bar pt-0 border-t-0 border-x-0 border-b-0">
+            {navItems.map((item) => (
+              <NavLink key={item} to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`} className="header-link">
+                {item}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
       </header>
       <main className="w-full md:w-3/4 mx-auto p-4 md:p-8 space-y-5">
         {children}
@@ -107,62 +120,44 @@ const Card = ({ title, children }: { title: string; children: React.ReactNode })
 
 function Home() {
   return (
-    <div className="space-y-5">
-      <section className="p-7 md:p-10 border border-indigo-100/30 hero-poster">
-        <div className="flex items-center gap-4 mb-4">
-          <img src={espressoBot} alt="EMSSpresso Avatar" className="w-24 h-24" />
-          <div>
-            <h1 className="text-5xl md:text-6xl font-black leading-tight">EMSSpresso Bot</h1>
-            <p className="uppercase tracking-widest text-cyan-100 text-xs mt-2">Boosting productivity one shot at a time</p>
-          </div>
-        </div>
-        <div className="header-bar mt-4">
-          {navItems.map((item) => (
-            <NavLink key={item} to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`} className="header-link">
-              {item}
-            </NavLink>
-          ))}
-        </div>
-        <p className="text-2xl italic font-semibold text-amber-100 mt-5">More Caffeine = More Productivity</p>
-        <p className="text-slate-100 mt-3">Boosting productivity one shot at a time with adaptive caffeine scaling, predictive brewing, and alert-synced espresso routing.</p>
-      </section>
+    <section className="p-7 md:p-10 border border-indigo-100/30 hero-poster space-y-6">
+      <div className="flex items-center gap-4">
+        <img src={espressoBot} alt="EMSSpresso Avatar" className="w-24 h-24" />
+        <p className="text-2xl italic font-semibold text-amber-100">More Caffeine = More Productivity</p>
+      </div>
 
-      <Card title="Adaptive Caffeine Scaling">
-        <ul className="list-disc ml-5 space-y-1">
-          <li>Auto-adjusts caffeine level based on alert load.</li>
-          <li>User controlled threshold expansion up to EXTREME.</li>
-        </ul>
-      </Card>
+      <div>
+        <h2 className="text-2xl font-extrabold mb-2">Adaptive Caffeine Scaling</h2>
+        <p>Auto-adjusts caffeine level based on alert load with user-controlled threshold expansion up to EXTREME.</p>
+      </div>
 
-      <Card title="Key Metrics">
+      <div>
+        <h2 className="text-2xl font-extrabold mb-2">Key Metrics</h2>
         <ul className="space-y-1">
           <li>🔻 23% faster incident response</li>
           <li>🔻 31% MTTA</li>
           <li>🔺 Alert acknowledgment rate</li>
           <li>🔺 Operator focus index</li>
         </ul>
-      </Card>
+      </div>
 
-      <Card title="Severity-Based Brew Levels">
+      <div>
+        <h2 className="text-2xl font-extrabold mb-2">Severity-Based Brew Levels</h2>
         <ul className="list-disc ml-5 space-y-1">
           <li>INFO → Light Roast</li>
           <li>WARN → Standard Coffee</li>
           <li>ERROR → Double Espresso</li>
           <li>CRITICAL → Triple Shot EMSSpresso</li>
         </ul>
-      </Card>
+      </div>
 
-      <Card title="Predictive Brewing">
-        <ul className="list-disc ml-5 space-y-1">
-          <li>Forecasts caffeine demand before peak load.</li>
-          <li>Pre-brews during high-risk windows.</li>
-        </ul>
-      </Card>
+      <div>
+        <h2 className="text-2xl font-extrabold mb-2">Predictive Brewing</h2>
+        <p>Forecasts caffeine demand before peak load and pre-brews during high-risk windows.</p>
+      </div>
 
-      <Card title="Fueling Mission Success... One Cup at a Time!">
-        <div className="text-3xl">🚀 + ☕ + 📋 + ❤️</div>
-      </Card>
-    </div>
+      <p className="text-slate-100">Fueling Mission Success... One Cup at a Time! 🚀 + ☕ + 📋 + ❤️</p>
+    </section>
   );
 }
 

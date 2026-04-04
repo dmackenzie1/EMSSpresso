@@ -7,13 +7,7 @@
 .btn-danger {@apply px-4 py-2 bg-rose-500/80 hover:bg-rose-400 font-semibold;}
 
 .space-bg {
-  background:
-    radial-gradient(circle at 10% 20%, rgba(255,255,255,0.18) 0 1px, transparent 2px),
-    radial-gradient(circle at 60% 10%, rgba(255,255,255,0.15) 0 1px, transparent 2px),
-    radial-gradient(circle at 80% 40%, rgba(255,255,255,0.14) 0 1px, transparent 2px),
-    radial-gradient(circle at 20% 70%, rgba(255,255,255,0.18) 0 1px, transparent 2px),
-    linear-gradient(160deg, #16162e 0%, #312a63 45%, #5a468f 72%, #3f2f72 100%);
-  background-size: 180px 180px, 220px 220px, 200px 200px, 170px 170px, cover;
+  background: linear-gradient(160deg, #141628 0%, #252d4e 45%, #364571 72%, #2c385e 100%);
 }
 
 .hero-poster {
