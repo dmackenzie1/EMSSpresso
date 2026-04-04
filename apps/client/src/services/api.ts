@@ -9,7 +9,10 @@ import type {
   Testimonial
 } from '../types';
 
-const API = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000/api';
+const DEFAULT_API =
+  typeof window !== 'undefined' && window.location.port === '5173' ? 'http://localhost:4000/api' : '/api';
+
+const API = import.meta.env.VITE_API_BASE_URL || DEFAULT_API;
 
 async function json<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API}${path}`, init);
