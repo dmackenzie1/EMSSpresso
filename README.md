@@ -61,6 +61,7 @@ npm run dev
 ## Feature Highlights
 
 - Multi-page product experience with routing
+- Space-poster visual theme inspired by mission dashboard artwork
 - Rich dashboard with operational cards and charts
 - Big action buttons: **What Is Going On?** and **I Need Espresso**
 - Panic modal and espresso dispatch animation

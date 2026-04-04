@@ -140,7 +140,7 @@ function OveractiveCoach() {
 
 function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen text-slate-100 bg-gradient-to-br from-slate-950 via-indigo-950 to-cyan-950">
+    <div className="min-h-screen text-slate-100 space-bg">
       <header className="sticky top-0 z-40 backdrop-blur border-b border-cyan-500/20 bg-slate-950/70">
         <nav className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap gap-3 items-center justify-between">
           <div className="font-black text-xl flex items-center gap-2"><img src={espressoBot} alt="logo" className="w-8 h-8" /> EMSSpressoBot <span className="text-xs px-2 py-1 bg-cyan-400/20 rounded-full">Built for EMSS</span></div>
@@ -162,9 +162,64 @@ function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
-const Card = ({ title, children }: { title: string; children: React.ReactNode }) => <section className="rounded-2xl border border-cyan-400/30 bg-slate-900/70 shadow-glow p-5"><h3 className="text-lg font-bold mb-3">{title}</h3>{children}</section>;
+const Card = ({ title, children }: { title: string; children: React.ReactNode }) => <section className="rounded-2xl border border-indigo-200/30 bg-slate-900/70 backdrop-blur shadow-glow p-5 card-glass"><h3 className="text-xl font-extrabold mb-3 text-slate-100">{title}</h3>{children}</section>;
 
-function Home() { return <div className="space-y-8"><section className="rounded-3xl p-8 md:p-14 bg-gradient-to-r from-cyan-500/20 to-fuchsia-500/20 border border-cyan-300/30"><Mascot /><p className="uppercase tracking-widest text-cyan-300 text-xs mt-4">Mission-Critical Beverage Intelligence</p><h1 className="text-4xl md:text-6xl font-black my-4">More caffeine = more productivity.</h1><p className="max-w-3xl text-slate-200">EMSSpressoBot helps EMSS teams transform coffee from habit into infrastructure with adaptive caffeine scaling and alert-synchronized brew orchestration.</p><div className="mt-6 flex gap-3 flex-wrap"><NavLink to="/dashboard" className="btn-primary">Launch Command Dashboard</NavLink><NavLink to="/live-stats" className="btn-secondary">Open Never-Ending Stats</NavLink></div></section></div>; }
+function Home() {
+  return (
+    <div className="space-y-8">
+      <section className="rounded-3xl p-8 md:p-14 border border-indigo-100/30 hero-poster">
+        <div className="flex items-center gap-4 mb-4">
+          <img src={espressoBot} alt="EMSSpresso Avatar" className="w-20 h-20" />
+          <div>
+            <p className="uppercase tracking-widest text-cyan-200 text-xs">EMSS Mission Caffeine Command</p>
+            <h1 className="text-5xl md:text-7xl font-black leading-tight">EMSSpresso Bot</h1>
+          </div>
+        </div>
+        <p className="text-2xl italic font-semibold text-amber-200">More Caffeine = More Productivity</p>
+        <p className="max-w-3xl text-slate-100 mt-3">Boosting productivity one shot at a time with adaptive caffeine scaling, predictive brewing, and alert-synced espresso routing.</p>
+        <div className="mt-6 flex gap-3 flex-wrap">
+          <NavLink to="/dashboard" className="btn-primary">Launch Command Dashboard</NavLink>
+          <NavLink to="/live-stats" className="btn-secondary">Open Never-Ending Stats</NavLink>
+        </div>
+      </section>
+
+      <div className="grid md:grid-cols-2 gap-4">
+        <Card title="Adaptive Caffeine Scaling">
+          <ul className="list-disc ml-5 space-y-1">
+            <li>Auto-adjusts caffeine level based on alert load.</li>
+            <li>User controlled threshold expansion up to EXTREME.</li>
+          </ul>
+        </Card>
+        <Card title="Key Metrics">
+          <ul className="space-y-1">
+            <li>🔻 23% faster incident response</li>
+            <li>🔻 31% MTTA</li>
+            <li>🔺 Alert acknowledgment rate</li>
+            <li>🔺 Operator focus index</li>
+          </ul>
+        </Card>
+        <Card title="Severity-Based Brew Levels">
+          <ul className="list-disc ml-5 space-y-1">
+            <li>INFO → Light Roast</li>
+            <li>WARN → Standard Coffee</li>
+            <li>ERROR → Double Espresso</li>
+            <li>CRITICAL → Triple Shot EMSSpresso</li>
+          </ul>
+        </Card>
+        <Card title="Predictive Brewing">
+          <ul className="list-disc ml-5 space-y-1">
+            <li>Forecasts caffeine demand before peak load.</li>
+            <li>Pre-brews during high-risk windows.</li>
+          </ul>
+        </Card>
+      </div>
+
+      <Card title="Fueling Mission Success... One Cup at a Time!">
+        <div className="text-3xl">🚀 + ☕ + 📋 + ❤️</div>
+      </Card>
+    </div>
+  );
+}
 
 function Features() { const features = ['Adaptive Caffeine Scaling', 'Severity-Based Brew Levels', 'Predictive Brewing', 'TalkyBot-style Voice Detection', 'Operator Focus Index', 'Escalation Roast Mapping']; return <div className="grid md:grid-cols-2 gap-4">{features.map((f) => <Card key={f} title={f}><Mascot compact /><p className="mt-3">Built for cognitive endurance support and mission-critical espresso routing during high-alert operations.</p></Card>)}</div>; }
 function MiniBars({ values }: { values: number[] }) { return <div className="space-y-2">{values.map((v, i) => <div key={i} className="h-3 rounded bg-slate-800"><div className="h-3 rounded bg-cyan-400" style={{ width: `${v * 3}%` }} /></div>)}</div>; }
