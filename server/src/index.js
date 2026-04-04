@@ -85,10 +85,10 @@ function buildMessage(name, index, type, zone, delta) {
   const deltaText = `${delta > 0 ? '+' : ''}${delta}%`;
 
   if (pattern === 0) {
-    return `${name} just had a ${pick(caffeineItems, index + 2)}, boosted ${type.toLowerCase()} ${deltaText} in ${zone}.`;
+    return `${name} got a latte refill and boosted ${type.toLowerCase()} ${deltaText} in ${zone}.`;
   }
   if (pattern === 1) {
-    return `${name} is ${deltaText} in ${type.toLowerCase()} after a ${pick(blockers, index + 5)}; ${pick(helpingSystems, index + 9)} is monitoring.`;
+    return `${name} needs coffee after a ${pick(blockers, index + 5)}; ${type} is ${deltaText} while ${pick(helpingSystems, index + 9)} monitors ${zone}.`;
   }
   if (pattern === 2) {
     const lines = Math.abs((index * 7) % 40) + 5;
@@ -103,21 +103,24 @@ function buildMessage(name, index, type, zone, delta) {
     return `${followers} Espresso Bot followers now deployed throughout ${zone}. ${name} reports ${type.toLowerCase()} ${deltaText}.`;
   }
   if (pattern === 5) {
-    return `${name} requested more coffee for ${zone}; ${pick(helpingSystems, index + 4)} predicts ${type.toLowerCase()} ${deltaText} by next handoff.`;
+    return `${name} is having coffee support in ${zone}; ${pick(helpingSystems, index + 4)} predicts ${type.toLowerCase()} ${deltaText} by next handoff.`;
   }
   if (pattern === 6) {
     const tickets = Math.abs((index * 11) % 18) + 1;
     return `${name} closed ${tickets} queue tickets during ${pick(caffeineItems, index + 6)} cycle. ${type} trend: ${deltaText}.`;
   }
 
-  return `${name} logged a ${pick(caffeineItems, index + 8)} break and flagged ${pick(blockers, index + 3)} risk in ${zone}; ${type} ${deltaText}.`;
+  return `${name} just finished a cup of coffee and is out of coffee for ${zone}; ${type} ${deltaText} with ${pick(blockers, index + 3)} risk flagged.`;
 }
 
 function buildRandomStat(index) {
   const type = pick(statTypes, index * 5 + 1);
   const zone = pick(zones, index * 7 + 2);
-  const rawDelta = ((index * 13) % 17) - 8;
-  const delta = rawDelta === 0 ? 2 : rawDelta;
+  const pattern = index % 8;
+  let delta = Math.abs(((index * 13) % 8) + 2);
+  if (pattern === 1 || pattern === 7) {
+    delta *= -1;
+  }
   const trend = delta > 0 ? trendVerbs[0] : delta < 0 ? trendVerbs[1] : trendVerbs[2];
   const valueBase = 70 + ((index * 9) % 140);
   const value = Math.max(5, valueBase + delta);

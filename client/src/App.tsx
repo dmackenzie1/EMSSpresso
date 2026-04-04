@@ -367,9 +367,9 @@ function Features() {
 
 function LiveStats() {
   const [stats, setStats] = useState<LiveStat[]>([]);
-  const [offset, setOffset] = useState(0);
   const offsetRef = useRef(0);
   const loadingRef = useRef(false);
+  const feedContainerRef = useRef<HTMLDivElement | null>(null);
   const playBlip = useBlip();
 
   const load = async () => {
@@ -388,7 +388,6 @@ function LiveStats() {
       }
       const updatedOffset = nextOffset + data.count;
       offsetRef.current = updatedOffset;
-      setOffset(updatedOffset);
     } finally {
       loadingRef.current = false;
     }
@@ -425,7 +424,6 @@ function LiveStats() {
         }
         setStats(initialData.stats);
         offsetRef.current = initialData.offset + initialData.count;
-        setOffset(offsetRef.current);
         if (initialData.count > 0) {
           playBlip();
         }
@@ -448,16 +446,24 @@ function LiveStats() {
     };
   }, [playBlip]);
 
+  useEffect(() => {
+    const container = feedContainerRef.current;
+    if (!container) {
+      return;
+    }
+
+    container.scrollTop = container.scrollHeight;
+  }, [stats]);
+
   return (
     <div className="space-y-4">
-      <Card title="Never-Ending Mission Stats Feed">
+      <Card title="Admission Stats Feed">
         <p className="mb-2">
-          Starts with 20 entries, then adds one fresh update every 5–10 seconds using a large fake-name generator and relatable EMSS coffee actions.
+          Loads with 20 entries, then streams one fresh update every 5–10 seconds.
         </p>
         <p className="text-cyan-300 text-sm">Records loaded: {stats.length}</p>
-        <p className="text-xs text-slate-300">Next offset: {offset}</p>
       </Card>
-      <div className="p-4 max-h-[65vh] overflow-auto card-glass">
+      <div ref={feedContainerRef} className="p-4 max-h-[65vh] overflow-auto card-glass">
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left text-cyan-200">
@@ -485,9 +491,6 @@ function LiveStats() {
           </tbody>
         </table>
       </div>
-      <button className="btn-secondary" onClick={() => void load()}>
-        Load 1 now
-      </button>
     </div>
   );
 }
