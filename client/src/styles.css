@@ -71,6 +71,11 @@
   border: 0;
   padding: 0;
   box-shadow: none;
+  cursor: not-allowed;
+}
+
+.overactive-coach {
+  transition: left 0.22s ease, top 0.22s ease;
 }
 
 @keyframes sip {
