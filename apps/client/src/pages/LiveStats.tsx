@@ -6,6 +6,16 @@ import type { LiveStat } from '../types';
 import { formatStatTimestamp } from '../utils';
 
 const INITIAL_STAT_COUNT = 20;
+const LANGUAGE_TAG = 'en';
+
+const formatTranscriptDuration = (statId: number | string) => {
+  const numericId = Number.parseInt(String(statId), 10);
+  const safeId = Number.isFinite(numericId) ? numericId : 0;
+  const seconds = ((safeId * 7) % 36) + 3;
+  return `00:${String(seconds).padStart(2, '0')}`;
+};
+
+const resolveSpeakerLabel = (zone: string) => zone.toUpperCase().replace(/\s+/g, ' ');
 
 export function LiveStats() {
   const [stats, setStats] = useState<LiveStat[]>([]);
@@ -67,35 +77,23 @@ export function LiveStats() {
   }, [stats]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <Card title="Live EMSSpresso Feed" />
-      <div ref={feedRef} className="p-4 max-h-[65vh] overflow-auto card-glass">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-left text-cyan-200">
-              <th>ID</th>
-              <th>Time</th>
-              <th>Type</th>
-              <th>Zone</th>
-              <th>Trend</th>
-              <th>Value</th>
-              <th>Message</th>
-            </tr>
-          </thead>
-          <tbody>
-            {stats.map((stat) => (
-              <tr key={stat.id} className="border-t border-white/10">
-                <td>{stat.id}</td>
-                <td>{formatStatTimestamp(stat.timestamp)}</td>
-                <td>{stat.type}</td>
-                <td>{stat.zone}</td>
-                <td>{stat.trend}</td>
-                <td>{stat.value}</td>
-                <td>{stat.message}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div ref={feedRef} className="max-h-[68vh] overflow-auto transcript-feed-wrap">
+        <ul className="transcript-feed-list">
+          {stats.map((stat) => (
+            <li key={stat.id} className="transcript-row">
+              <div className="transcript-meta">
+                <span className="transcript-speaker">{resolveSpeakerLabel(stat.zone)}</span>
+                <span className="transcript-time">{formatStatTimestamp(stat.timestamp).slice(11)}</span>
+              </div>
+              <p className="transcript-message">{stat.message}</p>
+              <p className="transcript-submeta">
+                {formatTranscriptDuration(stat.id)} | {LANGUAGE_TAG} | {stat.type.toLowerCase()} {stat.trend.toLowerCase()} {stat.value}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

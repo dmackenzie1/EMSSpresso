@@ -177,3 +177,42 @@
 .science-meta {
   @apply mt-4 text-xs text-cyan-100/60 flex flex-wrap items-center gap-x-2 gap-y-1;
 }
+
+.transcript-feed-wrap {
+  @apply border border-indigo-200/20 rounded-md bg-[#0f1122];
+}
+
+.transcript-feed-list {
+  @apply m-0 p-0 list-none;
+}
+
+.transcript-row {
+  @apply px-3 py-2 border-t border-indigo-900/80;
+  background: linear-gradient(90deg, #12152b 0%, #1b1d33 45%, #191c32 100%);
+}
+
+.transcript-row:first-child {
+  @apply border-t-0;
+}
+
+.transcript-meta {
+  @apply flex flex-wrap items-center gap-3 text-sm;
+}
+
+.transcript-speaker {
+  @apply px-2 py-0.5 rounded-sm text-[0.8rem] font-bold text-amber-100 bg-yellow-700/55 uppercase;
+}
+
+.transcript-time {
+  @apply text-cyan-100/95 text-lg tabular-nums;
+}
+
+
+.transcript-message {
+  @apply mt-1 mb-0 text-[1.8rem] leading-tight text-slate-100;
+  font-size: clamp(1rem, 1.12vw, 1.85rem);
+}
+
+.transcript-submeta {
+  @apply mt-0.5 mb-0 text-[0.75rem] text-cyan-200/45 tracking-wide;
+}
