@@ -90,7 +90,7 @@ function buildRandomStat(index) {
   const effect = pick(statEffects, index * 5 + 2);
   const opener = pick(statOpeners, index * 7 + 3);
   const closer = pick(statClosers, index * 11 + 4);
-  const timestamp = new Date().toISOString();
+  const timestamp = new Date().toISOString().slice(0, 19);
 
   return {
     id: `STAT-${Date.now()}-${index}`,
