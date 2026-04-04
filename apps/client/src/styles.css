@@ -54,20 +54,29 @@
   @apply text-sm text-slate-100/95 italic;
 }
 
-.live-banner {
-  @apply rounded-lg border border-cyan-200/40 bg-cyan-500/15 px-4 py-3;
+.live-banner-marquee {
+  @apply overflow-hidden rounded-md border border-yellow-200/80 bg-yellow-300 text-slate-950;
+  box-shadow: 0 8px 20px rgba(250, 204, 21, 0.25);
 }
 
-.live-banner-label {
-  @apply text-[11px] uppercase tracking-[0.22em] text-cyan-100/90 font-semibold;
+.live-banner-marquee-track {
+  @apply whitespace-nowrap py-2 text-sm font-black uppercase tracking-wide;
+  display: inline-flex;
+  min-width: 100%;
+  animation: marquee-slide 26s linear infinite;
 }
 
-.live-banner-message {
-  @apply mt-1 text-sm md:text-base text-slate-100 font-semibold;
+.live-banner-marquee-track span {
+  @apply pr-12;
 }
 
-.live-banner-meta {
-  @apply mt-1 text-xs text-cyan-100/80;
+@keyframes marquee-slide {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .stat-chip-title {
@@ -170,7 +179,7 @@
 }
 
 .home-feature-grid {
-  @apply grid gap-3 md:grid-cols-2 xl:grid-cols-3;
+  @apply grid gap-2 md:grid-cols-2 xl:grid-cols-3;
 }
 
 .home-feature-card {
@@ -186,5 +195,25 @@
 }
 
 .home-feature-objective {
-  @apply mt-2 text-xs text-cyan-100/85;
+  @apply mt-1 text-xs text-cyan-100/85;
+}
+
+.feature-tilt-1 {
+  transform: rotate(-2.2deg);
+}
+
+.feature-tilt-2 {
+  transform: rotate(1.5deg);
+}
+
+.feature-tilt-3 {
+  transform: rotate(-1deg);
+}
+
+.feature-tilt-4 {
+  transform: rotate(2.3deg);
+}
+
+.feature-tilt-5 {
+  transform: rotate(-1.8deg);
 }
