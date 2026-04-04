@@ -265,45 +265,46 @@ function Home() {
     <section className="p-7 md:p-10 hero-poster">
       <div className="grid md:grid-cols-[1.5fr_1fr] gap-6">
         <div className="space-y-4">
-          <h2 className="text-3xl font-extrabold">Your calm command center for coffee-powered operations.</h2>
+          <h2 className="text-3xl font-extrabold">Your EMSS break-glass panel for coffee, coordination, and controlled chaos.</h2>
           <p>
-            EMSSpresso gives teams a shared mission rhythm when incidents stack up: what to brew, when to escalate, and how to keep
-            humans focused without burning them out. The mission stays simple: fuel mission success, one cup at a time.
+            EMSSpresso is built around your real ecosystem: Talky-Bot for live loop transcription, CODA for synchronized mission replay,
+            Maestro for procedure authoring, AEGIS for lunar EVA map planning, and EMSS Logs for alert sanity. We just add coffee and jokes
+            so handoffs hurt less.
           </p>
           <p>
-            This front page is your quick launch brief. Review current readiness, choose your caffeine strategy, and keep one eye on
-            live operational telemetry while Espresso Bot handles dispatch chatter and safety advisories.
+            Use this page like a quick ops brief: scan readiness, glance live telemetry, and grab playful prompts that still sound like the
+            systems you actually use every day. If it feels like a mission room poster wall with better caffeine, we did our job.
           </p>
           <p>
-            We designed the experience to feel like a poster wall in a mission room: clear objectives, visible numbers, and enough
-            levity to keep people energized during long shifts.
+            Core rule: humor should improve communication, not replace it. Every joke should still point toward clearer ownership, better
+            timing, and fewer \"wait, who has this?\" moments.
           </p>
         </div>
         <aside className="space-y-3">
           <p className="text-xs uppercase tracking-[0.24em] text-cyan-200/90">Infographic Highlights</p>
           <div className="stat-chip">
             <p className="stat-chip-title">Mission Success</p>
-            <p className="stat-chip-body">Fueling mission success, one cup at a time with visible, role-aware guidance.</p>
+            <p className="stat-chip-body">Talky-Bot + CODA + Maestro + AEGIS + Logs, all translated into one coffee-friendly mission rhythm.</p>
           </div>
           <div className="stat-chip">
             <p className="stat-chip-title">Productivity Objective</p>
-            <p className="stat-chip-body">Convert alert fatigue into actionable coffee-and-focus playbooks for on-console teams.</p>
+            <p className="stat-chip-body">Turn “everyone is busy” into clear role callouts, short checklists, and fewer 2 a.m. mystery pings.</p>
           </div>
           <div className="stat-chip">
             <p className="stat-chip-title">Inductive Coffee Scaling</p>
-            <p className="stat-chip-body">Escalates from light roast nudges to triple-shot response as workload trends intensify.</p>
+            <p className="stat-chip-body">If Logs spikes and CODA replay gets crowded, brew guidance escalates from polite nudge to espresso DEFCON.</p>
           </div>
           <div className="stat-chip">
             <p className="stat-chip-title">Predictive Brewing</p>
-            <p className="stat-chip-body">Pre-brew recommendations arrive ahead of known high-load windows.</p>
+            <p className="stat-chip-body">Reads workload patterns like “ISS loop heating up in 5” and suggests a pre-brief + pre-brew combo.</p>
           </div>
           <div className="stat-chip">
             <p className="stat-chip-title">Integration + Security</p>
-            <p className="stat-chip-body">Built for runbooks, handoffs, and security-based controls across Ground/Flight/Critical Ops.</p>
+            <p className="stat-chip-body">Maps to existing EMSS workflows without pretending coffee is a compliance framework.</p>
           </div>
           <div className="stat-chip">
             <p className="stat-chip-title">Safety Advisories</p>
-            <p className="stat-chip-body">Advisories protect shift health while still letting teams raise max caffeine levels when justified.</p>
+            <p className="stat-chip-body">Hydration reminders, caffeine guardrails, and gentle reminders that sleep is still a feature, not a bug.</p>
           </div>
         </aside>
       </div>
@@ -314,32 +315,32 @@ function Home() {
 function Features() {
   const features = [
     {
-      title: 'Adaptive Caffeine Scaling',
-      description: 'Continuously tunes brew intensity to match incident load, queue pressure, and current operator stamina.'
+      title: 'Talky-Bot WhisperX Wit',
+      description: 'Real-time loop coaching now borrows from transcript humor: from “pour-over problems” to micrometeoroid espresso tamp false positives.'
     },
     {
-      title: 'Severity-Based Brew Levels',
-      description: 'Maps INFO/WARN/ERROR/CRITICAL to pre-agreed drink profiles so escalation decisions are instant and repeatable.'
+      title: 'CODA Time Discipline + Coffee Math',
+      description: 'UTC/seconds-first messaging now includes clockcalc jokes, synchronized coffee-run callouts, and timeline-first language.'
     },
     {
-      title: 'Inductive Coffee Scaling',
-      description: 'Learns from repeated shift patterns to suggest the next-best caffeine level before teams ask for it.'
+      title: 'Maestro Sync Block Comedy',
+      description: 'Procedure-writing copy riffs on sync blocks, exports, and review discipline so checklist rigor stays memorable.'
     },
     {
-      title: 'Predictive Brewing',
-      description: 'Forecasts demand spikes by reading trend lines before pages arrive, reducing scramble during shift surges.'
+      title: 'AEGIS Geospatial Roast Mode',
+      description: 'Lunar map references include GDAL, DTMs, terrain layers, and playful “Sea of Tranquility Starbucks” level banter.'
     },
     {
-      title: 'Operator Focus Index',
-      description: 'Shows where concentration is climbing, dipping, or holding steady across active seats and rotations.'
+      title: 'EMSS Logs Teapot Alerts',
+      description: 'Logstash/OpenSearch jokes now feed alert-style copy: espresso overflow tags, suppression windows, and 418 teapot incidents.'
     },
     {
-      title: 'Roast Escalation Mapping',
-      description: 'Connects response playbooks to roast intensity so teams can communicate status in one shared language.'
+      title: 'Catalog-Backed Prompt Rotation',
+      description: 'Prompt pool now pulls from a parsed 100-line categorized source set so freshness and app specificity stay high.'
     },
     {
-      title: 'Safety Advisories',
-      description: 'Publishes guardrails on max caffeine per role and shift so higher throughput never bypasses fatigue safeguards.'
+      title: 'Mission-Safe Humor Guardrails',
+      description: 'Even the wild jokes are constrained to operational nouns (loops, timelines, routes, alerts, handoffs) for readability under pressure.'
     }
   ];
 
@@ -485,94 +486,75 @@ type SciencePost = {
 
 const sciencePosts: SciencePost[] = [
   {
-    title: 'Designing Calm Incident Rituals with Coffee as a Coordination Tool',
-    icon: '🛰️',
-    author: 'Cmdr. Nova Kettler',
-    publishedAt: '2026-03-28 07:45 UTC',
-    category: 'Crew Operations',
+    title: 'Talky-Bot and the Art of Productive Eavesdropping (For Mission Safety)',
+    icon: '🎙️',
+    author: 'Ops. Piper Loopwell',
+    publishedAt: '2026-04-04 10:15 UTC',
+    category: 'Talky-Bot',
     paragraphs: [
-      'When teams are under pressure, rituals beat improvisation. A simple coffee ritual gives everyone a shared checkpoint before the next decision cycle. The value is not caffeine alone; it is synchronization. People pause, scan the board, and re-enter the flow with common context.',
-      'The first pattern we observed is that brewing decisions can function like status lights. A light roast often means watch mode, a double espresso can imply active mitigation, and a triple shot can represent full escalation. This reduces the burden of translating urgency every few minutes in chat.',
-      'The second pattern is psychological. Operators report higher confidence when tools show explicit readiness language instead of vague positivity. Terms like buffer, drift, stability, and recovery window feel operational, not motivational, and help people choose better next steps.',
-      'A third pattern appears during handoffs. Incoming staff can absorb the shift story faster when they can see both numerical metrics and a short narrative summary. Numbers indicate direction while the summary explains why those numbers changed.',
-      'For EMSSpresso we treat coffee as one of several levers, alongside focus pacing, hydration prompts, and queue visibility. The strongest results come when all levers are visible in one interface and teams rehearse their meaning before real incidents.',
-      'The practical takeaway is small: make rituals explicit, make language shared, and keep feedback loops short. Even playful systems can support serious work if they are designed to reduce ambiguity at the exact moment attention is scarce.',
-      'We now recommend beginning each shift with a ninety-second “brew briefing” where responders call out one likely risk and one fallback. That tiny habit consistently improved handoff quality in our internal drills.'
+      'Talky-Bot gives EMSS teams a superpower: hearing everything once and reading it twice. Real-time transcription reduces the classic “did they say go or no-go?” spiral that appears whenever three conversations overlap.',
+      'The funny part is how quickly teams anthropomorphize transcripts. A clean line reads like confidence, while noisy text reads like the channel drank decaf. We embrace the joke because it helps people remember to check audio quality before blaming humans.',
+      'In practice, Talky-Bot jokes work best when paired with concrete behavior: confirm channel, restate critical calls, and annotate the timeline. Humor is garnish; clarity is the meal.'
     ]
   },
   {
-    title: 'Why Fake Game Stats Can Improve Real Operational Communication',
-    icon: '📡',
-    author: 'Lt. Mira Foamwell',
-    publishedAt: '2026-03-30 21:10 UTC',
-    category: 'Signal Design',
+    title: 'CODA: Time Travel for People Who Still Have Meetings',
+    icon: '🕰️',
+    author: 'Analyst K. Grounds',
+    publishedAt: '2026-04-04 11:02 UTC',
+    category: 'CODA',
     paragraphs: [
-      'Classic dashboards often fail because they are technically correct but emotionally flat. During long pages, people stop noticing static numbers. Game-like stats can reintroduce salience when used carefully and labeled clearly as simulation-style indicators.',
-      'A message such as “Dexterity +1 after precision espresso” is playful, but it also reminds the team that precision tasks are starting. Another line like “Hydration debt increased” nudges behavior without sounding punitive. The tone can be light while the intent remains practical.',
-      'Variation is essential. If every line repeats a template, users ignore the panel within minutes. That is why the feed should generate hundreds of combinations across type, trend, zone, and effect. Novelty keeps peripheral awareness alive.',
-      'We also avoid replacing core telemetry with novelty. Real metrics like alert volume, queue depth, and response latency remain primary. Game-flavored lines sit beside those metrics to provide context, mood, and memory anchors for what happened during each interval.',
-      'In post-incident review, teams often remember colorful stat lines better than raw chart points. Those remembered lines can improve recall of timeline events, which leads to stronger retrospective notes and cleaner action items.',
-      'Used responsibly, fictionalized overlays become communication scaffolding. They should never obscure risk, but they can make repetitive high-pressure work easier to parse and discuss in real time.',
-      'One caution is novelty inflation: if every line escalates tone, teams become desensitized. We counter this by mixing calm baseline messages with occasional high-energy callouts tied to objective conditions.'
+      'CODA is where EMSS goes to relive the exact moment something got weird. With synchronized clocks and contextual overlays, teams can align telemetry, comms, and decisions without arguing over timestamps.',
+      'A reliable CODA joke is “timeline first, opinions second.” It lands because everyone has lived the opposite: five theories, zero shared clock. Once the timeline aligns, debates suddenly become engineering again.',
+      'We keep CODA humor tied to discipline: UTC boundaries, explicit markers, and clean replay notes. If you can laugh and still reconstruct the event, the copy is doing its job.'
     ]
   },
   {
-    title: 'From Espresso Dispatch to Team Throughput: Building a Practical Feedback Loop',
-    icon: '☄️',
-    author: 'Eng. Orion Pressley',
-    publishedAt: '2026-03-31 13:05 UTC',
-    category: 'Performance Systems',
+    title: 'Maestro Procedures: Where Commas, Checklists, and Courage Meet',
+    icon: '🧾',
+    author: 'Lead Writer S. Checklist',
+    publishedAt: '2026-04-04 12:20 UTC',
+    category: 'Maestro',
     paragraphs: [
-      'Throughput improves when interventions are timed, measured, and reviewed. In our model, every espresso dispatch is treated as a small operational experiment: what was the workload, what intervention was chosen, and what changed over the next cycle?',
-      'This approach discourages magical thinking. If dispatches rise but readiness drops, we do not celebrate activity; we examine fit. Maybe the issue was context switching, maybe staffing, maybe unclear ownership. Coffee is one signal, not the solution by itself.',
-      'We pair these checks with focus trend markers. A stable trend after a heavy alert period can be a success even if raw productivity is modest. Sustained steadiness usually predicts better outcomes later in the shift than short bursts followed by fatigue.',
-      'Another important element is narrative capture. A one-line note explaining why a brew decision happened is often enough. Over time these notes create a decision library that new team members can learn from quickly.',
-      'Automation helps, but only if controls are transparent. Teams should always see which rule triggered a recommendation and how to override it. Hidden logic creates distrust, while explicit rules invite healthy refinement.',
-      'The long-term goal is not maximum caffeine; it is reliable recovery under pressure. A good feedback loop makes that goal visible and measurable so teams can improve deliberately instead of reacting randomly.',
-      'We also found value in a weekly “false positive roast review,” where teams inspect recommendations that looked plausible but were ultimately unnecessary. Those reviews sharpen threshold tuning quickly.'
+      'Maestro replaced manual procedure wrangling with structured, collaborative authoring. In plain language: fewer formatting battles, more focus on whether the actual step makes sense.',
+      'Our favorite recurring bit is “Step 0: open Maestro before opening chaos.” It is funny because it is true. Structured steps and sync blocks reduce ambiguity when IVA/EVA workflows get dense.',
+      'Great Maestro-themed copy reinforces author intent, export confidence, and review discipline. Bonus points if it also reminds people that Word exports are happiest when inputs are sane.'
     ]
   },
   {
-    title: 'Integration Notes: Making EMSSpresso Play Nicely with Existing Toolchains',
-    icon: '🧭',
-    author: 'Spec. Lyra Beanford',
-    publishedAt: '2026-04-01 18:22 UTC',
-    category: 'Integrations',
+    title: 'AEGIS and the Lunar Map That Never Forgets',
+    icon: '🗺️',
+    author: 'Geo Spec T. Crater',
+    publishedAt: '2026-04-04 13:05 UTC',
+    category: 'AEGIS',
     paragraphs: [
-      'Integration succeeds when the product respects existing habits. Most teams already have ticket systems, paging flows, and shift checklists. EMSSpresso should complement those systems, not force a migration of core operations.',
-      'A practical integration pattern is to mirror status language. If your incident tool says investigating, mitigating, and monitoring, your coffee workflow can map to those same stages. Shared vocabulary reduces confusion during rapid updates.',
-      'Notification discipline matters too. A coffee assistant that pages too often becomes noise. We recommend routing advisory prompts to passive channels and reserving interruptive alerts for clearly defined thresholds.',
-      'Data ownership should remain clear. Core incident records belong to the incident platform, while EMSSpresso stores lightweight context and recommendation traces. This keeps compliance boundaries simple and avoids duplicated truth sources.',
-      'Teams also benefit from periodic configuration reviews. Shift patterns change, staffing changes, and seasonality changes demand assumptions. Monthly calibration keeps recommendation quality aligned with current reality.',
-      'Finally, treat rollout as an operational change, not a UI launch. Train on meanings, rehearse playbooks, and review outcomes. Integration is complete only when the team can explain both what the system does and why it is trustworthy.'
+      'AEGIS turns lunar EVA planning into a shared geospatial workspace where everyone sees the same terrain truth. High-res layers, elevation context, and synchronized states keep route conversations grounded.',
+      'The coffee joke writes itself: “low gravity, high standards.” Teams smile, then immediately ask the right map question. That is the target behavior.',
+      'When we reference AEGIS in copy, we keep it tied to execution realities: map layers, route confidence, and cross-console synchronization under load.'
     ]
   },
   {
-    title: 'Brew Queue Telemetry: A Small Signal That Prevents Big Delays',
-    icon: '🛸',
-    author: 'Dr. Pax Grindwell',
-    publishedAt: '2026-04-02 09:12 UTC',
-    category: 'Telemetry',
+    title: 'EMSS Logs: Because “It Felt Broken” Is Not a Root Cause',
+    icon: '📚',
+    author: 'Infra Eng M. Filter',
+    publishedAt: '2026-04-04 14:11 UTC',
+    category: 'Logs',
     paragraphs: [
-      'Most teams track high-level throughput but overlook queue age distribution. A queue can look healthy overall while one segment quietly stalls. We use brew queue telemetry to make those stalled segments obvious before they become incidents.',
-      'The method is intentionally simple: display oldest-item age, median age, and a short text interpretation. Team leads can then decide whether to rebalance ownership or defer low-priority tasks.',
-      'We pair the numbers with small contextual hints such as “watching,” “heating,” and “overflow risk.” Those words are easier to scan than long labels and reduce hesitation during triage.',
-      'As with every metric, false certainty is a risk. Queue telemetry does not explain root cause by itself, but it highlights where to inspect first. That makes investigations faster and less argumentative.',
-      'After introducing this panel, crews reported fewer surprise pileups near shift end. The gain came less from automation and more from shared visibility into queue drift while there was still time to act.'
+      'EMSS Logs centralizes ingestion, search, and alert logic so teams can replace vibes-based debugging with evidence. Logstash and OpenSearch do the heavy lifting; humans do the thinking.',
+      'A useful joke is “suppression is for noisy patterns, not accountability.” It gets a laugh and also prevents the anti-pattern where everything is muted because everyone is tired.',
+      'Logs-themed humor should always point back to signal quality: good thresholds, clean routing, clear ownership, and alerts that mean something.'
     ]
   },
   {
-    title: 'Category Playbooks: Why Naming Your Brew Modes Improves Team Memory',
-    icon: '🌙',
-    author: 'Capt. Juno Velasca',
-    publishedAt: '2026-04-03 15:48 UTC',
-    category: 'Training',
+    title: 'Coffee-Positive, Mission-Serious: Writing EMSSpresso Copy That Helps',
+    icon: '☕',
+    author: 'EMSSpresso Bot',
+    publishedAt: '2026-04-04 15:30 UTC',
+    category: 'Content Ops',
     paragraphs: [
-      'Playbooks are remembered when they are concrete. Instead of abstract severity labels, we tested named brew modes tied to expected behavior, communication rhythm, and escalation timing.',
-      'For example, “Night Orbit” mode means lower message frequency, strict handoff notes, and proactive hydration prompts. “Solar Flare” mode means tighter checkpoints and shorter response loops.',
-      'The categories sound playful, but the definitions are precise and rehearsed. That combination helps teams remember what to do without searching long documents mid-incident.',
-      'Over several retrospectives, named categories increased consistency across new and veteran operators. People referenced the same terms and corrected drift earlier.',
-      'If you adopt this approach, document each mode in one screen with clear entry and exit criteria. Clear thresholds keep category systems practical rather than theatrical.'
+      'Our writing rule is simple: at least three out of four lines should sound like real EMSS operations with a coffee wink, not random internet jokes.',
+      'That means app-specific references, short sentence structure, and humor that supports scanning speed during long shifts. If a joke slows comprehension, it is not mission-ready.',
+      'The best-performing lines combine operational nouns (loop, timeline, route, alert, handoff) with one playful hook (latte, mug, biscotti, tacos). Accuracy earns trust; humor keeps attention. We now maintain a categorized 100-line EMSS joke catalog for reuse across prompts, stats, and testimonials so content updates stay consistent.'
     ]
   }
 ];
