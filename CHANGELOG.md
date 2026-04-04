@@ -7,6 +7,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 ## [Unreleased]
 
 ### Changed
+- Expanded the Science journal with two additional posts, added richer long-form paragraphs, and introduced low-prominence post metadata (icon, category, fake author, and publish datetime) beneath each entry. Intent: make the blog area feel more realistic, information-dense, and easier to skim without overpowering main content.
 - Doubled the moving assistant avatar size and expanded its viewport bounds calculations to match the larger footprint. Intent: make the evasive mascot visibly more prominent without clipping off-screen.
 - Refined the overactive coach presentation by making the moving avatar transparent and size-identical to the header mascot, slowing dodge movement cadence/transition speed, and giving speech bubbles a rounder cartoony style with darker text. Intent: remove motion artifacts and improve readability while preserving playful assistant behavior.
 - Restored the original generated assistant prompt set in `client/public/espresso-lines.jsonl` and performed a second-pass homepage infographic text-box refresh (mission success, predictive brewing, integration/security, safety advisories) with stronger visual chip styling. Intent: address reviewer follow-up for generated-line parity while improving flyer-like readability and wording alignment to the reference image direction.
