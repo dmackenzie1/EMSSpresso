@@ -15,6 +15,7 @@ The format is based on Keep a Changelog and follows simple semver-style sections
 - Added CI enforcement for pull requests via `.github/workflows/changelog-enforcement.yml` + `scripts/verify-changelog-entry.sh` to require changelog updates containing `Intent:`. Intent: guarantee every Codex MR records both what changed and why.
 
 ### Changed
+- Top-aligned the “More Caffeine = More Productivity” header tagline with the EMSSpresso Bot title block and increased its display size. Intent: keep brand headline elements visually aligned and equally prominent.
 - Consolidated client API/domain interfaces into `client/src/types/index.ts` and converted `api.ts` to strongly typed endpoint helpers consumed directly by `App.tsx`. Intent: reduce duplicated type definitions and eliminate unsafe response casting across views.
 - Moved the primary EMSSpresso title/tagline treatment into the top header area so branding and messaging stay visible at the top of the page.
 - Removed header and content frame border lines to keep the page chrome visually clean.
